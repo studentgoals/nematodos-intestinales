@@ -13,7 +13,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -1155,6 +1155,29 @@ body textarea {
 /* La microfotografía diagnóstica se amplía en el visor local, no abre el sitio fuente */
 .real-info-image-link{display:block;cursor:zoom-in}
 .real-info-image-link a{pointer-events:none}
+
+/* Tipografía única y uniforme en toda la web */
+html,
+body,
+body *,
+body *::before,
+body *::after {
+  font-family: 'DM Sans', Arial, Helvetica, sans-serif !important;
+}
+
+/* Unifica también los textos de las ilustraciones vectoriales */
+svg text,
+svg tspan {
+  font-family: 'DM Sans', Arial, Helvetica, sans-serif !important;
+}
+
+/* Los controles mantienen la misma familia tipográfica */
+button,
+input,
+select,
+textarea {
+  font-family: 'DM Sans', Arial, Helvetica, sans-serif !important;
+}
 
 </style>
 </head>
