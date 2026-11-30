@@ -606,6 +606,9 @@ section{padding:70px 0}
 .annotated-photo{position:relative;overflow:hidden}
 /* Las anotaciones se reservan para el visor ampliado: la galería queda limpia. */
 .photo .annotation-overlay{display:none}
+/* Rotulación científica discreta: líneas guía rectas, sin flechas ni globos. */
+.ascaris-adult-labels .leader{fill:none;stroke:#e32636;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ascaris-adult-labels text{fill:#fff;font:600 7px Arial,sans-serif;text-anchor:start;paint-order:stroke;stroke:#111;stroke-width:1.2px;stroke-linejoin:round;letter-spacing:.1px}
 .lightbox-annotations{shape-rendering:geometricPrecision}
 .lightbox-annotations path{fill:none;stroke:#d71920;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 .6px #fff)}
 .lightbox-annotations rect{fill:#fff;fill-opacity:.94;stroke:#d71920;stroke-width:.75;vector-effect:non-scaling-stroke;rx:3}
@@ -1091,7 +1094,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/ascariasis/images/5/Ascaris_female.jpg"
               data-fallback="assets/ilustraciones/ascaris-adulto.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-ascarisfemalejpg" markerWidth="4.5" markerHeight="4.5" refX="4" refY="2.25" orient="auto"><path d="M0 0L4.5 2.25L0 4.5Z" fill="#e32636"/></marker></defs><path d="M104 32 L91 105 L83 145" marker-end="url(#arrow-ascarisfemalejpg)"/><rect x="8" y="8" width="96" height="22" rx="4"/><text x="56" y="22.2">Cuerpo cilíndrico</text><path d="M214 268 L218 225 L201 188" marker-end="url(#arrow-ascarisfemalejpg)"/><rect x="154" y="268" width="138" height="22" rx="4"/><text x="223" y="282.2">Hembra adulta</text></svg></div>
+          <svg class="annotation-overlay ascaris-adult-labels" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><path class="leader" d="M112 83 L88 112 L48 112"/><text x="14" y="103">cuerpo cilíndrico</text></svg></div>
           <figcaption>
             <span class="tag">Vista macroscópica</span>
             <h4>Adulto de Ascaris lumbricoides</h4>
