@@ -1094,6 +1094,19 @@ body textarea {
 .treatment-micrograph img{max-height:390px}
 
 
+/* Fondo blanco uniforme para las estructuras moleculares */
+.treatment-visual-card:has(img[alt*="Estructura química"]),
+.treatment-visual-card:has(img[alt*="Fórmula química"]){background:#fff!important}
+.treatment-visual-card img[alt*="Estructura química"],
+.treatment-visual-card img[alt*="Fórmula química"]{
+  background-color:#fff!important;
+  background:#fff!important;
+  object-fit:contain;
+  mix-blend-mode:normal;
+  padding:14px;
+}
+.treatment-visual-card:has(img[alt*="Estructura química"]) figcaption,
+.treatment-visual-card:has(img[alt*="Fórmula química"]) figcaption{background:#fff!important}
 /* IMÁGENES DE TRATAMIENTO: CARGA ROBUSTA Y PRESENTACIÓN EDITORIAL */
 .treatment-visual-card{overflow:hidden}
 .treatment-visual-card img{width:100%;height:220px;display:block;object-fit:contain;background:#fff;padding:10px;color:transparent;font-size:0}
