@@ -1406,16 +1406,29 @@ textarea {
 }
 
 
-/* Flujo natural: texto, imágenes y apartados avanzan juntos al desplazarse */
-.hero-grid{align-items:start}
+/* Presentación definitiva de la portada: flujo natural y columnas alineadas */
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);
+  align-items:start;
+  gap:clamp(26px,4vw,48px);
+}
+.hero-grid>div:first-child{min-width:0}
 .hero-visual-column{
   position:static !important;
   inset:auto !important;
+  float:none !important;
   align-self:start;
+  display:grid;
+  grid-auto-rows:max-content;
+  gap:15px;
   width:auto !important;
+  min-width:0;
   max-height:none !important;
+  height:auto !important;
   overflow:visible !important;
-  margin:0;
+  margin:4px 0 0;
+  padding:0;
 }
 body.hero-gallery-fixed .hero-visual-column{
   position:static !important;
@@ -1424,12 +1437,121 @@ body.hero-gallery-fixed .hero-visual-column{
   max-height:none !important;
   overflow:visible !important;
 }
-@media(max-width:900px){
-  .hero-grid{grid-template-columns:1fr}
-  .hero-visual-column{position:static !important;margin-top:8px}
+.hero-photo-feature,.hero-photo-small{
+  display:block;
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid #dce7df;
+  border-radius:16px;
+  box-shadow:0 8px 22px rgba(18,55,42,.07);
+}
+.hero-photo-feature img{
+  display:block;
+  width:100%;
+  height:clamp(210px,22vw,270px);
+  object-fit:cover;
+  background:#f4f7f3;
+}
+.hero-photo-pair{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:12px;
+}
+.hero-photo-small img{
+  display:block;
+  width:100%;
+  height:clamp(105px,12vw,145px);
+  object-fit:cover;
+  background:#f4f7f3;
+}
+.hero-photo-feature figcaption,.hero-photo-small figcaption{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:5px;
+  padding:12px 13px;
+  color:#50635a;
+  font-size:11px;
+  line-height:1.55;
+}
+.hero-photo-feature figcaption strong,.hero-photo-small figcaption strong{
+  color:#194f43;
+  font-size:12px;
+}
+.hero-photo-feature figcaption a,.hero-photo-small figcaption a{
+  align-self:flex-start;
+  margin-top:2px;
+  color:#176b58;
+  font-size:10px;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.hero-visual-accordions{display:grid;gap:9px}
+.hero-visual-accordion{
+  margin:0;
+  background:rgba(255,255,255,.88);
+  border:1px solid #dce7df;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 13px rgba(18,55,42,.045);
+}
+.hero-visual-accordion summary{
+  position:relative;
+  display:block;
+  cursor:pointer;
+  list-style:none;
+  padding:13px 38px 13px 15px;
+  color:#194f43;
+  font-size:12px;
+  line-height:1.45;
+  font-weight:700;
+}
+.hero-visual-accordion summary::-webkit-details-marker{display:none}
+.hero-visual-accordion summary:after{
+  content:"+";
+  position:absolute;
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#27745f;
+  font-size:18px;
+  font-weight:400;
+}
+.hero-visual-accordion[open] summary:after{content:"−"}
+.hero-visual-accordion p{
+  margin:0;
+  padding:0 15px 14px;
+  color:#52645b;
+  font-size:11px;
+  line-height:1.7;
 }
 
-/* Justificación uniforme de los bloques de texto de todo el atlas */
+/* En móvil todo sigue en el flujo normal, debajo del texto */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .hero-visual-column{position:static !important;margin:0}
+  .hero-photo-feature img{height:clamp(190px,42vw,270px);object-fit:contain}
+  .hero-photo-small img{height:clamp(110px,25vw,170px);object-fit:contain}
+}
+@media(max-width:620px){
+  .hero-grid{gap:22px}
+  .hero-visual-column{gap:11px}
+  .hero-photo-pair{gap:9px}
+  .hero-photo-feature,.hero-photo-small{border-radius:12px}
+  .hero-photo-feature img{height:190px}
+  .hero-photo-small img{height:105px}
+  .hero-photo-feature figcaption,.hero-photo-small figcaption{padding:9px 10px;font-size:10px}
+  .hero-photo-feature figcaption strong,.hero-photo-small figcaption strong{font-size:11px}
+  .hero-visual-accordions{gap:7px}
+  .hero-visual-accordion summary{padding:11px 34px 11px 12px;font-size:11px}
+  .hero-visual-accordion p{padding:0 12px 12px;font-size:10px}
+}
+
+/* Justificación de los textos corridos en toda la página y las fichas */
 body p,
 body li,
 body figcaption,
@@ -1449,6 +1571,7 @@ body .detail p,
 body .detail li{
   text-align:justify !important;
   text-justify:inter-word;
+  hyphens:auto;
 }
 
 </style>
