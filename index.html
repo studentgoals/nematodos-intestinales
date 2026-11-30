@@ -599,9 +599,10 @@ section{padding:70px 0}
 .detail > p,.detail > ul{margin:0;padding:17px 21px 20px}
 .detail > ul{padding-left:40px;color:#526462;line-height:1.85}
 .detail > p{color:#526462;line-height:1.8}
-.morph-figure{margin:17px 17px 4px;padding:10px;background:#f5f8f4;border:1px solid #e0e9e1;border-radius:14px}
-.morph-figure svg{display:block;width:100%;height:auto;max-height:330px}
-.morph-figure figcaption{padding:7px 5px 2px;color:#718078;font-size:11px;line-height:1.5;text-align:center}
+.morph-figure,.info-figure{margin:16px 17px 5px;padding:10px;background:#f5f8f4;border:1px solid #e0e9e1;border-radius:14px}
+.morph-figure svg,.info-figure svg{display:block;width:100%;height:auto;max-height:340px}
+.info-figure figcaption{padding:7px 5px 2px;color:#718078;font-size:11px;line-height:1.5;text-align:center}
+@media(max-width:620px){.morph-figure,.info-figure{margin:11px 9px 4px;padding:6px}.morph-figure svg,.info-figure svg{max-height:none}}
 @media(max-width:620px){
   .detail summary{min-height:60px;padding:15px 16px;font-size:14px}
   .detail > p,.detail > ul{padding:15px 17px 18px}
@@ -1195,7 +1196,7 @@ section{padding:70px 0}
 <text x="480" y="253" font-size="11" fill="#526462">Tres labios rodean la boca</text>
 <text x="28" y="311" font-size="10" fill="#718078">Esquema didáctico, no a escala.</text>
 </svg>
-            <figcaption>Esquema anatómico de Ascaris lumbricoides. Las estructuras se representan de forma didáctica y no a escala.</figcaption>
+            
           </figure>
 
           <ul>
@@ -1211,6 +1212,7 @@ section{padding:70px 0}
 
         <details class="detail">
           <summary>Ciclo y patogenia</summary>
+          <figure class="info-figure cycle-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="cycle-ascaris-title cycle-ascaris-desc" xmlns="http://www.w3.org/2000/svg"><title id="cycle-ascaris-title">Ciclo fecal–oral y migración hepatopulmonar</title><desc id="cycle-ascaris-desc">Secuencia de transmisión de Ascaris lumbricoides: Huevos en heces; Maduración en suelo; Ingestión de huevo infectante; Larvas: intestino → hígado → pulmón; Adultos en intestino delgado.</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="43" font-size="17" font-weight="700" fill="#214f40">Ciclo fecal–oral y migración hepatopulmonar</text><path d="M148 140 H164 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M297 140 H313 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M446 140 H462 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M595 140 H611 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="40" cy="113" r="11" fill="#285744"/><text x="40" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><text x="84" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Huevos en heces</text><rect x="171" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="189" cy="113" r="11" fill="#285744"/><text x="189" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text><text x="233" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Maduración en suelo</text><rect x="320" y="94" width="124" height="92" rx="13" fill="#e4f0e7" stroke="#6d9b7d" stroke-width="2"/><circle cx="338" cy="113" r="11" fill="#285744"/><text x="338" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text><text x="382" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Ingestión de huevo infectante</text><rect x="469" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="487" cy="113" r="11" fill="#285744"/><text x="487" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text><text x="531" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Larvas: intestino → hígado → pulmón</text><rect x="618" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="636" cy="113" r="11" fill="#285744"/><text x="636" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text><text x="680" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Adultos en intestino delgado</text><text x="28" y="226" font-size="11" fill="#65786c">Esquema simplificado del ciclo; la duración y las rutas se describen en el texto de la ficha.</text></svg><figcaption><strong>Esquema del ciclo:</strong> Ascaris lumbricoides.</figcaption></figure>
           <p>
             Los huevos salen con las heces y embrionan en el ambiente. Tras
             la ingestión, las larvas realizan migración pulmonar y finalmente
@@ -1218,25 +1220,36 @@ section{padding:70px 0}
             dolor abdominal, malnutrición u obstrucción intestinal; la migración
             de adultos puede comprometer las vías biliares [1].
           </p>
-        
         </details>
 
         <details class="detail">
           <summary>Diagnóstico de laboratorio</summary>
+          <figure class="info-figure diagnosis-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="diagnosis-ascaris-title diagnosis-ascaris-desc" xmlns="http://www.w3.org/2000/svg"><title id="diagnosis-ascaris-title">Diagnóstico de laboratorio de Ascaris lumbricoides</title><desc id="diagnosis-ascaris-desc">Heces; Examen directo / concentración; búsqueda de Huevos fértiles o infértiles.</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="42" font-size="17" font-weight="700" fill="#214f40">Ruta de diagnóstico parasitológico</text>
+ <rect x="28" y="78" width="200" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="78" cy="119" r="25" fill="#e4f0e7"/><path d="M68 111 h20 v25 h-20z M72 106 h12" fill="none" stroke="#285744" stroke-width="2.5"/>
+ <text x="116" y="111" font-size="12" font-weight="700" fill="#285744">Muestra</text><text x="116" y="134" font-size="12" fill="#526462">Heces</text>
+ <path d="M235 134 H275 l-8 -6 m8 6 l-8 6" fill="none" stroke="#73927d" stroke-width="2"/>
+ <rect x="285" y="78" width="200" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="335" cy="119" r="25" fill="#e4f0e7"/><circle cx="335" cy="119" r="13" fill="none" stroke="#285744" stroke-width="2.5"/><path d="M345 129 l12 12" stroke="#285744" stroke-width="3" stroke-linecap="round"/>
+ <text x="373" y="111" font-size="12" font-weight="700" fill="#285744">Técnica</text><text x="373" y="132" font-size="11" fill="#526462">Examen directo / concentración</text>
+ <path d="M492 134 H532 l-8 -6 m8 6 l-8 6" fill="none" stroke="#73927d" stroke-width="2"/>
+ <rect x="542" y="78" width="190" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="586" cy="119" r="25" fill="#f7eadb"/><ellipse cx="586" cy="119" rx="13" ry="8" fill="none" stroke="#a66a3d" stroke-width="2"/><circle cx="580" cy="119" r="2" fill="#a66a3d"/><circle cx="592" cy="119" r="2" fill="#a66a3d"/>
+ <text x="622" y="111" font-size="12" font-weight="700" fill="#285744">Hallazgo</text><text x="622" y="131" font-size="10.5" fill="#526462">Huevos fértiles o infértiles</text>
+ <text x="28" y="222" font-size="11" fill="#65786c">En fase pulmonar pueden detectarse larvas en esputo; los huevos aparecen en heces tras la maduración intestinal.</text></svg><figcaption><strong>Esquema de diagnóstico:</strong> muestra, procedimiento y hallazgo orientativo.</figcaption></figure>
           <p>
             Identificación microscópica de huevos en heces, mediante examen directo o técnicas de concentración. También pueden recuperarse adultos expulsados por vía oral o fecal. Un resultado negativo no excluye la infección durante el periodo prepatente ni en infecciones por ejemplares de un solo sexo [1].
           </p>
-        
         </details>
 
         <details class="detail">
           <summary>Prevención</summary>
+          <figure class="info-figure prevention-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="prevention-ascaris-title prevention-ascaris-desc" xmlns="http://www.w3.org/2000/svg"><title id="prevention-ascaris-title">Prevención de Ascaris lumbricoides</title><desc id="prevention-ascaris-desc">Medidas preventivas: Lavado de manos; Lavar frutas y verduras; Agua segura; Saneamiento de excretas.</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="42" font-size="17" font-weight="700" fill="#214f40">Medidas preventivas clave</text><rect x="28" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="110" cy="124" r="31" fill="#e4f0e7"/><path d="M100 105 q-15 15 -7 30 q7 11 17 2 q10 -10 0 -29 M120 105 q15 15 7 30 q-7 11 -17 2" fill="none" stroke="#285744" stroke-width="3" stroke-linecap="round"/><text x="110" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Lavado de manos</text><rect x="212" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="294" cy="124" r="31" fill="#e4f0e7"/><path d="M282 102 l25 0 l-4 36 q-8 10 -17 0z M287 112 h15" fill="none" stroke="#285744" stroke-width="3" stroke-linejoin="round"/><text x="294" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Lavar frutas y verduras</text><rect x="396" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="478" cy="124" r="31" fill="#e4f0e7"/><path d="M478 100 C456 128 459 143 478 145 C497 143 500 128 478 100Z" fill="none" stroke="#285744" stroke-width="3"/><text x="478" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Agua segura</text><rect x="580" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="662" cy="124" r="31" fill="#e4f0e7"/><path d="M646 112 h32 v29 h-32z M652 106 h20 M656 121 h12 M656 130 h12" fill="none" stroke="#285744" stroke-width="3" stroke-linecap="round"/><text x="662" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Saneamiento de excretas</text><text x="28" y="237" font-size="11" fill="#65786c">La prevención se centra en interrumpir la vía de transmisión propia de esta especie.</text></svg><figcaption><strong>Infografía preventiva:</strong> medidas específicas para interrumpir la transmisión.</figcaption></figure>
           <p>
             Lavado de manos, lavado seguro de frutas y verduras, consumo de
             agua potable, eliminación sanitaria de excretas y evitar el uso
             de heces humanas sin tratar como fertilizante [5].
           </p>
-        
         </details>
 
       </div>
@@ -1399,7 +1412,7 @@ section{padding:70px 0}
 <text x="490" y="247" font-size="11" fill="#526462">Cuerpo pequeño y filiforme</text>
 <text x="28" y="311" font-size="10" fill="#718078">Esquema didáctico, no a escala.</text>
 </svg>
-            <figcaption>Esquema anatómico de Enterobius vermicularis. Las estructuras se representan de forma didáctica y no a escala.</figcaption>
+            
           </figure>
 
           <ul>
@@ -1415,6 +1428,7 @@ section{padding:70px 0}
 
         <details class="detail">
           <summary>Ciclo y manifestaciones</summary>
+          <figure class="info-figure cycle-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="cycle-enterobius-title cycle-enterobius-desc" xmlns="http://www.w3.org/2000/svg"><title id="cycle-enterobius-title">Ciclo directo con autoinfección perianal</title><desc id="cycle-enterobius-desc">Secuencia de transmisión de Enterobius vermicularis: Ingestión de huevos infectantes; Larvas eclosionan en intestino delgado; Adultos en ciego y colon; Oviposición perianal nocturna; Huevos infectantes en 4–6 h.</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="43" font-size="17" font-weight="700" fill="#214f40">Ciclo directo con autoinfección perianal</text><path d="M148 140 H164 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M297 140 H313 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M446 140 H462 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M595 140 H611 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="40" cy="113" r="11" fill="#285744"/><text x="40" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><text x="84" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Ingestión de huevos infectantes</text><rect x="171" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="189" cy="113" r="11" fill="#285744"/><text x="189" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text><text x="233" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Larvas eclosionan en intestino delgado</text><rect x="320" y="94" width="124" height="92" rx="13" fill="#e4f0e7" stroke="#6d9b7d" stroke-width="2"/><circle cx="338" cy="113" r="11" fill="#285744"/><text x="338" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text><text x="382" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Adultos en ciego y colon</text><rect x="469" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="487" cy="113" r="11" fill="#285744"/><text x="487" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text><text x="531" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Oviposición perianal nocturna</text><rect x="618" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="636" cy="113" r="11" fill="#285744"/><text x="636" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text><text x="680" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Huevos infectantes en 4–6 h</text><text x="28" y="226" font-size="11" fill="#65786c">Esquema simplificado del ciclo; la duración y las rutas se describen en el texto de la ficha.</text></svg><figcaption><strong>Esquema del ciclo:</strong> Enterobius vermicularis.</figcaption></figure>
           <p>
             La infección se adquiere principalmente al ingerir huevos
             infectantes. La hembra grávida migra por la noche a la región
@@ -1422,11 +1436,23 @@ section{padding:70px 0}
             También se describen inhalación accidental de huevos y retroinfección,
             aunque no constituyen las vías habituales [2].
           </p>
-        
         </details>
 
         <details class="detail">
           <summary>Diagnóstico de laboratorio</summary>
+          <figure class="info-figure diagnosis-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="diagnosis-enterobius-title diagnosis-enterobius-desc" xmlns="http://www.w3.org/2000/svg"><title id="diagnosis-enterobius-title">Diagnóstico de laboratorio de Enterobius vermicularis</title><desc id="diagnosis-enterobius-desc">Región perianal; Cinta adhesiva (Graham); búsqueda de Huevos asimétricos y planoconvexos.</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="42" font-size="17" font-weight="700" fill="#214f40">Ruta de diagnóstico parasitológico</text>
+ <rect x="28" y="78" width="200" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="78" cy="119" r="25" fill="#e4f0e7"/><path d="M68 111 h20 v25 h-20z M72 106 h12" fill="none" stroke="#285744" stroke-width="2.5"/>
+ <text x="116" y="111" font-size="12" font-weight="700" fill="#285744">Muestra</text><text x="116" y="134" font-size="12" fill="#526462">Región perianal</text>
+ <path d="M235 134 H275 l-8 -6 m8 6 l-8 6" fill="none" stroke="#73927d" stroke-width="2"/>
+ <rect x="285" y="78" width="200" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="335" cy="119" r="25" fill="#e4f0e7"/><circle cx="335" cy="119" r="13" fill="none" stroke="#285744" stroke-width="2.5"/><path d="M345 129 l12 12" stroke="#285744" stroke-width="3" stroke-linecap="round"/>
+ <text x="373" y="111" font-size="12" font-weight="700" fill="#285744">Técnica</text><text x="373" y="132" font-size="11" fill="#526462">Cinta adhesiva (Graham)</text>
+ <path d="M492 134 H532 l-8 -6 m8 6 l-8 6" fill="none" stroke="#73927d" stroke-width="2"/>
+ <rect x="542" y="78" width="190" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="586" cy="119" r="25" fill="#f7eadb"/><ellipse cx="586" cy="119" rx="13" ry="8" fill="none" stroke="#a66a3d" stroke-width="2"/><circle cx="580" cy="119" r="2" fill="#a66a3d"/><circle cx="592" cy="119" r="2" fill="#a66a3d"/>
+ <text x="622" y="111" font-size="12" font-weight="700" fill="#285744">Hallazgo</text><text x="622" y="131" font-size="10.5" fill="#526462">Huevos asimétricos y planoconvexos</text>
+ <text x="28" y="222" font-size="11" fill="#65786c">Tomar la muestra al despertar, antes del baño y de defecar; repetir en mañanas consecutivas. El coproparasitario tiene baja sensibilidad.</text></svg><figcaption><strong>Esquema de diagnóstico:</strong> muestra, procedimiento y hallazgo orientativo.</figcaption></figure>
           <p>
             Prueba de la cinta adhesiva transparente (método de Graham),
             aplicada en la región perianal al despertar, antes del baño
@@ -1434,18 +1460,17 @@ section{padding:70px 0}
             consecutivas para aumentar la sensibilidad. El examen rutinario
             de heces suele ser poco sensible [2].
           </p>
-        
         </details>
 
         <details class="detail">
           <summary>Prevención</summary>
+          <figure class="info-figure prevention-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="prevention-enterobius-title prevention-enterobius-desc" xmlns="http://www.w3.org/2000/svg"><title id="prevention-enterobius-title">Prevención de Enterobius vermicularis</title><desc id="prevention-enterobius-desc">Medidas preventivas: Lavado frecuente de manos; Uñas cortas y baño matutino; Lavar ropa y sábanas; Limpiar superficies.</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="42" font-size="17" font-weight="700" fill="#214f40">Medidas preventivas clave</text><rect x="28" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="110" cy="124" r="31" fill="#e4f0e7"/><path d="M100 105 q-15 15 -7 30 q7 11 17 2 q10 -10 0 -29 M120 105 q15 15 7 30 q-7 11 -17 2" fill="none" stroke="#285744" stroke-width="3" stroke-linecap="round"/><text x="110" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Lavado frecuente de manos</text><rect x="212" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="294" cy="124" r="31" fill="#e4f0e7"/><path d="M282 102 l25 0 l-4 36 q-8 10 -17 0z M287 112 h15" fill="none" stroke="#285744" stroke-width="3" stroke-linejoin="round"/><text x="294" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Uñas cortas y baño matutino</text><rect x="396" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="478" cy="124" r="31" fill="#e4f0e7"/><path d="M478 100 C456 128 459 143 478 145 C497 143 500 128 478 100Z" fill="none" stroke="#285744" stroke-width="3"/><text x="478" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Lavar ropa y sábanas</text><rect x="580" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="662" cy="124" r="31" fill="#e4f0e7"/><path d="M646 112 h32 v29 h-32z M652 106 h20 M656 121 h12 M656 130 h12" fill="none" stroke="#285744" stroke-width="3" stroke-linecap="round"/><text x="662" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Limpiar superficies</text><text x="28" y="237" font-size="11" fill="#65786c">La prevención se centra en interrumpir la vía de transmisión propia de esta especie.</text></svg><figcaption><strong>Infografía preventiva:</strong> medidas específicas para interrumpir la transmisión.</figcaption></figure>
           <p>
             Lavado de manos y uñas cortas, baño matutino, cambio diario de
             ropa interior, lavado de ropa de cama y limpieza de superficies.
             El manejo de convivientes debe seguir las recomendaciones sanitarias
             correspondientes [2].
           </p>
-        
         </details>
 
       </div>
@@ -1603,7 +1628,7 @@ section{padding:70px 0}
 <text x="512" y="132" font-size="10" fill="#718078">Esquema, no a escala.</text>
 <text x="28" y="311" font-size="10" fill="#718078">La proporción representada es orientativa.</text>
 </svg>
-            <figcaption>Esquema anatómico de Trichuris trichiura. Las estructuras se representan de forma didáctica y no a escala.</figcaption>
+            
           </figure>
 
           <ul>
@@ -1619,6 +1644,7 @@ section{padding:70px 0}
 
         <details class="detail">
           <summary>Ciclo y manifestaciones</summary>
+          <figure class="info-figure cycle-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="cycle-trichuris-title cycle-trichuris-desc" xmlns="http://www.w3.org/2000/svg"><title id="cycle-trichuris-title">Maduración ambiental e infección por ingestión</title><desc id="cycle-trichuris-desc">Secuencia de transmisión de Trichuris trichiura: Huevos no embrionados en heces; Embrionación en suelo (15–30 días); Ingestión de huevo infectante; Eclosión en intestino delgado; Adultos en ciego y colon.</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="43" font-size="17" font-weight="700" fill="#214f40">Maduración ambiental e infección por ingestión</text><path d="M148 140 H164 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M297 140 H313 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M446 140 H462 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M595 140 H611 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="40" cy="113" r="11" fill="#285744"/><text x="40" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><text x="84" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Huevos no embrionados en heces</text><rect x="171" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="189" cy="113" r="11" fill="#285744"/><text x="189" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text><text x="233" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Embrionación en suelo (15–30 días)</text><rect x="320" y="94" width="124" height="92" rx="13" fill="#e4f0e7" stroke="#6d9b7d" stroke-width="2"/><circle cx="338" cy="113" r="11" fill="#285744"/><text x="338" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text><text x="382" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Ingestión de huevo infectante</text><rect x="469" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="487" cy="113" r="11" fill="#285744"/><text x="487" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text><text x="531" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Eclosión en intestino delgado</text><rect x="618" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="636" cy="113" r="11" fill="#285744"/><text x="636" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text><text x="680" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Adultos en ciego y colon</text><text x="28" y="226" font-size="11" fill="#65786c">Esquema simplificado del ciclo; la duración y las rutas se describen en el texto de la ficha.</text></svg><figcaption><strong>Esquema del ciclo:</strong> Trichuris trichiura.</figcaption></figure>
           <p>
             Los huevos no embrionados salen con las heces y maduran en el suelo.
             Tras la ingestión, las larvas eclosionan y los adultos se fijan a
@@ -1626,27 +1652,38 @@ section{padding:70px 0}
             provocar dolor abdominal, diarrea, anemia y prolapso rectal,
             especialmente en niños [3].
           </p>
-        
         </details>
 
         <details class="detail">
           <summary>Diagnóstico de laboratorio</summary>
+          <figure class="info-figure diagnosis-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="diagnosis-trichuris-title diagnosis-trichuris-desc" xmlns="http://www.w3.org/2000/svg"><title id="diagnosis-trichuris-title">Diagnóstico de laboratorio de Trichuris trichiura</title><desc id="diagnosis-trichuris-desc">Heces; Examen coproparasitario / Kato-Katz; búsqueda de Huevos en barril con tapones polares.</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="42" font-size="17" font-weight="700" fill="#214f40">Ruta de diagnóstico parasitológico</text>
+ <rect x="28" y="78" width="200" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="78" cy="119" r="25" fill="#e4f0e7"/><path d="M68 111 h20 v25 h-20z M72 106 h12" fill="none" stroke="#285744" stroke-width="2.5"/>
+ <text x="116" y="111" font-size="12" font-weight="700" fill="#285744">Muestra</text><text x="116" y="134" font-size="12" fill="#526462">Heces</text>
+ <path d="M235 134 H275 l-8 -6 m8 6 l-8 6" fill="none" stroke="#73927d" stroke-width="2"/>
+ <rect x="285" y="78" width="200" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="335" cy="119" r="25" fill="#e4f0e7"/><circle cx="335" cy="119" r="13" fill="none" stroke="#285744" stroke-width="2.5"/><path d="M345 129 l12 12" stroke="#285744" stroke-width="3" stroke-linecap="round"/>
+ <text x="373" y="111" font-size="12" font-weight="700" fill="#285744">Técnica</text><text x="373" y="132" font-size="11" fill="#526462">Examen coproparasitario / Kato-Katz</text>
+ <path d="M492 134 H532 l-8 -6 m8 6 l-8 6" fill="none" stroke="#73927d" stroke-width="2"/>
+ <rect x="542" y="78" width="190" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="586" cy="119" r="25" fill="#f7eadb"/><ellipse cx="586" cy="119" rx="13" ry="8" fill="none" stroke="#a66a3d" stroke-width="2"/><circle cx="580" cy="119" r="2" fill="#a66a3d"/><circle cx="592" cy="119" r="2" fill="#a66a3d"/>
+ <text x="622" y="111" font-size="12" font-weight="700" fill="#285744">Hallazgo</text><text x="622" y="131" font-size="10.5" fill="#526462">Huevos en barril con tapones polares</text>
+ <text x="28" y="222" font-size="11" fill="#65786c">La identificación se basa en huevos característicos; Kato-Katz permite cuantificar huevos por gramo de heces y estimar intensidad.</text></svg><figcaption><strong>Esquema de diagnóstico:</strong> muestra, procedimiento y hallazgo orientativo.</figcaption></figure>
           <p>
             Identificación microscópica de huevos característicos en heces. En infecciones
             de baja intensidad pueden emplearse técnicas de concentración; el método
             de Kato-Katz permite estimar la carga parasitaria [3].
           </p>
-        
         </details>
 
         <details class="detail">
           <summary>Prevención</summary>
+          <figure class="info-figure prevention-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="prevention-trichuris-title prevention-trichuris-desc" xmlns="http://www.w3.org/2000/svg"><title id="prevention-trichuris-title">Prevención de Trichuris trichiura</title><desc id="prevention-trichuris-desc">Medidas preventivas: Saneamiento y letrinas; Lavado de manos; Lavar frutas y verduras; Agua segura y suelo no contaminado.</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="42" font-size="17" font-weight="700" fill="#214f40">Medidas preventivas clave</text><rect x="28" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="110" cy="124" r="31" fill="#e4f0e7"/><path d="M100 105 q-15 15 -7 30 q7 11 17 2 q10 -10 0 -29 M120 105 q15 15 7 30 q-7 11 -17 2" fill="none" stroke="#285744" stroke-width="3" stroke-linecap="round"/><text x="110" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Saneamiento y letrinas</text><rect x="212" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="294" cy="124" r="31" fill="#e4f0e7"/><path d="M282 102 l25 0 l-4 36 q-8 10 -17 0z M287 112 h15" fill="none" stroke="#285744" stroke-width="3" stroke-linejoin="round"/><text x="294" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Lavado de manos</text><rect x="396" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="478" cy="124" r="31" fill="#e4f0e7"/><path d="M478 100 C456 128 459 143 478 145 C497 143 500 128 478 100Z" fill="none" stroke="#285744" stroke-width="3"/><text x="478" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Lavar frutas y verduras</text><rect x="580" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="662" cy="124" r="31" fill="#e4f0e7"/><path d="M646 112 h32 v29 h-32z M652 106 h20 M656 121 h12 M656 130 h12" fill="none" stroke="#285744" stroke-width="3" stroke-linecap="round"/><text x="662" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Agua segura y suelo no contaminado</text><text x="28" y="237" font-size="11" fill="#65786c">La prevención se centra en interrumpir la vía de transmisión propia de esta especie.</text></svg><figcaption><strong>Infografía preventiva:</strong> medidas específicas para interrumpir la transmisión.</figcaption></figure>
           <p>
             Saneamiento, eliminación adecuada de excretas, lavado de manos
             y alimentos, agua segura y prevención de la contaminación del
             suelo con heces humanas [5].
           </p>
-        
         </details>
 
       </div>
@@ -1810,7 +1847,7 @@ section{padding:70px 0}
 <text x="488" y="270" font-size="10" fill="#718078">Dos pares de dientes ventrales</text>
 <text x="28" y="311" font-size="10" fill="#718078">Esquema didáctico; la bolsa copulatriz no se representa a escala.</text>
 </svg>
-            <figcaption>Esquema anatómico de Ancylostoma duodenale. Las estructuras se representan de forma didáctica y no a escala.</figcaption>
+            
           </figure>
 
           <ul>
@@ -1826,6 +1863,7 @@ section{padding:70px 0}
 
         <details class="detail">
           <summary>Ciclo y manifestaciones</summary>
+          <figure class="info-figure cycle-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="cycle-ancylostoma-title cycle-ancylostoma-desc" xmlns="http://www.w3.org/2000/svg"><title id="cycle-ancylostoma-title">Ciclo del suelo y penetración de larvas L3</title><desc id="cycle-ancylostoma-desc">Secuencia de transmisión de Ancylostoma duodenale: Huevos en heces; Larvas L1–L2 en suelo; Larva filariforme L3 infectante; Penetración cutánea y migración pulmonar; Adultos hematófagos en intestino.</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="43" font-size="17" font-weight="700" fill="#214f40">Ciclo del suelo y penetración de larvas L3</text><path d="M148 140 H164 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M297 140 H313 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M446 140 H462 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M595 140 H611 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="40" cy="113" r="11" fill="#285744"/><text x="40" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><text x="84" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Huevos en heces</text><rect x="171" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="189" cy="113" r="11" fill="#285744"/><text x="189" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text><text x="233" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Larvas L1–L2 en suelo</text><rect x="320" y="94" width="124" height="92" rx="13" fill="#e4f0e7" stroke="#6d9b7d" stroke-width="2"/><circle cx="338" cy="113" r="11" fill="#285744"/><text x="338" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text><text x="382" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Larva filariforme L3 infectante</text><rect x="469" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="487" cy="113" r="11" fill="#285744"/><text x="487" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text><text x="531" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Penetración cutánea y migración pulmonar</text><rect x="618" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="636" cy="113" r="11" fill="#285744"/><text x="636" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text><text x="680" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Adultos hematófagos en intestino</text><text x="28" y="226" font-size="11" fill="#65786c">Esquema simplificado del ciclo; la duración y las rutas se describen en el texto de la ficha.</text></svg><figcaption><strong>Esquema del ciclo:</strong> Ancylostoma duodenale.</figcaption></figure>
           <p>
             Las larvas L3 penetran la piel, pasan a circulación y migran
             a pulmones; después ascienden, se degluten y maduran en intestino
@@ -1834,29 +1872,40 @@ section{padding:70px 0}
             En determinadas condiciones, algunas larvas pueden permanecer
             temporalmente en hipobiosis [4].
           </p>
-        
         </details>
 
         <details class="detail">
           <summary>Diagnóstico de laboratorio</summary>
+          <figure class="info-figure diagnosis-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="diagnosis-ancylostoma-title diagnosis-ancylostoma-desc" xmlns="http://www.w3.org/2000/svg"><title id="diagnosis-ancylostoma-title">Diagnóstico de laboratorio de Ancylostoma duodenale</title><desc id="diagnosis-ancylostoma-desc">Heces; Examen coproparasitario; búsqueda de Huevos de uncinarias (no diferenciables).</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="42" font-size="17" font-weight="700" fill="#214f40">Ruta de diagnóstico parasitológico</text>
+ <rect x="28" y="78" width="200" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="78" cy="119" r="25" fill="#e4f0e7"/><path d="M68 111 h20 v25 h-20z M72 106 h12" fill="none" stroke="#285744" stroke-width="2.5"/>
+ <text x="116" y="111" font-size="12" font-weight="700" fill="#285744">Muestra</text><text x="116" y="134" font-size="12" fill="#526462">Heces</text>
+ <path d="M235 134 H275 l-8 -6 m8 6 l-8 6" fill="none" stroke="#73927d" stroke-width="2"/>
+ <rect x="285" y="78" width="200" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="335" cy="119" r="25" fill="#e4f0e7"/><circle cx="335" cy="119" r="13" fill="none" stroke="#285744" stroke-width="2.5"/><path d="M345 129 l12 12" stroke="#285744" stroke-width="3" stroke-linecap="round"/>
+ <text x="373" y="111" font-size="12" font-weight="700" fill="#285744">Técnica</text><text x="373" y="132" font-size="11" fill="#526462">Examen coproparasitario</text>
+ <path d="M492 134 H532 l-8 -6 m8 6 l-8 6" fill="none" stroke="#73927d" stroke-width="2"/>
+ <rect x="542" y="78" width="190" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="586" cy="119" r="25" fill="#f7eadb"/><ellipse cx="586" cy="119" rx="13" ry="8" fill="none" stroke="#a66a3d" stroke-width="2"/><circle cx="580" cy="119" r="2" fill="#a66a3d"/><circle cx="592" cy="119" r="2" fill="#a66a3d"/>
+ <text x="622" y="111" font-size="12" font-weight="700" fill="#285744">Hallazgo</text><text x="622" y="131" font-size="10.5" fill="#526462">Huevos de uncinarias (no diferenciables)</text>
+ <text x="28" y="222" font-size="11" fill="#65786c">El huevo no distingue A. duodenale de N. americanus. Para identificar especie pueden requerirse cultivo larvario, adultos o métodos moleculares.</text></svg><figcaption><strong>Esquema de diagnóstico:</strong> muestra, procedimiento y hallazgo orientativo.</figcaption></figure>
           <p>
             Detección de huevos de uncinarias en heces. La morfología del huevo no permite
             diferenciar A. duodenale de N. americanus. La identificación específica
             puede requerir cultivo larvario, examen de adultos o métodos moleculares,
             según la disponibilidad del laboratorio [4].
           </p>
-        
         </details>
 
         <details class="detail">
           <summary>Prevención</summary>
+          <figure class="info-figure prevention-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="prevention-ancylostoma-title prevention-ancylostoma-desc" xmlns="http://www.w3.org/2000/svg"><title id="prevention-ancylostoma-title">Prevención de Ancylostoma duodenale</title><desc id="prevention-ancylostoma-desc">Medidas preventivas: Usar calzado; Evitar contacto con suelo contaminado; Saneamiento de excretas; Higiene y control en zonas endémicas.</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="42" font-size="17" font-weight="700" fill="#214f40">Medidas preventivas clave</text><rect x="28" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="110" cy="124" r="31" fill="#e4f0e7"/><path d="M100 105 q-15 15 -7 30 q7 11 17 2 q10 -10 0 -29 M120 105 q15 15 7 30 q-7 11 -17 2" fill="none" stroke="#285744" stroke-width="3" stroke-linecap="round"/><text x="110" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Usar calzado</text><rect x="212" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="294" cy="124" r="31" fill="#e4f0e7"/><path d="M282 102 l25 0 l-4 36 q-8 10 -17 0z M287 112 h15" fill="none" stroke="#285744" stroke-width="3" stroke-linejoin="round"/><text x="294" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Evitar contacto con suelo contaminado</text><rect x="396" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="478" cy="124" r="31" fill="#e4f0e7"/><path d="M478 100 C456 128 459 143 478 145 C497 143 500 128 478 100Z" fill="none" stroke="#285744" stroke-width="3"/><text x="478" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Saneamiento de excretas</text><rect x="580" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="662" cy="124" r="31" fill="#e4f0e7"/><path d="M646 112 h32 v29 h-32z M652 106 h20 M656 121 h12 M656 130 h12" fill="none" stroke="#285744" stroke-width="3" stroke-linecap="round"/><text x="662" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Higiene y control en zonas endémicas</text><text x="28" y="237" font-size="11" fill="#65786c">La prevención se centra en interrumpir la vía de transmisión propia de esta especie.</text></svg><figcaption><strong>Infografía preventiva:</strong> medidas específicas para interrumpir la transmisión.</figcaption></figure>
           <p>
             Uso de calzado, saneamiento básico, disposición adecuada de
             excretas, evitar el contacto de la piel con suelo contaminado
             y programas de desparasitación en zonas endémicas conforme
             a las normas sanitarias [5].
           </p>
-        
         </details>
 
       </div>
@@ -2019,7 +2068,7 @@ section{padding:70px 0}
 <text x="488" y="270" font-size="10" fill="#718078">Dos placas cortantes semilunares</text>
 <text x="28" y="311" font-size="10" fill="#718078">Esquema didáctico; la bolsa copulatriz no se representa a escala.</text>
 </svg>
-            <figcaption>Esquema anatómico de Necator americanus. Las estructuras se representan de forma didáctica y no a escala.</figcaption>
+            
           </figure>
 
           <ul>
@@ -2035,33 +2084,45 @@ section{padding:70px 0}
 
         <details class="detail">
           <summary>Ciclo y manifestaciones</summary>
+          <figure class="info-figure cycle-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="cycle-necator-title cycle-necator-desc" xmlns="http://www.w3.org/2000/svg"><title id="cycle-necator-title">Ciclo del suelo y penetración cutánea de L3</title><desc id="cycle-necator-desc">Secuencia de transmisión de Necator americanus: Huevos en heces; Larvas L1–L2 en suelo; Larva filariforme L3 infectante; Penetración cutánea y migración pulmonar; Adultos hematófagos en intestino.</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="43" font-size="17" font-weight="700" fill="#214f40">Ciclo del suelo y penetración cutánea de L3</text><path d="M148 140 H164 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M297 140 H313 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M446 140 H462 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M595 140 H611 l-7 -5 m7 5 l-7 5" fill="none" stroke="#73927d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="40" cy="113" r="11" fill="#285744"/><text x="40" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><text x="84" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Huevos en heces</text><rect x="171" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="189" cy="113" r="11" fill="#285744"/><text x="189" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text><text x="233" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Larvas L1–L2 en suelo</text><rect x="320" y="94" width="124" height="92" rx="13" fill="#e4f0e7" stroke="#6d9b7d" stroke-width="2"/><circle cx="338" cy="113" r="11" fill="#285744"/><text x="338" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text><text x="382" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Larva filariforme L3 infectante</text><rect x="469" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="487" cy="113" r="11" fill="#285744"/><text x="487" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text><text x="531" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Penetración cutánea y migración pulmonar</text><rect x="618" y="94" width="124" height="92" rx="13" fill="#ffffff" stroke="#cddbd0" stroke-width="2"/><circle cx="636" cy="113" r="11" fill="#285744"/><text x="636" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text><text x="680" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#28483c">Adultos hematófagos en intestino</text><text x="28" y="226" font-size="11" fill="#65786c">Esquema simplificado del ciclo; la duración y las rutas se describen en el texto de la ficha.</text></svg><figcaption><strong>Esquema del ciclo:</strong> Necator americanus.</figcaption></figure>
           <p>
             La larva L3 penetra la piel, migra por circulación y pulmones,
             asciende por vías respiratorias, se deglute y madura en intestino
             delgado. La fijación y alimentación sanguínea pueden ocasionar
             pérdida crónica de sangre y anemia por deficiencia de hierro [4].
           </p>
-        
         </details>
 
         <details class="detail">
           <summary>Diagnóstico de laboratorio</summary>
+          <figure class="info-figure diagnosis-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="diagnosis-necator-title diagnosis-necator-desc" xmlns="http://www.w3.org/2000/svg"><title id="diagnosis-necator-title">Diagnóstico de laboratorio de Necator americanus</title><desc id="diagnosis-necator-desc">Heces; Examen coproparasitario; búsqueda de Huevos de uncinarias (no diferenciables).</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="42" font-size="17" font-weight="700" fill="#214f40">Ruta de diagnóstico parasitológico</text>
+ <rect x="28" y="78" width="200" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="78" cy="119" r="25" fill="#e4f0e7"/><path d="M68 111 h20 v25 h-20z M72 106 h12" fill="none" stroke="#285744" stroke-width="2.5"/>
+ <text x="116" y="111" font-size="12" font-weight="700" fill="#285744">Muestra</text><text x="116" y="134" font-size="12" fill="#526462">Heces</text>
+ <path d="M235 134 H275 l-8 -6 m8 6 l-8 6" fill="none" stroke="#73927d" stroke-width="2"/>
+ <rect x="285" y="78" width="200" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="335" cy="119" r="25" fill="#e4f0e7"/><circle cx="335" cy="119" r="13" fill="none" stroke="#285744" stroke-width="2.5"/><path d="M345 129 l12 12" stroke="#285744" stroke-width="3" stroke-linecap="round"/>
+ <text x="373" y="111" font-size="12" font-weight="700" fill="#285744">Técnica</text><text x="373" y="132" font-size="11" fill="#526462">Examen coproparasitario</text>
+ <path d="M492 134 H532 l-8 -6 m8 6 l-8 6" fill="none" stroke="#73927d" stroke-width="2"/>
+ <rect x="542" y="78" width="190" height="112" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/>
+ <circle cx="586" cy="119" r="25" fill="#f7eadb"/><ellipse cx="586" cy="119" rx="13" ry="8" fill="none" stroke="#a66a3d" stroke-width="2"/><circle cx="580" cy="119" r="2" fill="#a66a3d"/><circle cx="592" cy="119" r="2" fill="#a66a3d"/>
+ <text x="622" y="111" font-size="12" font-weight="700" fill="#285744">Hallazgo</text><text x="622" y="131" font-size="10.5" fill="#526462">Huevos de uncinarias (no diferenciables)</text>
+ <text x="28" y="222" font-size="11" fill="#65786c">Los huevos son indistinguibles de los de Ancylostoma. La identificación específica requiere métodos complementarios, como cultivo larvario o técnicas moleculares.</text></svg><figcaption><strong>Esquema de diagnóstico:</strong> muestra, procedimiento y hallazgo orientativo.</figcaption></figure>
           <p>
             Examen coproparasitario para detectar huevos de uncinarias. No es posible
             diferenciar N. americanus de A. duodenale solo por la morfología del huevo;
             la identificación específica requiere métodos complementarios [4].
           </p>
-        
         </details>
 
         <details class="detail">
           <summary>Prevención</summary>
+          <figure class="info-figure prevention-figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="prevention-necator-title prevention-necator-desc" xmlns="http://www.w3.org/2000/svg"><title id="prevention-necator-title">Prevención de Necator americanus</title><desc id="prevention-necator-desc">Medidas preventivas: Usar calzado; Evitar suelos contaminados; Eliminación sanitaria de heces; Intervenciones preventivas locales.</desc><rect x="8" y="8" width="744" height="254" rx="18" fill="#f5f8f4"/><text x="28" y="42" font-size="17" font-weight="700" fill="#214f40">Medidas preventivas clave</text><rect x="28" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="110" cy="124" r="31" fill="#e4f0e7"/><path d="M100 105 q-15 15 -7 30 q7 11 17 2 q10 -10 0 -29 M120 105 q15 15 7 30 q-7 11 -17 2" fill="none" stroke="#285744" stroke-width="3" stroke-linecap="round"/><text x="110" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Usar calzado</text><rect x="212" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="294" cy="124" r="31" fill="#e4f0e7"/><path d="M282 102 l25 0 l-4 36 q-8 10 -17 0z M287 112 h15" fill="none" stroke="#285744" stroke-width="3" stroke-linejoin="round"/><text x="294" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Evitar suelos contaminados</text><rect x="396" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="478" cy="124" r="31" fill="#e4f0e7"/><path d="M478 100 C456 128 459 143 478 145 C497 143 500 128 478 100Z" fill="none" stroke="#285744" stroke-width="3"/><text x="478" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Eliminación sanitaria de heces</text><rect x="580" y="78" width="166" height="130" rx="14" fill="#fff" stroke="#cddbd0" stroke-width="2"/><circle cx="662" cy="124" r="31" fill="#e4f0e7"/><path d="M646 112 h32 v29 h-32z M652 106 h20 M656 121 h12 M656 130 h12" fill="none" stroke="#285744" stroke-width="3" stroke-linecap="round"/><text x="662" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36574b">Intervenciones preventivas locales</text><text x="28" y="237" font-size="11" fill="#65786c">La prevención se centra en interrumpir la vía de transmisión propia de esta especie.</text></svg><figcaption><strong>Infografía preventiva:</strong> medidas específicas para interrumpir la transmisión.</figcaption></figure>
           <p>
             Caminar con calzado, mejorar el saneamiento, evitar la defecación
             al aire libre, proteger el suelo de contaminación fecal y cumplir
             las intervenciones preventivas de salud pública en zonas endémicas [5].
           </p>
-        
         </details>
 
       </div>
