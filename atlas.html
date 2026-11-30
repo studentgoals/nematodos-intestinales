@@ -603,7 +603,7 @@ footer strong{color:white}
       </figcaption>
     </figure>
     <figure class="figure">
-      <img src="https://www.cdc.gov/dpdx/enterobiasis/images/2/Evermicularis_egg_UVa.jpg"
+      <img src="https://www.cdc.gov/dpdx/enterobiasis/images/2/Ent_m_f.jpg"
            alt="Ejemplar adulto de Enterobius vermicularis" onerror="this.style.display='none'">
       <figcaption>
         <div class="figure-title">Fase evolutiva: adulto</div>
@@ -1104,6 +1104,22 @@ species.forEach(item => {
     }
   });
 });
+</script>
+
+
+<script>
+// Abre automáticamente la ficha cuando se accede desde la portada mediante un enlace con #sp-...
+function openSpeciesFromHash(){
+  const id = decodeURIComponent(location.hash.slice(1));
+  if(!id) return;
+  const target = document.getElementById(id);
+  if(target && target.classList.contains("species")){
+    document.querySelectorAll(".species").forEach(item => item.open = item === target);
+    setTimeout(() => target.scrollIntoView({behavior:"smooth",block:"start"}), 120);
+  }
+}
+window.addEventListener("DOMContentLoaded", openSpeciesFromHash);
+window.addEventListener("hashchange", openSpeciesFromHash);
 </script>
 
 </body>
