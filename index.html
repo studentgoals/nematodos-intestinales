@@ -713,21 +713,15 @@ section{padding:70px 0}
 
 .lightbox.open{display:flex}
 
-.lightbox img{
-  display:block;
-  max-width:94vw;
-  max-height:80vh;
-  width:auto;
-  height:auto;
-  object-fit:contain;
-  background:transparent;
-  transform:translate(0,0) scale(1);
-  transform-origin:center center;
-  cursor:default;
-  touch-action:none;
-  user-select:none;
-  -webkit-user-drag:none;
-}
+.lightbox-stage{position:relative;display:inline-block;max-width:94vw;max-height:80vh;line-height:0;transform:translate(0,0) scale(1);transform-origin:center center;touch-action:none;user-select:none}
+.lightbox-stage img{display:block;max-width:94vw;max-height:80vh;width:auto;height:auto;object-fit:contain;background:transparent;cursor:default;touch-action:none;user-select:none;-webkit-user-drag:none}
+.lightbox-annotations{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lightbox-annotations:empty{display:none}
+.lightbox-annotations path{fill:none;stroke:#f6c65b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.lightbox-annotations rect{fill:#153f36;fill-opacity:.96;stroke:#f6c65b;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.lightbox-annotations text{fill:#fff;font:700 10px Arial,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#153f36;stroke-width:1px;stroke-linejoin:round}
+.lightbox-stage.zoomed{cursor:grab}
+.lightbox-stage.dragging{cursor:grabbing}
 
 .lightbox-close{
   position:absolute;
@@ -797,7 +791,7 @@ section{padding:70px 0}
 
 @media(max-width:520px){
   .lightbox{padding:65px 10px 82px}
-  .lightbox img{max-width:96vw;max-height:76vh}
+  .lightbox-stage,.lightbox-stage img{max-width:96vw;max-height:76vh}
   .zoom-controls{gap:5px;bottom:12px}
   .zoom-controls button{min-width:36px;height:36px;padding:0 8px}
 }
@@ -2152,7 +2146,10 @@ section{padding:70px 0}
 
   <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen ampliada">×</button>
 
-  <img alt="Imagen parasitológica ampliada" id="lightboxImg" draggable="false">
+  <div class="lightbox-stage" id="lightboxStage">
+    <img alt="Imagen parasitológica ampliada" id="lightboxImg" draggable="false">
+    <svg class="lightbox-annotations" id="lightboxAnnotations" aria-hidden="true" viewBox="0 0 300 300" preserveAspectRatio="none"></svg>
+  </div>
 
   <div class="zoom-controls" role="group" aria-label="Controles de ampliación">
     <button type="button" id="zoomOut" aria-label="Alejar imagen" title="Alejar">−</button>
@@ -2378,6 +2375,8 @@ document.querySelectorAll('.figure img').forEach(img => {
 
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
+const lightboxStage = document.getElementById('lightboxStage');
+const lightboxAnnotations = document.getElementById('lightboxAnnotations');
 const lightboxClose = document.getElementById('lightboxClose');
 const zoomIn = document.getElementById('zoomIn');
 const zoomOut = document.getElementById('zoomOut');
@@ -2395,11 +2394,12 @@ let dragOriginX = 0;
 let dragOriginY = 0;
 
 function updateZoom(){
-  lightboxImg.style.transform = `translate(${imageOffsetX}px,${imageOffsetY}px) scale(${imageZoom})`;
+  lightboxStage.style.transform = `translate(${imageOffsetX}px,${imageOffsetY}px) scale(${imageZoom})`;
+  lightboxStage.classList.toggle('zoomed',imageZoom > 1);
+  lightboxStage.classList.toggle('dragging',isDragging);
   zoomLevel.textContent = Math.round(imageZoom * 100) + '%';
   zoomOut.disabled = imageZoom <= 1;
   zoomIn.disabled = imageZoom >= 5;
-  lightboxImg.style.cursor = imageZoom > 1 ? (isDragging ? 'grabbing' : 'grab') : 'default';
 }
 
 function resetZoom(){
@@ -2408,6 +2408,7 @@ function resetZoom(){
   imageOffsetY = 0;
   isDragging = false;
   lightboxImg.classList.remove('dragging');
+  lightboxStage.classList.remove('dragging');
   updateZoom();
 }
 
@@ -2417,7 +2418,7 @@ function changeZoom(nextZoom, pointerX, pointerY){
   if(newZoom === oldZoom) return;
 
   if(typeof pointerX === 'number' && typeof pointerY === 'number'){
-    const rect = lightboxImg.getBoundingClientRect();
+    const rect = lightboxStage.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
     const ratio = newZoom / oldZoom;
@@ -2439,6 +2440,29 @@ function openLightbox(img){
   previousFocus = document.activeElement;
   lightboxImg.src = img.currentSrc || img.src;
   lightboxImg.alt = img.alt || 'Imagen parasitológica ampliada';
+
+  // Las flechas y rótulos se copian al visor y se amplían junto con la fotografía.
+  lightboxAnnotations.replaceChildren();
+  const sourceOverlay = img.parentElement.querySelector('.annotation-overlay');
+  if(sourceOverlay){
+    const clone = sourceOverlay.cloneNode(true);
+    clone.querySelectorAll('[id]').forEach(node => {
+      const oldId = node.id;
+      const newId = oldId + '-zoom';
+      node.id = newId;
+      clone.querySelectorAll('*').forEach(child => {
+        for(const attr of [...child.attributes]){
+          child.setAttribute(attr.name,attr.value.replaceAll('url(#'+oldId+')','url(#'+newId+')'));
+        }
+      });
+    });
+    lightboxAnnotations.setAttribute('viewBox',clone.getAttribute('viewBox') || '0 0 300 300');
+    lightboxAnnotations.setAttribute('preserveAspectRatio','none');
+    lightboxAnnotations.replaceChildren(...[...clone.childNodes]);
+  }else{
+    lightboxAnnotations.replaceChildren();
+  }
+
   resetZoom();
   lightbox.classList.add('open');
   lightbox.setAttribute('aria-hidden','false');
@@ -2453,6 +2477,7 @@ function closeLightbox(){
   lightbox.setAttribute('aria-hidden','true');
   document.body.classList.remove('lightbox-open');
   lightboxImg.removeAttribute('src');
+  lightboxAnnotations.replaceChildren();
   resetZoom();
 
   if(previousFocus && typeof previousFocus.focus === 'function'){
