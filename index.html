@@ -1179,13 +1179,18 @@ textarea {
   font-family: 'DM Sans', Arial, Helvetica, sans-serif !important;
 }
 
-/* Corrección específica del título principal: evita una fuente distinta en la palabra resaltada */
-.hero h1,
-.hero h1 span {
+/* Título principal: una sola tipografía y herencia exacta para la palabra resaltada */
+.hero h1 {
   font-family: 'DM Sans', Arial, Helvetica, sans-serif !important;
   font-style: normal !important;
-  font-variant: normal !important;
   font-weight: 700 !important;
+}
+.hero h1 span {
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: inherit !important;
+  font-stretch: inherit !important;
+  font-variant: inherit !important;
 }
 
 </style>
