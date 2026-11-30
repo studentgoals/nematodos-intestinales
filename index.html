@@ -1206,6 +1206,130 @@ textarea {
   text-align: justify;
 }
 
+
+/* Galería científica de la portada */
+.home-micro-section {
+  padding: 54px 0 62px;
+  background: #fff;
+}
+.home-micro-heading {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:28px;
+  margin-bottom:24px;
+}
+.home-micro-heading h2 {
+  margin:8px 0 0;
+  color:var(--green-dark);
+  font-size:clamp(24px,3vw,34px);
+  line-height:1.2;
+}
+.home-micro-heading > p {
+  max-width:340px;
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+.home-micro-gallery {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+.home-micro-card {
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  border:1px solid #e2e9e3;
+  border-radius:16px;
+  background:#fbfcfa;
+  box-shadow:0 8px 22px #153d3509;
+}
+.home-micro-card img {
+  display:block;
+  width:100%;
+  height:190px;
+  object-fit:contain;
+  padding:10px;
+  background:#f3f5f1;
+}
+.home-micro-card figcaption {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:13px 14px 15px;
+  color:var(--ink);
+  font-size:13px;
+  line-height:1.4;
+}
+.home-micro-card figcaption strong {font-weight:700}
+.home-micro-card figcaption span {color:var(--muted);font-size:11px}
+.home-micro-source {
+  margin:14px 0 0;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.6;
+}
+@media(max-width:900px) {
+  .home-micro-gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-micro-card img {height:205px}
+}
+@media(max-width:620px) {
+  .hero {padding:34px 0 38px}
+  .hero-grid {gap:24px}
+  .hero h1 {font-size:clamp(36px,10vw,52px);line-height:1.08;letter-spacing:-1.3px}
+  .hero p {font-size:14px;line-height:1.65}
+  .hero-art {min-height:210px;border-radius:20px}
+  .hero-illustration {max-height:190px}
+  .home-scientific-intro {margin:15px 0 18px}
+  .home-scientific-intro h2 {font-size:23px;line-height:1.2}
+  .home-scientific-intro p {font-size:13px;line-height:1.72;text-align:left;margin-bottom:11px}
+  .publication-authors {padding:13px 14px;margin:15px 0 17px}
+  .publication-authors p {font-size:11px;line-height:1.65}
+  .home-micro-section {padding:36px 0 42px}
+  .home-micro-heading {display:block;margin-bottom:17px}
+  .home-micro-heading h2 {font-size:25px}
+  .home-micro-heading > p {margin-top:8px;font-size:12px}
+  .home-micro-gallery {
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    padding:2px 2px 13px;
+    margin-right:-4px;
+    scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .home-micro-card {flex:0 0 78%;scroll-snap-align:start}
+  .home-micro-card img {height:190px}
+  .home-micro-card figcaption {padding:11px 12px 13px}
+  .home-micro-source {font-size:10px}
+  .nav {gap:8px}
+  .brand {font-size:14px;white-space:nowrap}
+  .navlinks {gap:6px;min-width:0}
+  .navlinks a:not(.btn) {
+    display:inline-flex;
+    align-items:center;
+    font-size:10px;
+    padding:6px 3px;
+    white-space:nowrap;
+  }
+  .navlinks .btn {font-size:10px;padding:9px 10px;white-space:nowrap}
+  .species-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .species-card {padding:15px 12px}
+  .species-card h3 {font-size:14px;overflow-wrap:anywhere}
+  .species-card em {font-size:10px}
+  section {padding:38px 0}
+}
+@media(max-width:380px) {
+  .navlinks a:not(.btn) {display:none}
+  .species-grid {grid-template-columns:1fr}
+  .home-micro-card {flex-basis:86%}
+  .institution-logo.unmsm {width:132px}
+  .institution-logo.faculty {width:52px}
+}
+
 </style>
 </head>
 
@@ -1304,6 +1428,37 @@ textarea {
         </svg>
         <div class="art-label">MORFOLOGÍA · CICLO · DIAGNÓSTICO</div>
       </div>
+    </div>
+  </section>
+
+  <section class="home-micro-section" aria-labelledby="home-micro-title">
+    <div class="wrap">
+      <div class="home-micro-heading">
+        <div>
+          <div class="eyebrow">Atlas visual · Referencias microscópicas</div>
+          <h2 id="home-micro-title">Una primera mirada a las formas parasitarias.</h2>
+        </div>
+        <p>Imágenes de referencia para reconocer adultos y huevos de importancia diagnóstica.</p>
+      </div>
+      <div class="home-micro-gallery">
+        <figure class="home-micro-card">
+          <img src="https://www.cdc.gov/dpdx/ascariasis/images/5/Ascaris_female.jpg" alt="Ejemplar adulto hembra de Ascaris lumbricoides" loading="lazy" decoding="async">
+          <figcaption><strong><i>Ascaris lumbricoides</i></strong><span>Adulto · morfología externa</span></figcaption>
+        </figure>
+        <figure class="home-micro-card">
+          <img src="https://www.cdc.gov/dpdx/enterobiasis/images/1/Evermicularis_egg_HBa.jpg" alt="Huevo de Enterobius vermicularis observado mediante microscopía" loading="lazy" decoding="async">
+          <figcaption><strong><i>Enterobius vermicularis</i></strong><span>Huevo · diagnóstico perianal</span></figcaption>
+        </figure>
+        <figure class="home-micro-card">
+          <img src="https://www.cdc.gov/dpdx/trichuriasis/images/1/Trichuris_trichiura_egg1.jpg" alt="Huevo de Trichuris trichiura con tapones polares" loading="lazy" decoding="async">
+          <figcaption><strong><i>Trichuris trichiura</i></strong><span>Huevo · tapones polares</span></figcaption>
+        </figure>
+        <figure class="home-micro-card">
+          <img src="https://www.cdc.gov/dpdx/hookworm/images/1/Hookworm_egg_wtmt.jpg" alt="Huevo de uncinaria en preparación húmeda de heces" loading="lazy" decoding="async">
+          <figcaption><strong>Uncinarias</strong><span>Huevo · <i>Ancylostoma</i> / <i>Necator</i></span></figcaption>
+        </figure>
+      </div>
+      <p class="home-micro-source">Imágenes de referencia: CDC, DPDx. La morfología del huevo de uncinaria no permite diferenciar por sí sola <i>Ancylostoma duodenale</i> de <i>Necator americanus</i>.</p>
     </div>
   </section>
 
