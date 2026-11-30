@@ -1427,7 +1427,8 @@ textarea {
   max-height:none !important;
   height:auto !important;
   overflow:visible !important;
-  margin:4px 0 0;
+  /* Desciende la galería para equilibrarla con el bloque del título y evitar el vacío superior */
+  margin:clamp(62px,6.5vw,88px) 0 0;
   padding:0;
 }
 body.hero-gallery-fixed .hero-visual-column{
