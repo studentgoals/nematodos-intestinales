@@ -505,28 +505,54 @@ section{padding:70px 0}
 
 .figure .photo{
   height:390px;
-  background:#e7eee8;
+  padding:14px;
+  background:
+    radial-gradient(circle at 50% 45%,#ffffff 0%,#f8faf7 58%,#eaf1eb 100%);
   display:flex;
   align-items:center;
   justify-content:center;
   overflow:hidden;
   position:relative;
+  border-bottom:1px solid #e4ebe5;
+}
+
+.figure .photo::after{
+  content:"Ampliar imagen";
+  position:absolute;
+  right:13px;
+  bottom:12px;
+  z-index:1;
+  padding:6px 10px;
+  border:1px solid #dce7de;
+  border-radius:30px;
+  background:#ffffffed;
+  color:#315e49;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.02em;
+  pointer-events:none;
+  box-shadow:0 3px 12px #153f3610;
 }
 
 .figure img{
   width:100%;
   height:100%;
+  max-width:100%;
+  max-height:100%;
   object-fit:contain;
+  object-position:center;
   display:block;
-  background:#f3f5f1;
+  background:transparent;
   cursor:zoom-in;
+  border-radius:9px;
+  transition:transform .25s ease,filter .25s ease;
 }
 
-.figure img.cover{object-fit:cover}
-
-.figure img[data-placeholder="1"]{
-  cursor:default;
-}
+.figure .photo:hover img{transform:scale(1.025)}
+.figure img[data-placeholder="1"]{cursor:default}
+.figure img:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.figure .photo:has(img[data-placeholder="1"])::after{display:none}
+.figure img[data-placeholder="1"] + .zoom-hint{display:none}
 
 .figure figcaption{padding:18px 20px}
 
@@ -827,7 +853,7 @@ section{padding:70px 0}
   .gallery,
   .detail-grid{grid-template-columns:1fr}
 
-  .figure .photo{height:270px}
+  .figure .photo{height:310px;padding:9px}
 
   .facts{grid-template-columns:1fr 1fr}
 
@@ -1077,7 +1103,7 @@ section{padding:70px 0}
           <div class="photo">
             <img
               alt="Ascaris lumbricoides adulto hembra"
-              class="cover"
+             
               decoding="async"
               loading="lazy"
               src="https://www.cdc.gov/dpdx/ascariasis/images/5/Ascaris_female.jpg"
@@ -1099,10 +1125,10 @@ section{padding:70px 0}
         <figure class="figure">
           <div class="photo">
             <img
-              alt="Huevo fértil de Ascaris lumbricoides"
+              alt="Huevo fértil de Ascaris lumbricoides en preparación húmeda"
               decoding="async"
               loading="lazy"
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/A_lumbricoides_fertilized_egg.jpg"
+              src="https://www.cdc.gov/dpdx/ascariasis/images/2/Ascaris_fertile_BAM1.jpg"
               data-fallback="assets/ilustraciones/ascaris-huevo.svg">
           </div>
           <figcaption>
@@ -1113,7 +1139,7 @@ section{padding:70px 0}
               que puede teñirse de pardo por pigmentos biliares. Mide aproximadamente
               45–75 µm de longitud; la cubierta externa puede estar ausente (forma decorticada).
             </p>
-            <a class="source" href="https://commons.wikimedia.org/wiki/File:A_lumbricoides_fertilized_egg.jpg" target="_blank" rel="noopener noreferrer">Fuente: Wikimedia Commons · Huevo fértil ↗</a>
+            <a class="source" href="https://www.cdc.gov/dpdx/ascariasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Huevo fértil de Ascaris ↗</a>
           </figcaption>
         </figure>
 
@@ -1289,10 +1315,10 @@ section{padding:70px 0}
         <figure class="figure">
           <div class="photo">
             <img
-              alt="Adultos de Enterobius vermicularis"
+              alt="Ejemplares adultos macho y hembra de Enterobius vermicularis"
               decoding="async"
               loading="lazy"
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Adult_Enterobius_vermicularis.jpg"
+              src="https://www.cdc.gov/dpdx/enterobiasis/images/2/Ent_m_f.jpg"
               data-fallback="assets/ilustraciones/enterobius-adulto.svg">
           </div>
           <figcaption>
@@ -1303,17 +1329,17 @@ section{padding:70px 0}
               larga y puntiaguda. El macho es menor, de 2–5 mm, con extremo
               posterior curvado.
             </p>
-            <a class="source" href="https://commons.wikimedia.org/wiki/File:Adult_Enterobius_vermicularis.jpg" target="_blank" rel="noopener noreferrer">Fuente: Wikimedia Commons · Adultos ↗</a>
+            <a class="source" href="https://www.cdc.gov/dpdx/enterobiasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Adultos macho y hembra ↗</a>
           </figcaption>
         </figure>
 
         <figure class="figure">
           <div class="photo">
             <img
-              alt="Huevo de Enterobius vermicularis"
+              alt="Huevos de Enterobius vermicularis en preparación microscópica"
               decoding="async"
               loading="lazy"
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Enterobius_vermicularis_egg.jpg"
+              src="https://www.cdc.gov/dpdx/enterobiasis/images/1/Evermicularis_egg_HBa.jpg"
               data-fallback="assets/ilustraciones/enterobius-huevo.svg">
           </div>
           <figcaption>
@@ -1324,14 +1350,14 @@ section{padding:70px 0}
               que le confiere una morfología planoconvexa. Mide aproximadamente
               50–60 × 20–30 µm y presenta una cubierta lisa y relativamente delgada.
             </p>
-            <a class="source" href="https://www.cdc.gov/dpdx/enterobiasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Enterobiasis ↗</a>
+            <a class="source" href="https://www.cdc.gov/dpdx/enterobiasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Huevos en preparación húmeda ↗</a>
           </figcaption>
         </figure>
 
         <figure class="figure">
           <div class="photo">
             <img
-              alt="Huevo de Enterobius vermicularis en preparación microscópica"
+              alt="Huevo de Enterobius vermicularis observado en preparación húmeda"
               decoding="async"
               loading="lazy"
               src="https://www.cdc.gov/dpdx/enterobiasis/images/1/Evermicularis_egg_wtmt.jpg"
@@ -1345,7 +1371,7 @@ section{padding:70px 0}
               larva y pueden volverse infectantes en unas 4–6 horas bajo
               condiciones óptimas. Esta rapidez explica la facilidad de transmisión.
             </p>
-            <a class="source" href="https://www.cdc.gov/dpdx/enterobiasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Enterobiasis ↗</a>
+            <a class="source" href="https://www.cdc.gov/dpdx/enterobiasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Huevo en preparación microscópica ↗</a>
           </figcaption>
         </figure>
 
@@ -1498,11 +1524,11 @@ section{padding:70px 0}
         <figure class="figure">
           <div class="photo">
             <img
-              alt="Adulto de Trichuris trichiura"
-              class="cover"
+              alt="Ejemplar adulto de Trichuris trichiura recuperado durante colonoscopia"
+             
               decoding="async"
               loading="lazy"
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Adult_Trichuris_female_human_whipworm_PHIL_414_lores.jpg"
+              src="https://www.cdc.gov/dpdx/trichuriasis/images/4/T_trichiura_adult_HB1.jpg"
               data-fallback="assets/ilustraciones/trichuris-adulto.svg">
           </div>
           <figcaption>
@@ -1513,17 +1539,17 @@ section{padding:70px 0}
               intestinal; la posterior es más gruesa. Los machos miden
               aproximadamente 30–45 mm y las hembras 35–50 mm.
             </p>
-            <a class="source" href="https://commons.wikimedia.org/wiki/File:Adult_Trichuris_female_human_whipworm_PHIL_414_lores.jpg" target="_blank" rel="noopener noreferrer">Fuente: Wikimedia Commons · Adulto de Trichuris ↗</a>
+            <a class="source" href="https://www.cdc.gov/dpdx/trichuriasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Adulto de Trichuris ↗</a>
           </figcaption>
         </figure>
 
         <figure class="figure">
           <div class="photo">
             <img
-              alt="Huevo de Trichuris trichiura"
+              alt="Huevo de Trichuris trichiura con tapones polares en preparación teñida con yodo"
               decoding="async"
               loading="lazy"
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Egg_of_Trichuris_trichiura.jpg"
+              src="https://www.cdc.gov/dpdx/trichuriasis/images/1/Trichuris_trichiura_egg1.jpg"
               data-fallback="assets/ilustraciones/trichuris-huevo.svg">
           </div>
           <figcaption>
@@ -1535,14 +1561,14 @@ section{padding:70px 0}
               prominentes y simétricos. Sus dimensiones aproximadas son
               de 50–55 × 22–24 µm.
             </p>
-            <a class="source" href="https://www.cdc.gov/dpdx/trichuriasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Trichuriasis ↗</a>
+            <a class="source" href="https://www.cdc.gov/dpdx/trichuriasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Huevo con tapones polares ↗</a>
           </figcaption>
         </figure>
 
         <figure class="figure">
           <div class="photo">
             <img
-              alt="Huevo no embrionado de Trichuris trichiura"
+              alt="Huevo no embrionado de Trichuris trichiura en preparación húmeda"
               decoding="async"
               loading="lazy"
               src="https://www.cdc.gov/dpdx/trichuriasis/images/1/Trichuris_trichiura_egg2.jpg"
@@ -1557,7 +1583,7 @@ section{padding:70px 0}
               ambientales. La forma infectante se ingiere con suelo o alimentos
               contaminados.
             </p>
-            <a class="source" href="https://www.cdc.gov/dpdx/trichuriasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Trichuriasis ↗</a>
+            <a class="source" href="https://www.cdc.gov/dpdx/trichuriasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Huevo no embrionado ↗</a>
           </figcaption>
         </figure>
 
@@ -1702,10 +1728,10 @@ section{padding:70px 0}
         <figure class="figure">
           <div class="photo">
             <img
-              alt="Extremo anterior de Ancylostoma duodenale"
+              alt="Extremo anterior de Ancylostoma duodenale con cápsula bucal y dientes"
               decoding="async"
               loading="lazy"
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Ancylostoma_duodenale_boca.jpg"
+              src="https://www.cdc.gov/dpdx/hookworm/images/4/Aduodenale_head_A.jpg"
               data-fallback="assets/ilustraciones/ancylostoma-adulto.svg">
           </div>
           <figcaption>
@@ -1716,17 +1742,17 @@ section{padding:70px 0}
               presenta dientes que permiten la fijación a la mucosa
               intestinal y la alimentación hematófaga.
             </p>
-            <a class="source" href="https://commons.wikimedia.org/wiki/File:Ancylostoma_duodenale_boca.jpg" target="_blank" rel="noopener noreferrer">Fuente: Wikimedia Commons · Cápsula bucal ↗</a>
+            <a class="source" href="https://www.cdc.gov/dpdx/hookworm/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Extremo anterior de Ancylostoma ↗</a>
           </figcaption>
         </figure>
 
         <figure class="figure">
           <div class="photo">
             <img
-              alt="Huevo de uncinaria"
+              alt="Huevo de uncinaria en preparación húmeda microscópica"
               decoding="async"
               loading="lazy"
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Ancylostoma_duodenale_egg.jpg"
+              src="https://www.cdc.gov/dpdx/hookworm/images/1/Hookworm_egg_wtmt.jpg"
               data-fallback="assets/ilustraciones/ancylostoma-huevo.svg">
           </div>
           <figcaption>
@@ -1738,7 +1764,7 @@ section{padding:70px 0}
               duodenale y Necator americanus son morfológicamente indistinguibles
               mediante el examen coproparasitario convencional [4].
             </p>
-            <a class="source" href="https://www.cdc.gov/dpdx/hookworm/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Hookworm ↗</a>
+            <a class="source" href="https://www.cdc.gov/dpdx/hookworm/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Huevo de uncinaria ↗</a>
           </figcaption>
         </figure>
 
@@ -1958,10 +1984,10 @@ section{padding:70px 0}
         <figure class="figure">
           <div class="photo">
             <img
-              alt="Larva filariforme L3 de Necator americanus"
+              alt="Larva filariforme L3 de uncinaria en preparación húmeda; imagen representativa no específica de especie"
               decoding="async"
               loading="lazy"
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Necator_Americanus_L3_x1000_12-2007.jpg"
+              src="https://www.cdc.gov/dpdx/hookworm/images/3/Hookworm_filariform_C.jpg"
               data-fallback="assets/ilustraciones/necator-fase.svg">
           </div>
           <figcaption>
@@ -1972,7 +1998,7 @@ section{padding:70px 0}
               constituye la fase infectante y penetra la piel; posteriormente
               migra por circulación hacia los pulmones antes de ser deglutida.
             </p>
-            <a class="source" href="https://commons.wikimedia.org/wiki/File:Necator_Americanus_L3_x1000_12-2007.jpg" target="_blank" rel="noopener noreferrer">Fuente: Wikimedia Commons · Larva L3 ↗</a>
+            <a class="source" href="https://www.cdc.gov/dpdx/hookworm/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Larva filariforme L3 representativa ↗</a>
           </figcaption>
         </figure>
 
@@ -2529,7 +2555,16 @@ function closeLightbox(){
 }
 
 document.querySelectorAll('.figure img').forEach(img => {
+  img.setAttribute('tabindex',img.dataset.placeholder === '1' ? '-1' : '0');
+  img.setAttribute('role','button');
+  img.setAttribute('aria-label',(img.alt || 'Imagen parasitológica') + '. Activar para ampliar.');
   img.addEventListener('click',() => openLightbox(img));
+  img.addEventListener('keydown',event => {
+    if(event.key === 'Enter' || event.key === ' '){
+      event.preventDefault();
+      openLightbox(img);
+    }
+  });
 });
 
 /* Ampliación de los esquemas SVG con el mismo visor y controles de zoom */
