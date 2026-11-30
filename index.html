@@ -2846,7 +2846,7 @@ function handleImageError(img){
   }
 }
 
-document.querySelectorAll('.species-page img').forEach(img => {
+document.querySelectorAll('.species-page img, .real-info-image-link img').forEach(img => {
   img.addEventListener('error',() => {
     handleImageError(img);
   });
