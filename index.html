@@ -2930,9 +2930,25 @@ function navigate(hash){
   renderRoute();
 }
 
+let atlasReturnPosition = null;
+
 function openAtlas(id='ascaris'){
   if(!speciesIds.includes(id)){
     id='ascaris';
+  }
+
+  if(!atlas.classList.contains('active')){
+    atlasReturnPosition = {
+      scrollY: window.scrollY,
+      hash: window.location.hash || '#inicio'
+    };
+
+    /* Guarda la posición en la entrada anterior del historial */
+    history.replaceState(
+      {...(history.state || {}), __nematoScrollY: window.scrollY},
+      '',
+      window.location.href
+    );
   }
 
   navigate('#atlas-' + id);
@@ -2977,6 +2993,21 @@ function showHome(section='inicio'){
     section='inicio';
   }
 
+  /* Al volver desde una ficha, recupera el punto exacto de la portada */
+  if(section === 'inicio' && atlas.classList.contains('active') && atlasReturnPosition){
+    const previousPosition = atlasReturnPosition;
+    atlasReturnPosition = null;
+    navigate(previousPosition.hash);
+
+    requestAnimationFrame(() => {
+      window.scrollTo({
+        top: previousPosition.scrollY,
+        behavior:'auto'
+      });
+    });
+    return;
+  }
+
   navigate('#' + section);
 
   if(section !== 'inicio'){
@@ -3005,6 +3036,13 @@ function showHome(section='inicio'){
 
 window.addEventListener('popstate',() => {
   renderRoute();
+
+  const savedScrollY = history.state && history.state.__nematoScrollY;
+  if(Number.isFinite(savedScrollY)){
+    requestAnimationFrame(() => {
+      window.scrollTo({top:savedScrollY, behavior:'auto'});
+    });
+  }
 });
 
 /* Abrir correctamente una ruta compartida */
