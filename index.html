@@ -668,22 +668,34 @@ section{padding:70px 0}
   z-index:100;
   align-items:center;
   justify-content:center;
-  padding:25px;
+  padding:70px 24px 88px;
+  overflow:hidden;
 }
 
 .lightbox.open{display:flex}
 
 .lightbox img{
+  display:block;
   max-width:94vw;
-  max-height:88vh;
+  max-height:80vh;
+  width:auto;
+  height:auto;
   object-fit:contain;
   background:transparent;
+  transform:translate(0,0) scale(1);
+  transform-origin:center center;
+  cursor:default;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-drag:none;
 }
 
-.lightbox button{
+.lightbox-close{
   position:absolute;
-  top:20px;
-  right:25px;
+  top:16px;
+  right:20px;
+  display:grid;
+  place-items:center;
   background:white;
   color:#153f36;
   border:0;
@@ -694,9 +706,61 @@ section{padding:70px 0}
   cursor:pointer;
 }
 
+.zoom-controls{
+  position:absolute;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  border:1px solid #ffffff35;
+  border-radius:16px;
+  background:#102c27ef;
+  color:white;
+}
+
+.zoom-controls button{
+  position:static;
+  display:grid;
+  place-items:center;
+  min-width:40px;
+  height:38px;
+  padding:0 10px;
+  border:1px solid #ffffff45;
+  border-radius:10px;
+  background:#ffffff18;
+  color:white;
+  font-size:19px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.zoom-controls button:hover{background:#ffffff30}
+
+.zoom-controls button:disabled{
+  cursor:not-allowed;
+}
+
+.zoom-level{
+  min-width:54px;
+  text-align:center;
+  font-size:12px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+
 .lightbox button:focus-visible{
   outline:3px solid var(--gold);
   outline-offset:4px;
+}
+
+@media(max-width:520px){
+  .lightbox{padding:65px 10px 82px}
+  .lightbox img{max-width:96vw;max-height:76vh}
+  .zoom-controls{gap:5px;bottom:12px}
+  .zoom-controls button{min-width:36px;height:36px;padding:0 8px}
 }
 
 .smallprint{
@@ -1941,9 +2005,16 @@ section{padding:70px 0}
   aria-hidden="true"
   tabindex="-1">
 
-  <button type="button" id="lightboxClose" aria-label="Cerrar imagen ampliada">×</button>
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen ampliada">×</button>
 
-  <img alt="Imagen parasitológica ampliada" id="lightboxImg">
+  <img alt="Imagen parasitológica ampliada" id="lightboxImg" draggable="false">
+
+  <div class="zoom-controls" role="group" aria-label="Controles de ampliación">
+    <button type="button" id="zoomOut" aria-label="Alejar imagen" title="Alejar">−</button>
+    <span class="zoom-level" id="zoomLevel" aria-live="polite">100%</span>
+    <button type="button" id="zoomIn" aria-label="Acercar imagen" title="Acercar">+</button>
+    <button type="button" id="zoomReset" aria-label="Restablecer zoom" title="Restablecer">↺</button>
+  </div>
 </div>
 
 <script>
@@ -2167,44 +2238,87 @@ document.querySelectorAll('.figure img').forEach(img => {
 });
 
 /* ==========================================
-   3. LIGHTBOX ACCESIBLE
+   3. VISOR DE IMÁGENES CON ZOOM
 ========================================== */
 
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxClose = document.getElementById('lightboxClose');
+const zoomIn = document.getElementById('zoomIn');
+const zoomOut = document.getElementById('zoomOut');
+const zoomReset = document.getElementById('zoomReset');
+const zoomLevel = document.getElementById('zoomLevel');
 
 let previousFocus = null;
+let imageZoom = 1;
+let imageOffsetX = 0;
+let imageOffsetY = 0;
+let isDragging = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let dragOriginX = 0;
+let dragOriginY = 0;
 
-function openLightbox(img){
-  if(img.dataset.placeholder === '1' || !img.naturalWidth){
-    return;
+function updateZoom(){
+  lightboxImg.style.transform = `translate(${imageOffsetX}px,${imageOffsetY}px) scale(${imageZoom})`;
+  zoomLevel.textContent = Math.round(imageZoom * 100) + '%';
+  zoomOut.disabled = imageZoom <= 1;
+  zoomIn.disabled = imageZoom >= 5;
+  lightboxImg.style.cursor = imageZoom > 1 ? (isDragging ? 'grabbing' : 'grab') : 'default';
+}
+
+function resetZoom(){
+  imageZoom = 1;
+  imageOffsetX = 0;
+  imageOffsetY = 0;
+  isDragging = false;
+  lightboxImg.classList.remove('dragging');
+  updateZoom();
+}
+
+function changeZoom(nextZoom, pointerX, pointerY){
+  const oldZoom = imageZoom;
+  const newZoom = Math.min(5, Math.max(1, Math.round(nextZoom * 100) / 100));
+  if(newZoom === oldZoom) return;
+
+  if(typeof pointerX === 'number' && typeof pointerY === 'number'){
+    const rect = lightboxImg.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const ratio = newZoom / oldZoom;
+    imageOffsetX += (pointerX - centerX) * (1 - ratio) / newZoom;
+    imageOffsetY += (pointerY - centerY) * (1 - ratio) / newZoom;
   }
 
-  previousFocus = document.activeElement;
+  imageZoom = newZoom;
+  if(imageZoom === 1){
+    imageOffsetX = 0;
+    imageOffsetY = 0;
+  }
+  updateZoom();
+}
 
+function openLightbox(img){
+  if(img.dataset.placeholder === '1' || !img.naturalWidth) return;
+
+  previousFocus = document.activeElement;
   lightboxImg.src = img.currentSrc || img.src;
   lightboxImg.alt = img.alt || 'Imagen parasitológica ampliada';
-
+  resetZoom();
   lightbox.classList.add('open');
   lightbox.setAttribute('aria-hidden','false');
-
   document.body.classList.add('lightbox-open');
-
   lightboxClose.focus();
 }
 
 function closeLightbox(){
-  if(!lightbox.classList.contains('open')){
-    return;
-  }
+  if(!lightbox.classList.contains('open')) return;
 
   lightbox.classList.remove('open');
   lightbox.setAttribute('aria-hidden','true');
-
   document.body.classList.remove('lightbox-open');
-
   lightboxImg.removeAttribute('src');
+  resetZoom();
 
   if(previousFocus && typeof previousFocus.focus === 'function'){
     previousFocus.focus();
@@ -2212,35 +2326,83 @@ function closeLightbox(){
 }
 
 document.querySelectorAll('.figure img').forEach(img => {
-  img.addEventListener('click',() => {
-    openLightbox(img);
-  });
+  img.addEventListener('click',() => openLightbox(img));
 });
 
 lightboxClose.addEventListener('click',closeLightbox);
+zoomIn.addEventListener('click',() => changeZoom(imageZoom + .25));
+zoomOut.addEventListener('click',() => changeZoom(imageZoom - .25));
+zoomReset.addEventListener('click',resetZoom);
 
-/* Cerrar únicamente al pulsar el fondo, no la imagen */
+/* Zoom con la rueda del ratón, centrado en el puntero */
+lightbox.addEventListener('wheel',event => {
+  if(!lightbox.classList.contains('open') || event.target !== lightboxImg) return;
+  event.preventDefault();
+  changeZoom(imageZoom + (event.deltaY < 0 ? .2 : -.2),event.clientX,event.clientY);
+},{passive:false});
 
-lightbox.addEventListener('click',event => {
-  if(event.target === lightbox){
-    closeLightbox();
+/* Desplazar la imagen arrastrándola cuando está ampliada */
+lightboxImg.addEventListener('pointerdown',event => {
+  if(imageZoom <= 1) return;
+  isDragging = true;
+  dragStartX = event.clientX;
+  dragStartY = event.clientY;
+  dragOriginX = imageOffsetX;
+  dragOriginY = imageOffsetY;
+  lightboxImg.setPointerCapture(event.pointerId);
+  updateZoom();
+});
+
+lightboxImg.addEventListener('pointermove',event => {
+  if(!isDragging) return;
+  imageOffsetX = dragOriginX + (event.clientX - dragStartX) / imageZoom;
+  imageOffsetY = dragOriginY + (event.clientY - dragStartY) / imageZoom;
+  updateZoom();
+});
+
+function stopImageDrag(){
+  if(!isDragging) return;
+  isDragging = false;
+  updateZoom();
+}
+
+lightboxImg.addEventListener('pointerup',stopImageDrag);
+lightboxImg.addEventListener('pointercancel',stopImageDrag);
+
+/* Doble clic o doble toque para ampliar/restablecer */
+lightboxImg.addEventListener('dblclick',event => {
+  if(imageZoom > 1){
+    resetZoom();
+  }else{
+    changeZoom(2,event.clientX,event.clientY);
   }
 });
 
-/* Tecla Escape y control básico de foco */
+/* Cerrar al pulsar el fondo, nunca al pulsar la imagen o los controles */
+lightbox.addEventListener('click',event => {
+  if(event.target === lightbox) closeLightbox();
+});
 
+/* Teclado: + ampliar, - alejar, 0 restablecer, Escape cerrar */
 document.addEventListener('keydown',event => {
-  if(!lightbox.classList.contains('open')){
-    return;
-  }
+  if(!lightbox.classList.contains('open')) return;
 
   if(event.key === 'Escape'){
     closeLightbox();
+    return;
   }
+  if(event.key === '+' || event.key === '=') changeZoom(imageZoom + .25);
+  if(event.key === '-' || event.key === '_') changeZoom(imageZoom - .25);
+  if(event.key === '0') resetZoom();
 
   if(event.key === 'Tab'){
+    const controls = [lightboxClose,zoomOut,zoomIn,zoomReset].filter(control => !control.disabled);
+    const current = controls.indexOf(document.activeElement);
+    const next = event.shiftKey
+      ? (current <= 0 ? controls.length - 1 : current - 1)
+      : (current < 0 || current === controls.length - 1 ? 0 : current + 1);
     event.preventDefault();
-    lightboxClose.focus();
+    controls[next].focus();
   }
 });
 
