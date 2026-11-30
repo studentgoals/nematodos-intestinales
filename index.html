@@ -177,8 +177,10 @@ a:focus-visible{
 }
 
 .hero h1{
-  font-size:clamp(42px,6vw,70px);
-  letter-spacing:-2.8px;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:600;
+  font-size:clamp(48px,6.7vw,78px);
+  letter-spacing:-1.4px;
   margin:18px 0;
 }
 
@@ -205,22 +207,28 @@ a:focus-visible{
 }
 .institution-logo.unmsm{
   width:178px;
-  padding:10px 14px;
-  background:#194f43;
-  box-shadow:0 6px 18px #153d3514;
+  padding:0;
+  background:transparent;
+  box-shadow:none;
+}
+.institution-logo.unmsm{
+  width:178px;
+  padding:0;
+  background:transparent;
+  box-shadow:none;
 }
 .institution-logo.unmsm img{
   display:block;
   width:100%;
-  max-height:39px;
+  max-height:58px;
   object-fit:contain;
 }
 .institution-logo.faculty{
-  width:62px;
-  padding:5px;
-  background:#fff;
-  border:1px solid #e3e8df;
-  box-shadow:0 6px 18px #153d3510;
+  width:66px;
+  padding:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
 }
 .institution-logo.faculty img{
   display:block;
@@ -256,9 +264,9 @@ a:focus-visible{
   margin-top:10px;
   padding-top:9px;
   border-top:1px solid #dfe8e1;
-  color:var(--muted);
+  color:var(--ink);
   font-size:11px;
-  font-weight:400;
+  font-weight:800;
   line-height:1.6;
 }
 @media(max-width:620px){
@@ -541,10 +549,10 @@ section{padding:70px 0}
 }
 
 
-.home-scientific-intro{max-width:620px;margin:20px 0 23px;padding:15px 18px 14px;border-left:3px solid var(--gold);background:#fffefa;border-radius:0 12px 12px 0;box-shadow:0 7px 22px #153d3509}
-.home-scientific-intro span{display:block;margin-bottom:5px;color:var(--green);font:800 10px 'Manrope',sans-serif;letter-spacing:1.4px;text-transform:uppercase}
-.home-scientific-intro p{margin:0;color:#52645b;font-size:13px;line-height:1.75}
-.species-intro .intro-label{display:block;margin:0 0 7px;color:var(--green);font:800 10px 'Manrope',sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.home-scientific-intro{max-width:650px;margin:19px 0 24px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.home-scientific-intro span{display:block;margin-bottom:7px;color:var(--green);font:800 11px 'Manrope',sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.home-scientific-intro p{margin:0;color:var(--ink);font-family:Georgia,serif;font-size:15px;line-height:1.85}
+.species-intro .intro-label{display:block;margin:0 0 8px;color:var(--green);font:800 10px 'Manrope',sans-serif;letter-spacing:1.5px;text-transform:uppercase}
 .treatment-section{margin:38px 0 10px;padding:25px;background:linear-gradient(145deg,#fffefa,#f0f5ef);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
 .treatment-section h3{margin:0 0 14px;color:var(--green-dark);font:600 28px 'Cormorant Garamond',Georgia,serif}
 .treatment-grid{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:center}
@@ -1022,7 +1030,7 @@ section{padding:70px 0}
 
   <section class="hero" id="inicio">
     <div class="wrap hero-grid">
-      <div>\n          <span class="intro-label">Introducción</span>\n          <span class="intro-label">Introducción</span>\n          <span class="intro-label">Introducción</span>\n          <span class="intro-label">Introducción</span>\n          <span class="intro-label">Introducción</span>
+      <div>\n          <span class="intro-label">Introducción</span>\n          <span class="intro-label">Introducción</span>\n          <span class="intro-label">Introducción</span>\n          <span class="intro-label">Introducción</span>
         <div class="institutional-logos" aria-label="Identidad institucional">
           <div class="institution-logo unmsm">
             <img src="https://www.unmsm.edu.pe/static/unmsm-static-files-v2/unmsm/assets/home/logo-unmsm.svg" alt="Universidad Nacional Mayor de San Marcos" loading="eager">
@@ -1048,8 +1056,8 @@ section{padding:70px 0}
         </div>
 
         <div class="home-scientific-intro">
-          <span>Presentación</span>
-          <p>NematoAtlas es un recurso académico de consulta que reúne información morfológica, biológica y diagnóstica de cinco nematodos intestinales de importancia médica. Su propósito es facilitar la comparación de sus formas parasitarias, comprender sus mecanismos de transmisión y relacionar los hallazgos de laboratorio con la enfermedad que producen.</p>
+          <span>Introducción</span>
+          <p>Los nematodos intestinales son helmintos de cuerpo cilíndrico, no segmentado y simetría bilateral que incluyen especies de importancia médica. Su transmisión puede ocurrir por ingestión de huevos embrionados o por penetración cutánea de larvas infectantes. La infección y su repercusión clínica dependen de la especie, la carga parasitaria y las condiciones sanitarias del entorno. El estudio de su morfología, ciclo biológico y diagnóstico permite comprender su identificación y orientar las medidas de prevención y control [1,5].</p>
         </div>
 
         <a class="btn" href="#especies" onclick="showHome('especies');return false;">
@@ -1220,6 +1228,7 @@ section{padding:70px 0}
 
       <div class="species-intro">
         <div>
+          <span class="intro-label">Introducción</span>
           <div class="eyebrow">01 · Ascariasis</div>
           <h2>Ascaris lumbricoides</h2>
           <div class="latin">Nematodo intestinal de gran tamaño</div>
@@ -1449,6 +1458,7 @@ section{padding:70px 0}
 
       <div class="species-intro">
         <div>
+          <span class="intro-label">Introducción</span>
           <div class="eyebrow">02 · Enterobiasis</div>
           <h2>Enterobius vermicularis</h2>
           <div class="latin">Oxiuro · nematodo de transmisión directa</div>
@@ -1668,6 +1678,7 @@ section{padding:70px 0}
 
       <div class="species-intro">
         <div>
+          <span class="intro-label">Introducción</span>
           <div class="eyebrow">03 · Tricuriasis</div>
           <h2>Trichuris trichiura</h2>
           <div class="latin">Tricocéfalo · geohelminto</div>
@@ -1883,6 +1894,7 @@ section{padding:70px 0}
 
       <div class="species-intro">
         <div>
+          <span class="intro-label">Introducción</span>
           <div class="eyebrow">04 · Uncinariasis</div>
           <h2>Ancylostoma duodenale</h2>
           <div class="latin">Uncinaria del Viejo Mundo</div>
@@ -2109,6 +2121,7 @@ section{padding:70px 0}
 
       <div class="species-intro">
         <div>
+          <span class="intro-label">Introducción</span>
           <div class="eyebrow">05 · Uncinariasis</div>
           <h2>Necator americanus</h2>
           <div class="latin">Uncinaria del Nuevo Mundo</div>
