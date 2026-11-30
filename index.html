@@ -1405,6 +1405,52 @@ textarea {
   .hero-visual-accordion p{font-size:9px;padding:0 11px 9px}
 }
 
+
+/* Flujo natural: texto, imágenes y apartados avanzan juntos al desplazarse */
+.hero-grid{align-items:start}
+.hero-visual-column{
+  position:static !important;
+  inset:auto !important;
+  align-self:start;
+  width:auto !important;
+  max-height:none !important;
+  overflow:visible !important;
+  margin:0;
+}
+body.hero-gallery-fixed .hero-visual-column{
+  position:static !important;
+  inset:auto !important;
+  width:auto !important;
+  max-height:none !important;
+  overflow:visible !important;
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual-column{position:static !important;margin-top:8px}
+}
+
+/* Justificación uniforme de los bloques de texto de todo el atlas */
+body p,
+body li,
+body figcaption,
+body blockquote,
+body td,
+body th,
+body dd,
+body .notice,
+body .cycle-explanation,
+body .mechanism-step p,
+body .hero-visual-accordion p,
+body .home-scientific-intro p,
+body .species-intro p,
+body .treatment-copy p,
+body .treatment-copy li,
+body .detail p,
+body .detail li{
+  text-align:justify !important;
+  text-justify:inter-word;
+}
+
 </style>
 </head>
 
@@ -3464,17 +3510,5 @@ console.info(
 );
 </script>
 
-<script>
-/* Mantiene fija la galería respecto a la pantalla mientras se recorre la portada. */
-(function(){
-  const hero=document.getElementById('inicio');
-  if(!hero || !('IntersectionObserver' in window)) return;
-  const observer=new IntersectionObserver(entries=>{
-    const entry=entries[0];
-    document.body.classList.toggle('hero-gallery-fixed',entry.isIntersecting);
-  },{threshold:0,rootMargin:'-72px 0px -1px 0px'});
-  observer.observe(hero);
-})();
-</script>
 </body>
 </html>
