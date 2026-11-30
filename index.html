@@ -4,819 +4,1008 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102c27">
+<meta name="description" content="NematoAtlas: atlas académico de nematodos intestinales humanos.">
 <title>NematoAtlas | Atlas de Parasitología</title>
-<meta name="description" content="Atlas académico de nematodos intestinales de importancia médica.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg: #f5f7f2;
-  --white: #ffffff;
-  --dark: #102c27;
-  --green: #24765b;
-  --light-green: #e4efe7;
-  --muted: #77847d;
-  --line: #e4eae3;
-  --gold: #c5a66b;
+:root{
+  --green:#123c35;
+  --green2:#1c6252;
+  --mint:#dcece4;
+  --cream:#f7f6ef;
+  --paper:#fffefa;
+  --ink:#25332e;
+  --muted:#6b7770;
+  --gold:#c59a50;
+  --line:#e4e8df;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-body {
-  background: var(--bg);
-  color: var(--dark);
-  font-family: 'DM Sans', sans-serif;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.65;
 }
-a { color: inherit; text-decoration: none; }
-button, input { font: inherit; }
-
-.navbar {
-  height: 76px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(255,255,255,.96);
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  backdrop-filter: blur(12px);
+a{color:var(--green2)}
+header{
+  background:var(--green);
+  color:white;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  font-size: 16px;
+.brand{font-size:21px;font-weight:800;letter-spacing:1px}
+.brand span{color:#c6d9c9}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#e6eee9;text-decoration:none;font-size:14px}
+nav a:hover{color:#e8c98e}
+.hero{
+  background:linear-gradient(120deg,#123c35,#24634f);
+  color:white;
+  padding:75px 8% 70px;
 }
-.brand-icon {
-  background: var(--dark);
-  color: #c5e4cf;
-  width: 37px;
-  height: 37px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  font-size: 23px;
+.hero-inner{max-width:1050px;margin:auto}
+.eyebrow{
+  color:#e8c98e;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:bold;
 }
-.brand span:last-child { color: var(--green); }
-.nav-links { display: flex; gap: 29px; align-items: center; }
-.nav-links a { font-size: 12px; color: #63736b; font-weight: 600; }
-.nav-links a:hover { color: var(--green); }
-.nav-cta {
-  background: var(--dark);
-  color: white !important;
-  padding: 12px 17px;
-  border-radius: 7px;
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:clamp(38px,6vw,66px);
+  line-height:1.08;
+  margin:18px 0;
 }
-
-.hero {
-  background: var(--dark);
-  color: white;
-  min-height: 570px;
-  padding: 85px 9%;
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  align-items: center;
-  gap: 50px;
-  overflow: hidden;
-  position: relative;
+.hero p{max-width:720px;color:#e0eae3;font-size:17px}
+.hero-tag{
+  display:inline-block;
+  border:1px solid #9db7a6;
+  border-radius:30px;
+  padding:7px 15px;
+  margin-top:15px;
+  font-size:12px;
 }
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 540px;
-  height: 540px;
-  border: 1px solid #ffffff13;
-  border-radius: 50%;
-  right: -100px;
-  top: -150px;
+main{max-width:1120px;margin:auto;padding:45px 22px 80px}
+.section-title{
+  font-family:Georgia,serif;
+  font-size:34px;
+  color:var(--green);
+  margin:0 0 8px;
 }
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 390px;
-  height: 390px;
-  border: 1px solid #ffffff13;
-  border-radius: 50%;
-  right: -25px;
-  top: -75px;
+.section-intro{color:var(--muted);max-width:760px;margin:0 0 25px}
+.intro-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  margin:28px 0 55px;
 }
-.eyebrow {
-  color: #a9d5b7;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 22px;
+.info-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:20px;
+  border-radius:15px;
 }
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(43px, 5.5vw, 70px);
-  line-height: 1.08;
-  max-width: 700px;
-  font-weight: 700;
+.info-card h3{color:var(--green);margin:0 0 8px}
+.info-card p{margin:0;color:var(--muted);font-size:14px}
+.search-area{margin:28px 0}
+#search{
+  width:100%;
+  padding:15px 18px;
+  border:1px solid #d5ddd3;
+  border-radius:12px;
+  font-size:15px;
+  background:white;
+  outline-color:var(--green2);
 }
-.hero h1 em { color: #a9d5b7; font-style: normal; }
-.hero-description {
-  color: #c0d0c8;
-  font-size: 14px;
-  line-height: 1.9;
-  max-width: 540px;
-  margin: 25px 0 30px;
+.species-list{display:grid;gap:20px}
+.species{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:17px;
+  overflow:hidden;
+  box-shadow:0 5px 20px #193e3210;
 }
-.hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
-.btn-primary, .btn-outline {
-  display: inline-block;
-  border-radius: 7px;
-  padding: 14px 20px;
-  font-size: 12px;
-  font-weight: 700;
-  transition: .2s;
+.species summary{
+  list-style:none;
+  cursor:pointer;
+  padding:23px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  background:#fffefa;
 }
-.btn-primary { background: #a9d5b7; color: var(--dark); }
-.btn-primary:hover { background: white; transform: translateY(-2px); }
-.btn-outline { border: 1px solid #ffffff55; color: white; }
-.btn-outline:hover { background: #ffffff15; }
-.hero-note {
-  margin-top: 48px;
-  display: flex;
-  gap: 28px;
-  color: #c0d0c8;
-  font-size: 11px;
+.species summary::-webkit-details-marker{display:none}
+.species summary:hover{background:#f0f5ef}
+.species-heading{display:flex;align-items:center;gap:16px}
+.number{
+  width:43px;height:43px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--mint);
+  color:var(--green);
+  font-weight:bold;
+  flex-shrink:0;
 }
-.hero-note strong { display: block; font-size: 23px; color: white; margin-bottom: 4px; }
-
-.hero-visual {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  min-height: 350px;
+.species h2{
+  color:var(--green);
+  font-family:Georgia,serif;
+  margin:0;
+  font-size:23px;
 }
-.specimen-frame {
-  width: min(330px, 85%);
-  aspect-ratio: 1;
-  border: 1px solid #ffffff40;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle, #315c49 0%, #173b31 65%, #102c27 100%);
-  box-shadow: 0 0 90px #a9d5b71b;
+.scientific{font-style:italic;color:var(--muted);font-size:14px}
+.arrow{font-size:23px;color:var(--green2);transition:.2s}
+details[open] .arrow{transform:rotate(180deg)}
+.species-content{padding:5px 25px 30px;border-top:1px solid var(--line)}
+.species-content h3{
+  color:var(--green);
+  font-size:18px;
+  margin:27px 0 10px;
 }
-.specimen-inner {
-  width: 82%;
-  height: 82%;
-  border: 1px dashed #a9d5b755;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  text-align: center;
+.species-content h4{color:var(--green2);margin:15px 0 5px}
+.species-content p{margin:7px 0}
+.species-content ul{padding-left:22px}
+.species-content li{margin:5px 0}
+.fact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:10px;
+  margin:17px 0;
 }
-.specimen-drawing {
-  font-size: 115px;
-  color: #b7d9bd;
-  transform: rotate(-35deg);
-  line-height: 1;
-  font-family: Georgia, serif;
-  text-shadow: 0 0 30px #a9d5b755;
+.fact{
+  background:#f1f5ef;
+  padding:13px 15px;
+  border-radius:10px;
+  font-size:14px;
 }
-.specimen-label {
-  color: #c4d9ca;
-  font-size: 9px;
-  letter-spacing: 3px;
-  margin-top: 15px;
+.fact strong{display:block;color:var(--green);font-size:12px;text-transform:uppercase}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+  margin:17px 0 25px;
 }
-.orbit-label {
-  position: absolute;
-  background: #ffffff12;
-  border: 1px solid #ffffff35;
-  padding: 10px 13px;
-  border-radius: 6px;
-  color: #d9e9df;
-  font-size: 9px;
-  letter-spacing: 1px;
-  backdrop-filter: blur(8px);
+.figure{
+  background:#f3f5ef;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  margin:0;
 }
-.orbit-one { top: 15%; right: 0; }
-.orbit-two { bottom: 15%; left: 0; }
-
-.section { padding: 95px 9%; }
-.section-heading { text-align: center; max-width: 680px; margin: 0 auto 45px; }
-.section-kicker {
-  color: var(--green);
-  letter-spacing: 2px;
-  font-size: 10px;
-  font-weight: 800;
-  margin-bottom: 14px;
-  display: block;
+.figure img{
+  display:block;
+  width:100%;
+  height:205px;
+  object-fit:contain;
+  background:#e9eee8;
 }
-.section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(31px, 4vw, 43px);
-  line-height: 1.2;
+.figure figcaption{padding:11px 12px}
+.figure-title{font-weight:bold;color:var(--green);font-size:13px}
+.figure-note{font-size:12px;color:var(--muted);margin-top:4px}
+.image-source{font-size:11px;margin-top:7px;display:block}
+.image-source a{color:#356b59}
+.note{
+  background:#fff6e5;
+  border-left:4px solid var(--gold);
+  padding:13px 16px;
+  border-radius:7px;
+  font-size:14px;
+  margin:16px 0;
 }
-.section-heading p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-  margin-top: 14px;
+.anatomy{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:10px;
 }
-
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: 45px;
-  max-width: 1050px;
-  margin: auto;
-  align-items: center;
+.anatomy div{
+  background:#f6f6f0;
+  padding:12px;
+  border-radius:9px;
+  font-size:14px;
 }
-.intro-copy p {
-  font-size: 14px;
-  line-height: 2;
-  color: #66756e;
-  margin-bottom: 15px;
+.anatomy strong{color:var(--green)}
+.refs{
+  background:#f1f5ef;
+  border-radius:12px;
+  padding:17px 20px;
+  margin-top:20px;
 }
-.intro-highlight {
-  padding: 30px;
-  background: var(--light-green);
-  border-radius: 12px;
-  border-left: 4px solid var(--green);
+.refs ol{padding-left:22px;margin-bottom:0}
+.refs li{font-size:13px;margin:9px 0;overflow-wrap:anywhere}
+.refs a{overflow-wrap:anywhere}
+footer{
+  background:var(--green);
+  color:#e2ebe4;
+  padding:35px 8%;
+  text-align:center;
+  font-size:13px;
 }
-.intro-highlight .symbol { font-size: 30px; color: var(--green); }
-.intro-highlight h3 { font-size: 16px; margin: 13px 0 9px; }
-.intro-highlight p { color: #62736a; font-size: 12px; line-height: 1.8; }
-
-.atlas-section { background: #edf2ec; }
-.search-box {
-  max-width: 490px;
-  margin: 0 auto 35px;
-  position: relative;
+footer strong{color:white}
+.small{font-size:12px;color:var(--muted)}
+.hidden{display:none!important}
+.backtop{
+  position:fixed;bottom:20px;right:20px;
+  background:var(--green);color:white;
+  border:0;border-radius:50%;
+  width:44px;height:44px;font-size:20px;
+  cursor:pointer;box-shadow:0 4px 14px #0002;
 }
-.search-box input {
-  width: 100%;
-  border: 1px solid #dce5dc;
-  background: white;
-  border-radius: 8px;
-  padding: 16px 18px 16px 45px;
-  outline: none;
-  font-size: 13px;
-}
-.search-box input:focus { border-color: var(--green); box-shadow: 0 0 0 3px #24765b12; }
-.search-icon { position: absolute; left: 17px; top: 13px; color: var(--green); font-size: 19px; }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-.parasite-card {
-  background: white;
-  border: 1px solid #e5ebe4;
-  border-radius: 11px;
-  overflow: hidden;
-  transition: .25s;
-}
-.parasite-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px #193b2b12;
-}
-.card-visual {
-  height: 180px;
-  display: grid;
-  place-items: center;
-  position: relative;
-  overflow: hidden;
-  background: #dfece2;
-}
-.card-visual::before, .card-visual::after {
-  content: "";
-  position: absolute;
-  border: 1px solid #24765b20;
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-}
-.card-visual::after { width: 125px; height: 125px; }
-.card-visual .worm {
-  z-index: 1;
-  font-family: Georgia, serif;
-  font-size: 100px;
-  color: #347c5e;
-  text-shadow: 2px 4px 0 #1a553c20;
-  transform: rotate(-25deg);
-}
-.card-visual .number {
-  position: absolute;
-  top: 14px;
-  right: 17px;
-  color: #38785b;
-  font-size: 11px;
-  font-weight: 800;
-}
-.card-body { padding: 22px; }
-.tag {
-  display: inline-block;
-  color: var(--green);
-  background: var(--light-green);
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .5px;
-}
-.card-body h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 19px;
-  margin: 14px 0 8px;
-}
-.card-body p {
-  font-size: 11px;
-  line-height: 1.8;
-  color: var(--muted);
-  min-height: 58px;
-}
-.card-body button {
-  border: none;
-  background: none;
-  color: var(--green);
-  font-weight: 800;
-  font-size: 11px;
-  cursor: pointer;
-  margin-top: 16px;
-}
-.card-body button:hover { text-decoration: underline; }
-.no-results { text-align: center; color: var(--muted); padding: 30px; }
-
-.details-section { background: var(--bg); }
-.details-list { max-width: 950px; margin: auto; display: grid; gap: 15px; }
-.detail {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.detail summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 22px 25px;
-  gap: 15px;
-}
-.detail summary::-webkit-details-marker { display: none; }
-.detail-title { display: flex; align-items: center; gap: 17px; }
-.detail-index { color: #8eb99b; font-family: 'Playfair Display', serif; font-size: 24px; }
-.detail-title h3 { font-family: 'Playfair Display', serif; font-size: 19px; }
-.detail-title small { color: var(--muted); font-size: 10px; display: block; margin-top: 4px; }
-.plus { color: var(--green); font-size: 22px; transition: .2s; }
-.detail[open] .plus { transform: rotate(45deg); }
-.detail-content {
-  border-top: 1px solid var(--line);
-  padding: 25px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px 35px;
-}
-.info-block h4 {
-  color: var(--green);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 7px;
-}
-.info-block p { color: #68766f; font-size: 12px; line-height: 1.8; }
-.info-block.full { grid-column: 1 / -1; }
-.scientific-note {
-  background: #f1f5ef;
-  border-radius: 8px;
-  padding: 15px;
-  color: #65746b;
-  font-size: 11px;
-  line-height: 1.8;
-  grid-column: 1 / -1;
-}
-
-.transmission { background: var(--dark); color: white; }
-.transmission .section-heading h2 { color: white; }
-.transmission .section-heading p { color: #bdcec4; }
-.transmission .section-kicker { color: #a9d5b7; }
-.prevention-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-.prevention-card {
-  border-top: 1px solid #ffffff40;
-  padding: 22px 5px;
-}
-.prevention-card span { color: #a9d5b7; font-size: 12px; font-weight: 800; }
-.prevention-card h3 { font-size: 15px; margin: 17px 0 9px; }
-.prevention-card p { color: #bdcec4; font-size: 11px; line-height: 1.8; }
-
-.references {
-  max-width: 850px;
-  margin: auto;
-  background: white;
-  padding: 30px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-.references ol { padding-left: 20px; }
-.references li {
-  font-size: 11px;
-  line-height: 1.8;
-  color: #69776f;
-  margin-bottom: 13px;
-  overflow-wrap: anywhere;
-}
-.references a { color: var(--green); text-decoration: underline; }
-
-.footer {
-  background: #0b211d;
-  padding: 35px 8%;
-  color: #b9c9c0;
-  text-align: center;
-  font-size: 10px;
-  line-height: 2;
-}
-.footer strong { color: white; }
-
-@media(max-width: 900px) {
-  .hero { grid-template-columns: 1fr; padding: 75px 7%; }
-  .hero-visual { min-height: 310px; }
-  .cards { grid-template-columns: repeat(2, 1fr); }
-  .prevention-grid { grid-template-columns: repeat(2, 1fr); }
-  .nav-links { gap: 14px; }
-}
-@media(max-width: 600px) {
-  .navbar { padding: 13px 5%; height: auto; flex-wrap: wrap; gap: 12px; }
-  .nav-links { width: 100%; overflow-x: auto; order: 3; padding: 8px 0; }
-  .nav-links a { white-space: nowrap; font-size: 10px; }
-  .nav-cta { font-size: 10px; padding: 9px 12px; }
-  .hero { padding: 65px 7%; }
-  .hero h1 { font-size: 45px; }
-  .hero-note { gap: 20px; }
-  .hero-visual { min-height: 280px; }
-  .specimen-frame { width: 260px; }
-  .section { padding: 70px 7%; }
-  .intro-grid { grid-template-columns: 1fr; gap: 20px; }
-  .cards { grid-template-columns: 1fr; }
-  .detail summary { padding: 18px 14px; }
-  .detail-title h3 { font-size: 16px; }
-  .detail-content { grid-template-columns: 1fr; padding: 20px; }
-  .info-block.full, .scientific-note { grid-column: auto; }
-  .prevention-grid { grid-template-columns: 1fr 1fr; }
+@media(max-width:600px){
+  header{padding:16px 5%}
+  nav{gap:12px}
+  .hero{padding:55px 7%}
+  main{padding:32px 14px 60px}
+  .species summary{padding:17px}
+  .species-content{padding:5px 17px 24px}
+  .species h2{font-size:19px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="navbar">
-  <a href="#inicio" class="brand">
-    <span class="brand-icon">∿</span>
-    <span>NEMATO<span>ATLAS</span></span>
-  </a>
-
-  <nav class="nav-links">
+<header id="inicio">
+  <div class="brand">NEMATO<span>ATLAS</span></div>
+  <nav>
     <a href="#inicio">Inicio</a>
     <a href="#introduccion">Introducción</a>
-    <a href="#especies">Especies</a>
-    <a href="#fichas">Fichas</a>
-    <a href="#prevencion">Prevención</a>
-    <a href="#referencias">Referencias</a>
+    <a href="#atlas">Atlas parasitológico</a>
+    <a href="#fuentes">Fuentes</a>
   </nav>
-
-  <a href="#especies" class="nav-cta">Explorar atlas ↗</a>
 </header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Atlas digital de parasitología</div>
+    <h1>Nematodos<br>intestinales humanos</h1>
+    <p>
+      Atlas académico dedicado al estudio de cinco nematodos de importancia
+      médica. Explora su morfología, características biológicas, ciclos
+      evolutivos y diagnóstico parasitológico mediante fichas ilustradas.
+    </p>
+    <span class="hero-tag">Farmacia y Bioquímica · Parasitología</span>
+  </div>
+</section>
 
 <main>
 
-<section class="hero" id="inicio">
-  <div>
-    <span class="eyebrow">ATLAS DIGITAL · PARASITOLOGÍA</span>
-    <h1>El universo de los <em>nematodos intestinales</em></h1>
-    <p class="hero-description">
-      Un recorrido por los principales gusanos cilíndricos de importancia médica:
-      su morfología, formas evolutivas, ciclos biológicos, transmisión y diagnóstico.
-      Descubre el mundo parasitológico desde una perspectiva científica.
-    </p>
-
-    <div class="hero-actions">
-      <a href="#especies" class="btn-primary">Explorar organismos →</a>
-      <a href="#introduccion" class="btn-outline">Introducción</a>
-    </div>
-
-    <div class="hero-note">
-      <div><strong>05</strong>Especies del atlas</div>
-      <div><strong>01</strong>Recurso educativo</div>
-      <div><strong>360°</strong>Visión parasitológica</div>
-    </div>
-  </div>
-
-  <div class="hero-visual">
-    <div class="specimen-frame">
-      <div class="specimen-inner">
-        <div>
-          <div class="specimen-drawing">〰</div>
-          <div class="specimen-label">NEMATODA · HELMINTOS</div>
-        </div>
-      </div>
-    </div>
-    <span class="orbit-label orbit-one">MORFOLOGÍA</span>
-    <span class="orbit-label orbit-two">CICLO BIOLÓGICO</span>
-  </div>
-</section>
-
-<section class="section" id="introduccion">
-  <div class="section-heading">
-    <span class="section-kicker">01 · CONCEPTOS GENERALES</span>
-    <h2>¿Qué son los nematodos intestinales?</h2>
-    <p>Conoce las características generales de este grupo de helmintos.</p>
-  </div>
+<section id="introduccion">
+  <h2 class="section-title">Introducción</h2>
+  <p class="section-intro">
+    Los nematodos son helmintos de cuerpo cilíndrico, alargado y no segmentado.
+    Diversas especies parasitan el aparato digestivo humano y pueden ocasionar
+    infecciones de importancia clínica y epidemiológica. Su identificación
+    requiere integrar las características morfológicas, el ciclo biológico
+    y los procedimientos de diagnóstico de laboratorio.
+  </p>
 
   <div class="intro-grid">
-    <div class="intro-copy">
-      <p>
-        Los nematodos son helmintos de cuerpo cilíndrico, alargado, no segmentado
-        y con simetría bilateral. Presentan un sistema digestivo completo, una
-        cutícula externa y un pseudoceloma.
-      </p>
-      <p>
-        Diversas especies pueden parasitar al ser humano y localizarse en el
-        tracto gastrointestinal. Su importancia médica depende de su ciclo
-        biológico, mecanismo de infección, carga parasitaria y respuesta del hospedador.
-      </p>
-      <p>
-        El reconocimiento de sus huevos, larvas y formas adultas es fundamental
-        para el diagnóstico parasitológico.
-      </p>
+    <article class="info-card">
+      <h3>¿Qué encontrarás?</h3>
+      <p>Descripción, morfología, estructuras anatómicas, fases evolutivas y diagnóstico.</p>
+    </article>
+    <article class="info-card">
+      <h3>Identificación</h3>
+      <p>Características de huevos, larvas y ejemplares adultos relevantes para el laboratorio.</p>
+    </article>
+    <article class="info-card">
+      <h3>Fuentes científicas</h3>
+      <p>Información contrastada principalmente con CDC DPDx y organismos sanitarios reconocidos.</p>
+    </article>
+  </div>
+</section>
+
+<section id="atlas">
+  <h2 class="section-title">Atlas parasitológico</h2>
+  <p class="section-intro">
+    Selecciona una especie para desplegar su ficha. Cada imagen incluye
+    una leyenda y el enlace a la fuente institucional correspondiente.
+  </p>
+
+  <div class="search-area">
+    <input id="search" type="search"
+      placeholder="Buscar por nombre científico o enfermedad..."
+      aria-label="Buscar parásito">
+  </div>
+
+  <div class="species-list" id="speciesList">
+
+<!-- 1. ASCARIS -->
+
+<details class="species" data-search="ascaris lumbricoides ascariasis">
+<summary>
+  <div class="species-heading">
+    <span class="number">01</span>
+    <div>
+      <h2>Ascaris lumbricoides</h2>
+      <div class="scientific">Agente causal de la ascariasis</div>
     </div>
-
-    <div class="intro-highlight">
-      <div class="symbol">⌕</div>
-      <h3>Importancia en salud pública</h3>
-      <p>
-        Las infecciones por nematodos intestinales se relacionan con condiciones
-        sanitarias, contaminación ambiental, disponibilidad de agua segura y
-        hábitos de higiene.
-      </p>
-    </div>
   </div>
-</section>
+  <span class="arrow">⌄</span>
+</summary>
 
-<section class="section atlas-section" id="especies">
-  <div class="section-heading">
-    <span class="section-kicker">02 · GALERÍA DE ESPECIES</span>
-    <h2>Explora los organismos</h2>
-    <p>Selecciona una especie para acceder a su ficha parasitológica.</p>
-  </div>
-
-  <div class="search-box">
-    <span class="search-icon">⌕</span>
-    <input type="search" id="search" placeholder="Buscar especie o enfermedad...">
+<div class="species-content">
+  <h3>1. Descripción</h3>
+  <p>
+    <i>Ascaris lumbricoides</i> es un nematodo intestinal de gran tamaño
+    que parasita principalmente al ser humano. Los ejemplares adultos
+    habitan en la luz del intestino delgado. La infección se adquiere
+    por ingestión de huevos embrionados presentes en alimentos, agua
+    o manos contaminadas con suelo.
+  </p>
+  <div class="fact-grid">
+    <div class="fact"><strong>Grupo</strong>Helminto · Nematoda</div>
+    <div class="fact"><strong>Enfermedad</strong>Ascariasis</div>
+    <div class="fact"><strong>Hospedador principal</strong>Ser humano</div>
+    <div class="fact"><strong>Localización adulta</strong>Intestino delgado</div>
+    <div class="fact"><strong>Muestra diagnóstica</strong>Heces</div>
+    <div class="fact"><strong>Forma infectante</strong>Huevo embrionado con larva</div>
   </div>
 
-  <div class="cards" id="cards">
+  <h3>2. Morfología</h3>
+  <p>
+    Presenta cuerpo cilíndrico, alargado, no segmentado y con extremos
+    afinados. La hembra suele ser más grande que el macho. El extremo
+    posterior del macho se curva ventralmente, mientras que el de la
+    hembra es generalmente recto.
+  </p>
+  <ul>
+    <li><strong>Hembra:</strong> aproximadamente 20–35 cm de longitud.</li>
+    <li><strong>Macho:</strong> aproximadamente 15–30 cm de longitud.</li>
+    <li><strong>Extremo anterior:</strong> presenta tres labios.</li>
+    <li><strong>Huevo fecundado:</strong> generalmente ovalado, con cubierta gruesa y capa externa mamelonada.</li>
+    <li><strong>Huevo no fecundado:</strong> más alargado, con contenido granular y cubierta externa variable.</li>
+  </ul>
 
-    <article class="parasite-card" data-search="ascaris lumbricoides ascariasis">
-      <div class="card-visual"><span class="number">01 / 05</span><span class="worm">〰</span></div>
-      <div class="card-body">
-        <span class="tag">ASCARIASIS</span>
-        <h3>Ascaris lumbricoides</h3>
-        <p>Nematodo de gran tamaño. Su ciclo incluye migración larvaria por los pulmones.</p>
-        <button onclick="openFicha('ascaris')">Explorar ficha →</button>
-      </div>
-    </article>
-
-    <article class="parasite-card" data-search="enterobius vermicularis enterobiasis oxiuriasis">
-      <div class="card-visual" style="background:#e9eddf"><span class="number">02 / 05</span><span class="worm">〰</span></div>
-      <div class="card-body">
-        <span class="tag">ENTEROBIASIS</span>
-        <h3>Enterobius vermicularis</h3>
-        <p>Parásito intestinal relacionado con prurito anal, especialmente durante la noche.</p>
-        <button onclick="openFicha('enterobius')">Explorar ficha →</button>
-      </div>
-    </article>
-
-    <article class="parasite-card" data-search="trichuris trichiura trichuriasis">
-      <div class="card-visual" style="background:#e5eee9"><span class="number">03 / 05</span><span class="worm">〰</span></div>
-      <div class="card-body">
-        <span class="tag">TRICHURIASIS</span>
-        <h3>Trichuris trichiura</h3>
-        <p>Presenta una región anterior delgada y una región posterior más gruesa.</p>
-        <button onclick="openFicha('trichuris')">Explorar ficha →</button>
-      </div>
-    </article>
-
-    <article class="parasite-card" data-search="ancylostoma duodenale anquilostomiasis uncinaria">
-      <div class="card-visual" style="background:#eee9df"><span class="number">04 / 05</span><span class="worm">〰</span></div>
-      <div class="card-body">
-        <span class="tag">ANQUILOSTOMIASIS</span>
-        <h3>Ancylostoma duodenale</h3>
-        <p>Uncinaria hematófaga que se fija a la mucosa del intestino delgado.</p>
-        <button onclick="openFicha('ancylostoma')">Explorar ficha →</button>
-      </div>
-    </article>
-
-    <article class="parasite-card" data-search="necator americanus necatoriasis uncinaria">
-      <div class="card-visual" style="background:#e1ebe6"><span class="number">05 / 05</span><span class="worm">〰</span></div>
-      <div class="card-body">
-        <span class="tag">NECATORIASIS</span>
-        <h3>Necator americanus</h3>
-        <p>Uncinaria intestinal que puede ocasionar pérdida crónica de sangre y anemia.</p>
-        <button onclick="openFicha('necator')">Explorar ficha →</button>
-      </div>
-    </article>
-
-  </div>
-  <p class="no-results" id="noResults" hidden>No se encontraron especies con ese nombre.</p>
-</section>
-
-<section class="section details-section" id="fichas">
-  <div class="section-heading">
-    <span class="section-kicker">03 · FICHAS PARASITOLÓGICAS</span>
-    <h2>Identificación y características</h2>
-    <p>Abre cada ficha para consultar los aspectos fundamentales de cada especie.</p>
+  <h3>3. Características y estructuras anatómicas</h3>
+  <div class="anatomy">
+    <div><strong>Cutícula:</strong> cubierta externa protectora del cuerpo.</div>
+    <div><strong>Tres labios:</strong> estructuras situadas alrededor de la abertura oral.</div>
+    <div><strong>Esófago:</strong> participa en el transporte del alimento.</div>
+    <div><strong>Intestino:</strong> tubo digestivo interno.</div>
+    <div><strong>Aparato reproductor:</strong> desarrollado; la hembra presenta ovarios y úteros.</div>
+    <div><strong>Cola del macho:</strong> curvada ventralmente.</div>
   </div>
 
-  <div class="details-list">
-
-    <details class="detail" id="ascaris">
-      <summary>
-        <div class="detail-title"><span class="detail-index">01</span><div><h3>Ascaris lumbricoides</h3><small>Familia Ascarididae · Ascariasis</small></div></div>
-        <span class="plus">＋</span>
-      </summary>
-      <div class="detail-content">
-        <div class="info-block"><h4>Grupo</h4><p>Nematoda.</p></div>
-        <div class="info-block"><h4>Forma infectante</h4><p>Huevo embrionado que contiene una larva de segundo estadio (L2).</p></div>
-        <div class="info-block"><h4>Localización</h4><p>Adultos en el intestino delgado, principalmente yeyuno e íleon.</p></div>
-        <div class="info-block"><h4>Hospedador</h4><p>Ser humano, hospedador definitivo.</p></div>
-        <div class="info-block full"><h4>Morfología</h4><p>Adultos cilíndricos, alargados, de color blanquecino o rosado. La hembra es generalmente más grande que el macho, cuyo extremo posterior se encuentra curvado.</p></div>
-        <div class="info-block full"><h4>Transmisión</h4><p>Ingestión de huevos embrionados presentes en agua, alimentos, manos o suelo contaminados.</p></div>
-        <div class="info-block full"><h4>Ciclo biológico</h4><p>Los huevos salen con las heces y embrionan en el suelo. Tras su ingestión, las larvas eclosionan en el intestino, atraviesan la mucosa y migran por circulación hacia hígado, corazón y pulmones. Ascienden por el árbol bronquial, son deglutidas y alcanzan el intestino delgado, donde maduran.</p></div>
-        <div class="info-block"><h4>Enfermedad</h4><p>Ascariasis. Puede causar dolor abdominal, alteraciones nutricionales y obstrucción intestinal en infecciones intensas.</p></div>
-        <div class="info-block"><h4>Diagnóstico</h4><p>Identificación microscópica de huevos en muestras de heces. También pueden observarse adultos expulsados.</p></div>
-        <div class="scientific-note">Dato morfológico: los huevos fecundados presentan una cubierta gruesa y pueden mostrar una capa externa mamelonada.</div>
-      </div>
-    </details>
-
-    <details class="detail" id="enterobius">
-      <summary>
-        <div class="detail-title"><span class="detail-index">02</span><div><h3>Enterobius vermicularis</h3><small>Familia Oxyuridae · Enterobiasis</small></div></div>
-        <span class="plus">＋</span>
-      </summary>
-      <div class="detail-content">
-        <div class="info-block"><h4>Grupo</h4><p>Nematoda.</p></div>
-        <div class="info-block"><h4>Forma infectante</h4><p>Huevo embrionado.</p></div>
-        <div class="info-block"><h4>Localización</h4><p>Ciego, apéndice y colon; las hembras grávidas migran a la región perianal.</p></div>
-        <div class="info-block"><h4>Hospedador</h4><p>Ser humano.</p></div>
-        <div class="info-block full"><h4>Morfología</h4><p>Gusano pequeño, blanquecino y filiforme. La hembra presenta extremo posterior largo y puntiagudo. Los huevos son ovalados, asimétricos y aplanados en un lado.</p></div>
-        <div class="info-block full"><h4>Transmisión</h4><p>Ingestión de huevos embrionados por contacto mano-boca. También puede ocurrir inhalación de huevos suspendidos en el polvo y posterior deglución.</p></div>
-        <div class="info-block full"><h4>Ciclo biológico</h4><p>Los huevos son ingeridos y las larvas eclosionan en el intestino delgado. Los adultos se establecen en el colon. Durante la noche, las hembras migran a la región perianal y depositan huevos, que se vuelven infectantes en pocas horas.</p></div>
-        <div class="info-block"><h4>Enfermedad</h4><p>Enterobiasis. Se asocia con prurito anal nocturno e irritabilidad.</p></div>
-        <div class="info-block"><h4>Diagnóstico</h4><p>Prueba de Graham o cinta adhesiva perianal, preferentemente por la mañana antes del aseo.</p></div>
-        <div class="scientific-note">Dato morfológico: el huevo presenta una cara convexa y otra aplanada, característica útil para su identificación microscópica.</div>
-      </div>
-    </details>
-
-    <details class="detail" id="trichuris">
-      <summary>
-        <div class="detail-title"><span class="detail-index">03</span><div><h3>Trichuris trichiura</h3><small>Familia Trichuridae · Trichuriasis</small></div></div>
-        <span class="plus">＋</span>
-      </summary>
-      <div class="detail-content">
-        <div class="info-block"><h4>Grupo</h4><p>Nematoda.</p></div>
-        <div class="info-block"><h4>Forma infectante</h4><p>Huevo embrionado con larva.</p></div>
-        <div class="info-block"><h4>Localización</h4><p>Ciego y colon, especialmente el colon ascendente.</p></div>
-        <div class="info-block"><h4>Hospedador</h4><p>Ser humano.</p></div>
-        <div class="info-block full"><h4>Morfología</h4><p>Adulto con aspecto de látigo: los tres quintos anteriores son delgados y los dos quintos posteriores son más gruesos. Los huevos tienen forma de barril o limón, con tapones polares en ambos extremos.</p></div>
-        <div class="info-block full"><h4>Transmisión</h4><p>Ingestión de huevos embrionados presentes en suelo, agua o alimentos contaminados.</p></div>
-        <div class="info-block full"><h4>Ciclo biológico</h4><p>Los huevos no embrionados salen con las heces y maduran en el suelo. Tras su ingestión, las larvas eclosionan en el intestino delgado y posteriormente los adultos se establecen en el ciego y colon.</p></div>
-        <div class="info-block"><h4>Enfermedad</h4><p>Trichuriasis. En infecciones intensas puede producir diarrea, anemia y prolapso rectal.</p></div>
-        <div class="info-block"><h4>Diagnóstico</h4><p>Identificación de huevos característicos con tapones polares en el examen coproparasitológico.</p></div>
-        <div class="scientific-note">Dato morfológico: los tapones polares permiten reconocer los huevos de Trichuris trichiura.</div>
-      </div>
-    </details>
-
-    <details class="detail" id="ancylostoma">
-      <summary>
-        <div class="detail-title"><span class="detail-index">04</span><div><h3>Ancylostoma duodenale</h3><small>Familia Ancylostomatidae · Anquilostomiasis</small></div></div>
-        <span class="plus">＋</span>
-      </summary>
-      <div class="detail-content">
-        <div class="info-block"><h4>Grupo</h4><p>Nematoda.</p></div>
-        <div class="info-block"><h4>Forma infectante</h4><p>Larva filariforme L3.</p></div>
-        <div class="info-block"><h4>Localización</h4><p>Intestino delgado.</p></div>
-        <div class="info-block"><h4>Hospedador</h4><p>Ser humano.</p></div>
-        <div class="info-block full"><h4>Morfología</h4><p>Adultos pequeños, cilíndricos y curvados en su extremo anterior. La cápsula bucal presenta dos pares de dientes ventrales. Los huevos son ovalados, de cáscara delgada y contienen blastómeros al ser eliminados.</p></div>
-        <div class="info-block full"><h4>Transmisión</h4><p>Principalmente por penetración cutánea de larvas filariformes presentes en suelo contaminado. También puede producirse infección por vía oral.</p></div>
-        <div class="info-block full"><h4>Ciclo biológico</h4><p>Los huevos salen con las heces y eclosionan en el suelo. Las larvas rabditiformes evolucionan hasta larvas filariformes L3. Estas penetran la piel, migran por circulación hacia pulmones, ascienden por el árbol respiratorio, son deglutidas y alcanzan el intestino delgado.</p></div>
-        <div class="info-block"><h4>Enfermedad</h4><p>Anquilostomiasis. Puede causar pérdida intestinal de sangre y anemia ferropénica.</p></div>
-        <div class="info-block"><h4>Diagnóstico</h4><p>Identificación de huevos en heces. Para diferenciar especies pueden requerirse métodos adicionales, como cultivo larvario o técnicas moleculares.</p></div>
-        <div class="scientific-note">Dato morfológico: su cápsula bucal posee dientes, a diferencia de las placas cortantes de Necator americanus.</div>
-      </div>
-    </details>
-
-    <details class="detail" id="necator">
-      <summary>
-        <div class="detail-title"><span class="detail-index">05</span><div><h3>Necator americanus</h3><small>Familia Ancylostomatidae · Necatoriasis</small></div></div>
-        <span class="plus">＋</span>
-      </summary>
-      <div class="detail-content">
-        <div class="info-block"><h4>Grupo</h4><p>Nematoda.</p></div>
-        <div class="info-block"><h4>Forma infectante</h4><p>Larva filariforme L3.</p></div>
-        <div class="info-block"><h4>Localización</h4><p>Intestino delgado.</p></div>
-        <div class="info-block"><h4>Hospedador</h4><p>Ser humano.</p></div>
-        <div class="info-block full"><h4>Morfología</h4><p>Adulto pequeño y cilíndrico. Su cápsula bucal presenta placas cortantes semilunares. Los huevos son ovalados, de cáscara delgada y muy similares a los de Ancylostoma duodenale.</p></div>
-        <div class="info-block full"><h4>Transmisión</h4><p>Penetración cutánea de larvas filariformes L3 que se encuentran en suelo contaminado.</p></div>
-        <div class="info-block full"><h4>Ciclo biológico</h4><p>Los huevos eliminados en las heces eclosionan en el suelo. Las larvas rabditiformes se desarrollan hasta alcanzar el estadio filariforme infectante L3. Tras penetrar la piel, migran hacia pulmones, ascienden por el árbol bronquial, son deglutidas y maduran en el intestino delgado.</p></div>
-        <div class="info-block"><h4>Enfermedad</h4><p>Necatoriasis. Puede producir pérdida crónica de sangre, anemia y deficiencia de hierro.</p></div>
-        <div class="info-block"><h4>Diagnóstico</h4><p>Identificación de huevos en heces. La diferenciación frente a Ancylostoma requiere métodos complementarios.</p></div>
-        <div class="scientific-note">Dato morfológico: presenta placas cortantes en la cápsula bucal, mientras que Ancylostoma duodenale presenta dientes.</div>
-      </div>
-    </details>
-
-  </div>
-</section>
-
-<section class="section transmission" id="prevencion">
-  <div class="section-heading">
-    <span class="section-kicker">04 · PREVENCIÓN Y SALUD PÚBLICA</span>
-    <h2>Prevenir la transmisión también es parte del conocimiento</h2>
-    <p>Las medidas de higiene y saneamiento contribuyen a interrumpir los ciclos de transmisión.</p>
+  <h3>4. Ciclo biológico</h3>
+  <ol>
+    <li>Los huevos salen al ambiente junto con las heces.</li>
+    <li>En suelo favorable, los huevos fecundados desarrollan una larva y se vuelven infectantes.</li>
+    <li>El ser humano ingiere los huevos embrionados.</li>
+    <li>Las larvas eclosionan en el intestino y atraviesan la mucosa intestinal.</li>
+    <li>Migran por circulación hacia el hígado y los pulmones.</li>
+    <li>Ascienden por el árbol bronquial, llegan a la faringe y son deglutidas.</li>
+    <li>Regresan al intestino delgado, donde maduran a adultos.</li>
+  </ol>
+  <div class="note">
+    <strong>Dato importante:</strong> el huevo embrionado es la forma infectante
+    para el ser humano; el huevo detectado en heces constituye una forma
+    diagnóstica.
   </div>
 
-  <div class="prevention-grid">
-    <div class="prevention-card"><span>01</span><h3>Higiene de manos</h3><p>Lavarse las manos antes de comer y después de utilizar los servicios higiénicos.</p></div>
-    <div class="prevention-card"><span>02</span><h3>Agua segura</h3><p>Consumir agua potable y evitar fuentes potencialmente contaminadas.</p></div>
-    <div class="prevention-card"><span>03</span><h3>Alimentos limpios</h3><p>Lavar adecuadamente frutas y verduras antes de consumirlas.</p></div>
-    <div class="prevention-card"><span>04</span><h3>Protección de la piel</h3><p>Utilizar calzado y evitar el contacto directo con suelos contaminados.</p></div>
-  </div>
-</section>
+  <h3>5. Diagnóstico parasitológico</h3>
+  <ul>
+    <li><strong>Muestra:</strong> materia fecal.</li>
+    <li><strong>Método:</strong> examen coproparasitológico directo y técnicas de concentración cuando corresponda.</li>
+    <li><strong>Hallazgo:</strong> identificación de huevos fecundados o no fecundados.</li>
+    <li><strong>Otros hallazgos:</strong> ocasionalmente pueden observarse adultos expulsados por vía fecal u oral.</li>
+  </ul>
 
-<section class="section" id="referencias">
-  <div class="section-heading">
-    <span class="section-kicker">05 · FUENTES DE CONSULTA</span>
-    <h2>Referencias bibliográficas</h2>
-    <p>Recursos institucionales para profundizar en el estudio de los helmintos intestinales.</p>
+  <h3>6. Galería de imágenes</h3>
+  <div class="gallery">
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/ascariasis/images/3/Ascaris_female.jpg"
+           alt="Ejemplar adulto hembra de Ascaris lumbricoides"
+           onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Vista macroscópica: adulto</div>
+        <div class="figure-note">Ejemplar adulto de Ascaris lumbricoides.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/ascariasis/index.html" target="_blank">CDC DPDx – Ascariasis</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/ascariasis/images/2/Ascaris_fertile_BAM1.jpg"
+           alt="Huevo fecundado de Ascaris lumbricoides"
+           onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Vista microscópica: huevo</div>
+        <div class="figure-note">Huevo fecundado en preparación húmeda.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/ascariasis/index.html" target="_blank">CDC DPDx – Ascariasis</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/ascariasis/images/3/Ascaris_egg_larva2.jpg"
+           alt="Larva de Ascaris emergiendo del huevo"
+           onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Fase evolutiva: larva</div>
+        <div class="figure-note">Larva emergiendo del huevo.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/ascariasis/index.html" target="_blank">CDC DPDx – Ascariasis</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/ascariasis/modules/Ascariasis_LifeCycle_lg.jpg"
+           alt="Ciclo biológico de Ascaris lumbricoides">
+      <figcaption>
+        <div class="figure-title">Ciclo biológico</div>
+        <div class="figure-note">Migración pulmonar y desarrollo intestinal.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/ascariasis/index.html" target="_blank">CDC DPDx – Ascariasis</a>.</small>
+      </figcaption>
+    </figure>
   </div>
 
-  <div class="references">
+  <div class="refs">
+    <h3>7. Referencias bibliográficas</h3>
     <ol>
-      <li>Centers for Disease Control and Prevention. DPDx: Laboratory Identification of Parasites of Public Health Concern [Internet]. Atlanta: CDC. Disponible en: <a href="https://www.cdc.gov/dpdx/" target="_blank" rel="noopener">https://www.cdc.gov/dpdx/</a></li>
-      <li>World Health Organization. Soil-transmitted helminth infections [Internet]. Geneva: WHO. Disponible en: <a href="https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections" target="_blank" rel="noopener">https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections</a></li>
-      <li>Centers for Disease Control and Prevention. About Pinworm Infection [Internet]. Atlanta: CDC. Disponible en: <a href="https://www.cdc.gov/pinworm/" target="_blank" rel="noopener">https://www.cdc.gov/pinworm/</a></li>
+      <li>Centers for Disease Control and Prevention. DPDx: Ascariasis [Internet]. Atlanta: CDC. Disponible en: <a href="https://www.cdc.gov/dpdx/ascariasis/index.html" target="_blank">https://www.cdc.gov/dpdx/ascariasis/index.html</a></li>
+      <li>World Health Organization. Soil-transmitted helminth infections [Internet]. Geneva: WHO. Disponible en: <a href="https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections" target="_blank">https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections</a></li>
     </ol>
   </div>
+</div>
+</details>
+
+<!-- 2. ENTEROBIUS -->
+
+<details class="species" data-search="enterobius vermicularis enterobiasis oxiuriasis">
+<summary>
+  <div class="species-heading">
+    <span class="number">02</span>
+    <div>
+      <h2>Enterobius vermicularis</h2>
+      <div class="scientific">Agente causal de la enterobiasis</div>
+    </div>
+  </div>
+  <span class="arrow">⌄</span>
+</summary>
+
+<div class="species-content">
+  <h3>1. Descripción</h3>
+  <p>
+    <i>Enterobius vermicularis</i> es un nematodo conocido como oxiuro.
+    Su hospedador habitual es el ser humano. Los adultos habitan principalmente
+    en el ciego y regiones próximas del intestino grueso. La hembra grávida
+    migra durante la noche hacia la región perianal para depositar los huevos.
+  </p>
+  <div class="fact-grid">
+    <div class="fact"><strong>Grupo</strong>Helminto · Nematoda</div>
+    <div class="fact"><strong>Enfermedad</strong>Enterobiasis</div>
+    <div class="fact"><strong>Hospedador</strong>Ser humano</div>
+    <div class="fact"><strong>Localización</strong>Ciego y colon</div>
+    <div class="fact"><strong>Muestra diagnóstica</strong>Cinta adhesiva perianal</div>
+    <div class="fact"><strong>Forma infectante</strong>Huevo embrionado</div>
+  </div>
+
+  <h3>2. Morfología</h3>
+  <ul>
+    <li><strong>Hembra:</strong> mide aproximadamente 8–13 mm y presenta una cola larga y puntiaguda.</li>
+    <li><strong>Macho:</strong> mide aproximadamente 2–5 mm y presenta el extremo posterior curvado o romo.</li>
+    <li><strong>Huevo:</strong> transparente, ovalado y asimétrico, con una cara aplanada; mide aproximadamente 50–60 × 20–30 µm.</li>
+    <li>Los adultos presentan expansiones cefálicas y un esófago con región bulbosa.</li>
+  </ul>
+
+  <h3>3. Características y estructuras anatómicas</h3>
+  <div class="anatomy">
+    <div><strong>Expansiones cefálicas:</strong> expansiones cuticulares en el extremo anterior.</div>
+    <div><strong>Esófago:</strong> presenta porción muscular, istmo y bulbo posterior.</div>
+    <div><strong>Intestino:</strong> tubo digestivo interno.</div>
+    <div><strong>Espícula:</strong> estructura reproductora del macho.</div>
+    <div><strong>Cola de la hembra:</strong> larga, fina y puntiaguda.</div>
+    <div><strong>Huevo:</strong> presenta una cara convexa y otra aplanada.</div>
+  </div>
+
+  <h3>4. Ciclo biológico</h3>
+  <ol>
+    <li>La hembra grávida migra hacia la región perianal durante la noche.</li>
+    <li>Deposita los huevos sobre los pliegues perianales.</li>
+    <li>Los huevos desarrollan larvas y se vuelven infectantes en condiciones adecuadas.</li>
+    <li>El hospedador ingiere los huevos infectantes por vía fecal-oral.</li>
+    <li>Las larvas eclosionan en el intestino delgado.</li>
+    <li>Los adultos se establecen principalmente en el ciego y colon.</li>
+  </ol>
+  <div class="note">
+    <strong>Dato importante:</strong> a diferencia de los geohelmintos clásicos,
+    Enterobius no necesita que sus huevos maduren en el suelo para completar
+    su ciclo habitual.
+  </div>
+
+  <h3>5. Diagnóstico parasitológico</h3>
+  <ul>
+    <li><strong>Muestra:</strong> material obtenido de la región perianal.</li>
+    <li><strong>Método principal:</strong> prueba de Graham o cinta adhesiva transparente.</li>
+    <li><strong>Momento:</strong> por la mañana, antes del baño y de la defecación.</li>
+    <li><strong>Hallazgo:</strong> huevos ovalados, transparentes y aplanados por una cara.</li>
+    <li>El examen convencional de heces tiene menor sensibilidad para esta parasitosis.</li>
+  </ul>
+
+  <h3>6. Galería de imágenes</h3>
+  <div class="gallery">
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/enterobiasis/images/2/Ent_f.jpg"
+           alt="Hembra adulta de Enterobius vermicularis" onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Vista macroscópica: adulto</div>
+        <div class="figure-note">Hembra adulta de Enterobius vermicularis.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/enterobiasis/" target="_blank">CDC DPDx – Enterobiasis</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/enterobiasis/images/2/Evermicularis_egg_HBa.jpg"
+           alt="Huevo de Enterobius vermicularis" onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Vista microscópica: huevo</div>
+        <div class="figure-note">Huevo observado en preparación de laboratorio.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/enterobiasis/" target="_blank">CDC DPDx – Enterobiasis</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/enterobiasis/images/2/Evermicularis_adult2_Norway.jpg"
+           alt="Ejemplar adulto de Enterobius vermicularis" onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Fase evolutiva: adulto</div>
+        <div class="figure-note">Ejemplar adulto recuperado en muestra clínica.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/enterobiasis/" target="_blank">CDC DPDx – Enterobiasis</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/enterobiasis/modules/Enterobius_LifeCycl_lg.jpg"
+           alt="Ciclo biológico de Enterobius vermicularis">
+      <figcaption>
+        <div class="figure-title">Ciclo biológico</div>
+        <div class="figure-note">Oviposición perianal, ingestión y desarrollo intestinal.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/enterobiasis/" target="_blank">CDC DPDx – Enterobiasis</a>.</small>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="refs">
+    <h3>7. Referencias bibliográficas</h3>
+    <ol>
+      <li>Centers for Disease Control and Prevention. DPDx: Enterobiasis [Internet]. Atlanta: CDC. Disponible en: <a href="https://www.cdc.gov/dpdx/enterobiasis/" target="_blank">https://www.cdc.gov/dpdx/enterobiasis/</a></li>
+      <li>Centers for Disease Control and Prevention. About Pinworm Infection [Internet]. Atlanta: CDC. Disponible en: <a href="https://www.cdc.gov/pinworm/" target="_blank">https://www.cdc.gov/pinworm/</a></li>
+    </ol>
+  </div>
+</div>
+</details>
+
+<!-- 3. TRICHURIS -->
+
+<details class="species" data-search="trichuris trichiura trichuriasis tricocéfalos">
+<summary>
+  <div class="species-heading">
+    <span class="number">03</span>
+    <div>
+      <h2>Trichuris trichiura</h2>
+      <div class="scientific">Agente causal de la trichuriasis</div>
+    </div>
+  </div>
+  <span class="arrow">⌄</span>
+</summary>
+
+<div class="species-content">
+  <h3>1. Descripción</h3>
+  <p>
+    <i>Trichuris trichiura</i>, conocido como tricocéfalo, es un nematodo
+    intestinal cuyo adulto se localiza principalmente en el ciego y colon
+    ascendente. Su nombre se relaciona con la forma característica del cuerpo,
+    que presenta una región anterior delgada y una región posterior más gruesa.
+  </p>
+  <div class="fact-grid">
+    <div class="fact"><strong>Grupo</strong>Helminto · Nematoda</div>
+    <div class="fact"><strong>Enfermedad</strong>Trichuriasis</div>
+    <div class="fact"><strong>Hospedador</strong>Ser humano</div>
+    <div class="fact"><strong>Localización</strong>Ciego y colon</div>
+    <div class="fact"><strong>Muestra</strong>Heces</div>
+    <div class="fact"><strong>Forma infectante</strong>Huevo embrionado</div>
+  </div>
+
+  <h3>2. Morfología</h3>
+  <ul>
+    <li><strong>Adulto:</strong> cuerpo con aspecto de látigo; región anterior larga y delgada, y posterior más corta y gruesa.</li>
+    <li><strong>Macho:</strong> mide aproximadamente 30–45 mm y presenta extremo posterior enrollado.</li>
+    <li><strong>Hembra:</strong> mide aproximadamente 35–50 mm y presenta extremo posterior recto.</li>
+    <li><strong>Huevo:</strong> forma de barril o limón, con cubierta gruesa y tapones polares en ambos extremos.</li>
+    <li><strong>Dimensiones del huevo:</strong> aproximadamente 50–55 × 20–25 µm.</li>
+  </ul>
+
+  <h3>3. Características y estructuras anatómicas</h3>
+  <div class="anatomy">
+    <div><strong>Extremo anterior:</strong> delgado y largo; se introduce en la mucosa intestinal.</div>
+    <div><strong>Extremo posterior:</strong> más grueso; contiene estructuras reproductoras y digestivas.</div>
+    <div><strong>Cutícula:</strong> cubierta externa protectora.</div>
+    <div><strong>Esófago:</strong> presenta esticocitos que forman el esticosoma.</div>
+    <div><strong>Espícula:</strong> estructura reproductora del macho.</div>
+    <div><strong>Tapones polares:</strong> prominencias características en ambos extremos del huevo.</div>
+  </div>
+
+  <h3>4. Ciclo biológico</h3>
+  <ol>
+    <li>Los huevos no embrionados salen con las heces.</li>
+    <li>En el suelo, bajo condiciones favorables, se desarrollan y embrionan.</li>
+    <li>El ser humano ingiere huevos embrionados mediante alimentos, agua o manos contaminadas.</li>
+    <li>Las larvas eclosionan en el intestino delgado.</li>
+    <li>Los parásitos maduran y se establecen en el ciego y colon.</li>
+    <li>Las hembras adultas producen huevos que salen nuevamente con las heces.</li>
+  </ol>
+
+  <h3>5. Diagnóstico parasitológico</h3>
+  <ul>
+    <li><strong>Muestra:</strong> materia fecal.</li>
+    <li><strong>Método:</strong> examen coproparasitológico directo y métodos de concentración.</li>
+    <li><strong>Hallazgo:</strong> huevos con forma de barril, cubierta gruesa y tapones polares.</li>
+    <li>En estudios epidemiológicos puede emplearse Kato-Katz para cuantificar huevos por gramo de heces.</li>
+  </ul>
+
+  <h3>6. Galería de imágenes</h3>
+  <div class="gallery">
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/trichuriasis/images/4/T_trichiura_adult_HB1.jpg"
+           alt="Adulto de Trichuris trichiura" onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Vista macroscópica: adulto</div>
+        <div class="figure-note">Ejemplar adulto recuperado mediante colonoscopia.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/trichuriasis/" target="_blank">CDC DPDx – Trichuriasis</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/trichuriasis/images/1/Trichuris_trichiura_egg1.jpg"
+           alt="Huevo de Trichuris trichiura" onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Vista microscópica: huevo</div>
+        <div class="figure-note">Huevo con tapones polares en preparación teñida con yodo.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/trichuriasis/" target="_blank">CDC DPDx – Trichuriasis</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/trichuriasis/images/1/Trichuris_trichiura_egg2.jpg"
+           alt="Huevo de Trichuris trichiura en preparación húmeda" onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Fase evolutiva: huevo</div>
+        <div class="figure-note">Huevo observado en preparación húmeda sin teñir.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/trichuriasis/" target="_blank">CDC DPDx – Trichuriasis</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/trichuriasis/modules/Trichuris_LifeCycle.gif"
+           alt="Ciclo biológico de Trichuris trichiura">
+      <figcaption>
+        <div class="figure-title">Ciclo biológico</div>
+        <div class="figure-note">Embrionamiento en el suelo y desarrollo intestinal.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/trichuriasis/" target="_blank">CDC DPDx – Trichuriasis</a>.</small>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="refs">
+    <h3>7. Referencias bibliográficas</h3>
+    <ol>
+      <li>Centers for Disease Control and Prevention. DPDx: Trichuriasis [Internet]. Atlanta: CDC. Disponible en: <a href="https://www.cdc.gov/dpdx/trichuriasis/" target="_blank">https://www.cdc.gov/dpdx/trichuriasis/</a></li>
+      <li>World Health Organization. Soil-transmitted helminth infections [Internet]. Geneva: WHO. Disponible en: <a href="https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections" target="_blank">https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections</a></li>
+    </ol>
+  </div>
+</div>
+</details>
+
+<!-- 4. ANCYLOSTOMA -->
+
+<details class="species" data-search="ancylostoma duodenale anquilostoma uncinaria">
+<summary>
+  <div class="species-heading">
+    <span class="number">04</span>
+    <div>
+      <h2>Ancylostoma duodenale</h2>
+      <div class="scientific">Anquilostoma humano</div>
+    </div>
+  </div>
+  <span class="arrow">⌄</span>
+</summary>
+
+<div class="species-content">
+  <h3>1. Descripción</h3>
+  <p>
+    <i>Ancylostoma duodenale</i> es un nematodo intestinal perteneciente
+    al grupo de los anquilostomas. Los adultos se fijan a la mucosa del
+    intestino delgado mediante su cápsula bucal provista de dientes.
+    Su alimentación hematófaga puede producir pérdida de sangre y anemia
+    por deficiencia de hierro.
+  </p>
+  <div class="fact-grid">
+    <div class="fact"><strong>Grupo</strong>Helminto · Nematoda</div>
+    <div class="fact"><strong>Enfermedad</strong>Anquilostomiasis</div>
+    <div class="fact"><strong>Hospedador principal</strong>Ser humano</div>
+    <div class="fact"><strong>Localización</strong>Intestino delgado</div>
+    <div class="fact"><strong>Muestra</strong>Heces</div>
+    <div class="fact"><strong>Forma infectante habitual</strong>Larva filariforme L3</div>
+  </div>
+
+  <h3>2. Morfología</h3>
+  <ul>
+    <li><strong>Adulto:</strong> cuerpo cilíndrico, pequeño y curvado en la región anterior.</li>
+    <li><strong>Macho:</strong> aproximadamente 8–12 mm de longitud.</li>
+    <li><strong>Hembra:</strong> aproximadamente 10–15 mm de longitud.</li>
+    <li><strong>Cápsula bucal:</strong> posee dientes cortantes que permiten la fijación a la mucosa.</li>
+    <li><strong>Huevo:</strong> ovalado, de cubierta delgada, transparente y con blastómeros en su interior.</li>
+    <li><strong>Larva L3:</strong> filariforme, alargada y envainada; constituye la fase infectante habitual.</li>
+  </ul>
+
+  <h3>3. Características y estructuras anatómicas</h3>
+  <div class="anatomy">
+    <div><strong>Cápsula bucal:</strong> contiene dientes para fijación y alimentación.</div>
+    <div><strong>Esófago:</strong> tubo muscular que conecta la región bucal con el intestino.</div>
+    <div><strong>Intestino:</strong> estructura digestiva interna.</div>
+    <div><strong>Bolsa copulatriz:</strong> expansión posterior del macho.</div>
+    <div><strong>Espículas:</strong> estructuras reproductoras masculinas.</div>
+    <div><strong>Cutícula:</strong> cubierta externa del nematodo.</div>
+  </div>
+
+  <h3>4. Ciclo biológico</h3>
+  <ol>
+    <li>Los huevos salen al ambiente junto con las heces.</li>
+    <li>En suelo húmedo y cálido, eclosionan y liberan larvas rabditiformes.</li>
+    <li>Las larvas se desarrollan y mudan hasta alcanzar el estadio filariforme L3.</li>
+    <li>La larva L3 penetra habitualmente a través de la piel.</li>
+    <li>Migra por circulación hacia el corazón y los pulmones.</li>
+    <li>Asciende por el árbol respiratorio, llega a la faringe y es deglutida.</li>
+    <li>Alcanza el intestino delgado, donde madura a adulto.</li>
+  </ol>
+
+  <h3>5. Diagnóstico parasitológico</h3>
+  <ul>
+    <li><strong>Muestra:</strong> materia fecal.</li>
+    <li><strong>Método:</strong> examen coproparasitológico y técnicas de concentración.</li>
+    <li><strong>Hallazgo:</strong> huevos ovalados, de cubierta delgada y contenido segmentado.</li>
+    <li>La identificación de especie puede requerir el estudio de larvas o adultos y métodos especializados.</li>
+  </ul>
+  <div class="note">
+    <strong>Precisión diagnóstica:</strong> los huevos de Ancylostoma y Necator
+    son muy similares y no se diferencian de forma confiable mediante
+    microscopía convencional.
+  </div>
+
+  <h3>6. Galería de imágenes</h3>
+  <div class="gallery">
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/hookworm/images/3/Aduodenale_head_A.jpg"
+           alt="Extremo anterior de Ancylostoma duodenale" onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Vista macroscópica: adulto</div>
+        <div class="figure-note">Extremo anterior con dientes de la cápsula bucal.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/hookworm/" target="_blank">CDC DPDx – Intestinal Hookworm</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/hookworm/images/1/Hookworm_egg_wtmt.jpg"
+           alt="Huevo de anquilostoma" onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Vista microscópica: huevo</div>
+        <div class="figure-note">Huevo de anquilostoma en preparación húmeda.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/hookworm/" target="_blank">CDC DPDx – Intestinal Hookworm</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/hookworm/images/2/Hookworm_filariform_A.jpg"
+           alt="Larva filariforme de anquilostoma" onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Fase evolutiva: larva L3</div>
+        <div class="figure-note">Larva filariforme infectante.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/hookworm/" target="_blank">CDC DPDx – Intestinal Hookworm</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/hookworm/modules/Hookworm_LifeCycle_lg.jpg"
+           alt="Ciclo biológico de anquilostomas">
+      <figcaption>
+        <div class="figure-title">Ciclo biológico</div>
+        <div class="figure-note">Desarrollo ambiental, penetración cutánea y migración pulmonar.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/hookworm/" target="_blank">CDC DPDx – Intestinal Hookworm</a>.</small>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="refs">
+    <h3>7. Referencias bibliográficas</h3>
+    <ol>
+      <li>Centers for Disease Control and Prevention. DPDx: Intestinal Hookworm [Internet]. Atlanta: CDC. Disponible en: <a href="https://www.cdc.gov/dpdx/hookworm/" target="_blank">https://www.cdc.gov/dpdx/hookworm/</a></li>
+      <li>World Health Organization. Soil-transmitted helminth infections [Internet]. Geneva: WHO. Disponible en: <a href="https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections" target="_blank">https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections</a></li>
+    </ol>
+  </div>
+</div>
+</details>
+
+<!-- 5. NECATOR -->
+
+<details class="species" data-search="necator americanus anquilostoma necatoriasis">
+<summary>
+  <div class="species-heading">
+    <span class="number">05</span>
+    <div>
+      <h2>Necator americanus</h2>
+      <div class="scientific">Anquilostoma del Nuevo Mundo</div>
+    </div>
+  </div>
+  <span class="arrow">⌄</span>
+</summary>
+
+<div class="species-content">
+  <h3>1. Descripción</h3>
+  <p>
+    <i>Necator americanus</i> es un nematodo intestinal hematófago
+    perteneciente al grupo de los anquilostomas. El adulto se fija a la
+    mucosa del intestino delgado mediante una cápsula bucal que presenta
+    placas cortantes, en lugar de los dientes característicos de
+    <i>Ancylostoma duodenale</i>.
+  </p>
+  <div class="fact-grid">
+    <div class="fact"><strong>Grupo</strong>Helminto · Nematoda</div>
+    <div class="fact"><strong>Enfermedad</strong>Necatoriasis</div>
+    <div class="fact"><strong>Hospedador principal</strong>Ser humano</div>
+    <div class="fact"><strong>Localización</strong>Intestino delgado</div>
+    <div class="fact"><strong>Muestra</strong>Heces</div>
+    <div class="fact"><strong>Forma infectante habitual</strong>Larva filariforme L3</div>
+  </div>
+
+  <h3>2. Morfología</h3>
+  <ul>
+    <li><strong>Adulto:</strong> cuerpo cilíndrico, pequeño y con curvatura anterior.</li>
+    <li><strong>Macho:</strong> aproximadamente 5–9 mm de longitud.</li>
+    <li><strong>Hembra:</strong> aproximadamente 9–11 mm de longitud.</li>
+    <li><strong>Cápsula bucal:</strong> presenta placas cortantes semilunares.</li>
+    <li><strong>Huevo:</strong> ovalado, transparente, de cubierta delgada y con blastómeros.</li>
+    <li><strong>Larva L3:</strong> filariforme, envainada y con extremo posterior puntiagudo.</li>
+  </ul>
+
+  <h3>3. Características y estructuras anatómicas</h3>
+  <div class="anatomy">
+    <div><strong>Placas cortantes:</strong> estructuras de la cápsula bucal que permiten fijarse y alimentarse.</div>
+    <div><strong>Esófago:</strong> tubo muscular del aparato digestivo.</div>
+    <div><strong>Intestino:</strong> estructura digestiva interna.</div>
+    <div><strong>Bolsa copulatriz:</strong> expansión posterior del macho.</div>
+    <div><strong>Espículas:</strong> estructuras reproductoras masculinas, fusionadas distalmente en Necator.</div>
+    <div><strong>Cutícula:</strong> cubierta externa protectora.</div>
+  </div>
+
+  <h3>4. Ciclo biológico</h3>
+  <ol>
+    <li>Los huevos son eliminados con las heces.</li>
+    <li>En el suelo, eclosionan y liberan larvas rabditiformes.</li>
+    <li>Las larvas se desarrollan hasta alcanzar el estadio filariforme L3.</li>
+    <li>La larva infectante penetra la piel del hospedador, habitualmente al caminar descalzo sobre suelo contaminado.</li>
+    <li>Migra por circulación hacia los pulmones.</li>
+    <li>Asciende por el árbol respiratorio, llega a la faringe y es deglutida.</li>
+    <li>Alcanza el intestino delgado, donde madura y se reproduce.</li>
+  </ol>
+
+  <h3>5. Diagnóstico parasitológico</h3>
+  <ul>
+    <li><strong>Muestra:</strong> materia fecal.</li>
+    <li><strong>Método:</strong> examen coproparasitológico directo y técnicas de concentración.</li>
+    <li><strong>Hallazgo:</strong> huevos ovalados, transparentes, de cubierta fina y contenido segmentado.</li>
+    <li>La identificación específica puede requerir el estudio de larvas o adultos y técnicas especializadas.</li>
+  </ul>
+  <div class="note">
+    <strong>Dato diferencial:</strong> en el adulto, <i>Necator americanus</i>
+    presenta placas cortantes en la cápsula bucal; <i>Ancylostoma duodenale</i>
+    presenta dientes. Los huevos de ambas especies no se distinguen
+    confiablemente por microscopía convencional.
+  </div>
+
+  <h3>6. Galería de imágenes</h3>
+  <div class="gallery">
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/hookworm/images/3/Namericanus_head_B.jpg"
+           alt="Extremo anterior de Necator americanus" onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Vista macroscópica: adulto</div>
+        <div class="figure-note">Extremo anterior con placas cortantes.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/hookworm/" target="_blank">CDC DPDx – Intestinal Hookworm</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/hookworm/images/1/Hookworm_egg_BAM1.jpg"
+           alt="Huevo de anquilostoma" onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Vista microscópica: huevo</div>
+        <div class="figure-note">Huevo de anquilostoma en preparación húmeda.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/hookworm/" target="_blank">CDC DPDx – Intestinal Hookworm</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/hookworm/images/2/Hookworm_filariform_B.jpg"
+           alt="Larva filariforme de anquilostoma" onerror="this.style.display='none'">
+      <figcaption>
+        <div class="figure-title">Fase evolutiva: larva L3</div>
+        <div class="figure-note">Larva filariforme infectante.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/hookworm/" target="_blank">CDC DPDx – Intestinal Hookworm</a>.</small>
+      </figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="https://www.cdc.gov/dpdx/hookworm/modules/Hookworm_LifeCycle_lg.jpg"
+           alt="Ciclo biológico de Necator americanus">
+      <figcaption>
+        <div class="figure-title">Ciclo biológico</div>
+        <div class="figure-note">Desarrollo ambiental, penetración cutánea y migración pulmonar.</div>
+        <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/hookworm/" target="_blank">CDC DPDx – Intestinal Hookworm</a>.</small>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="refs">
+    <h3>7. Referencias bibliográficas</h3>
+    <ol>
+      <li>Centers for Disease Control and Prevention. DPDx: Intestinal Hookworm [Internet]. Atlanta: CDC. Disponible en: <a href="https://www.cdc.gov/dpdx/hookworm/" target="_blank">https://www.cdc.gov/dpdx/hookworm/</a></li>
+      <li>World Health Organization. Soil-transmitted helminth infections [Internet]. Geneva: WHO. Disponible en: <a href="https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections" target="_blank">https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections</a></li>
+    </ol>
+  </div>
+</div>
+</details>
+
+  </div>
 </section>
+
+<section id="fuentes" style="margin-top:55px">
+  <h2 class="section-title">Fuentes institucionales</h2>
+  <p class="section-intro">
+    Las fichas se han elaborado tomando como referencia material de
+    instituciones sanitarias reconocidas. Consulta las páginas originales
+    para ampliar la información y revisar sus galerías.
+  </p>
+  <div class="intro-grid">
+    <article class="info-card">
+      <h3>CDC DPDx</h3>
+      <p>Atlas de identificación de parásitos, morfología, imágenes de laboratorio y ciclos biológicos.</p>
+      <a href="https://www.cdc.gov/dpdx/" target="_blank">Consultar CDC DPDx ↗</a>
+    </article>
+    <article class="info-card">
+      <h3>Organización Mundial de la Salud</h3>
+      <p>Información sobre geohelmintiasis, transmisión, prevención e impacto sanitario.</p>
+      <a href="https://www.who.int/health-topics/soil-transmitted-helminthiases" target="_blank">Consultar OMS ↗</a>
+    </article>
+  </div>
+</section>
+
+<p class="small">
+  Material con fines académicos. Las imágenes pertenecen a sus respectivas
+  instituciones y colaboradores; consulta sus páginas originales para
+  conocer los créditos y condiciones de reutilización.
+</p>
 
 </main>
 
-<footer class="footer">
-  <p><strong>NEMATOATLAS</strong> · Atlas digital de Parasitología</p>
-  <p>Proyecto académico · Escuela Profesional de Farmacia y Bioquímica</p>
-  <p>Material educativo. No sustituye la evaluación ni el diagnóstico médico.</p>
+<footer>
+  <strong>NEMATOATLAS</strong>
+  <p>Atlas digital de nematodos intestinales humanos</p>
+  <p>Proyecto académico de Parasitología · Farmacia y Bioquímica</p>
 </footer>
 
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        aria-label="Volver al inicio">↑</button>
+
 <script>
+// Buscador de especies
 const search = document.getElementById("search");
-const cards = document.querySelectorAll(".parasite-card");
-const noResults = document.getElementById("noResults");
+const species = [...document.querySelectorAll(".species")];
 
-search.addEventListener("input", () => {
-  const term = search.value.toLowerCase().trim();
-  let count = 0;
+search.addEventListener("input", function(){
+  const term = this.value.toLowerCase().trim();
 
-  cards.forEach(card => {
-    const content = (card.innerText + " " + card.dataset.search).toLowerCase();
-    const match = content.includes(term);
-    card.style.display = match ? "" : "none";
-    if (match) count++;
+  species.forEach(item => {
+    const text = (item.innerText + " " + item.dataset.search).toLowerCase();
+    item.classList.toggle("hidden", !text.includes(term));
   });
-
-  noResults.hidden = count !== 0;
 });
 
-function openFicha(id) {
-  const ficha = document.getElementById(id);
-  ficha.open = true;
-  ficha.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-document.querySelectorAll(".detail").forEach(item => {
+// Permite mantener abierta una ficha a la vez
+species.forEach(item => {
   item.addEventListener("toggle", () => {
-    if (item.open) {
-      document.querySelectorAll(".detail").forEach(other => {
-        if (other !== item) other.open = false;
+    if(item.open){
+      species.forEach(other => {
+        if(other !== item) other.open = false;
       });
     }
   });
