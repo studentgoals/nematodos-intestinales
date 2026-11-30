@@ -607,9 +607,9 @@ section{padding:70px 0}
 /* Las anotaciones se reservan para el visor ampliado: la galería queda limpia. */
 .photo .annotation-overlay{display:none}
 .lightbox-annotations{shape-rendering:geometricPrecision}
-.lightbox-annotations path{fill:none;stroke:#e32636;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 1px #fff)}
-.lightbox-annotations rect{fill:#153f36;fill-opacity:.94;stroke:#e32636;stroke-width:1;vector-effect:non-scaling-stroke;rx:4}
-.lightbox-annotations text{fill:#fff;font:600 8.5px Arial,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#153f36;stroke-width:.55px;stroke-linejoin:round;letter-spacing:.05px}
+.lightbox-annotations path{fill:none;stroke:#e32636;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 .8px #fff)}
+.lightbox-annotations rect{fill:#173d34;fill-opacity:.92;stroke:#e32636;stroke-width:.8;vector-effect:non-scaling-stroke;rx:3}
+.lightbox-annotations text{fill:#fff;font:600 7.5px Arial,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#173d34;stroke-width:.45px;stroke-linejoin:round;letter-spacing:0}
 .annotation-overlay path{fill:none;stroke:#e32636;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .annotation-overlay rect{fill:#153f36;fill-opacity:.94;stroke:#e32636;stroke-width:1}
 .annotation-overlay text{fill:#fff;font:600 8.5px Arial,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#153f36;stroke-width:.55px;stroke-linejoin:round}
@@ -1090,7 +1090,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/ascariasis/images/5/Ascaris_female.jpg"
               data-fallback="assets/ilustraciones/ascaris-adulto.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arr-ascarisfemalejpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M55 69 L136 145" marker-end="url(#arr-ascarisfemalejpg)"/><rect x="24" y="42" width="116" height="26" rx="6"/><text x="82" y="59">Cuerpo cilíndrico</text><path d="M228 257 L247 207" marker-end="url(#arr-ascarisfemalejpg)"/><rect x="164" y="258" width="128" height="27" rx="6"/><text x="228" y="275.5">Extremo posterior</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-ascarisfemalejpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M90 28 L116 126" marker-end="url(#arrow-ascarisfemalejpg)"/><rect x="8" y="8" width="82" height="20" rx="4"/><text x="49" y="20.72">Cutícula</text><path d="M225 28 L177 82" marker-end="url(#arrow-ascarisfemalejpg)"/><rect x="158" y="8" width="134" height="20" rx="4"/><text x="225" y="20.72">Extremo posterior</text></svg></div>
           <figcaption>
             <span class="tag">Vista macroscópica</span>
             <h4>Adulto de Ascaris lumbricoides</h4>
@@ -1113,7 +1113,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/ascariasis/images/2/Ascaris_fertile_BAM1.jpg"
               data-fallback="assets/ilustraciones/ascaris-huevo.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arr-ascarisfertilebam1jpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M75 39 L104 103" marker-end="url(#arr-ascarisfertilebam1jpg)"/><rect x="8" y="12" width="130" height="27" rx="6"/><text x="73" y="29.5">Cubierta albuminoide</text><path d="M225 259 L167 185" marker-end="url(#arr-ascarisfertilebam1jpg)"/><rect x="162" y="260" width="130" height="27" rx="6"/><text x="227" y="277.5">Contenido germinal</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-ascarisfertilebam1jpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M124 28 L104 101" marker-end="url(#arrow-ascarisfertilebam1jpg)"/><rect x="8" y="8" width="116" height="20" rx="4"/><text x="66" y="20.72">Cubierta externa</text><path d="M232 270 L154 153" marker-end="url(#arrow-ascarisfertilebam1jpg)"/><rect x="174" y="270" width="118" height="20" rx="4"/><text x="233" y="282.72">Contenido interno</text></svg></div>
           <figcaption>
             <span class="tag">Vista microscópica</span>
             <h4>Huevo fértil</h4>
@@ -1134,7 +1134,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/ascariasis/images/2/Ascaris_egg_fert5_embryo_200x.jpg"
               data-fallback="assets/ilustraciones/ascaris-fase.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arr-ascariseggfert5embryo200xjpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M72 39 L99 93" marker-end="url(#arr-ascariseggfert5embryo200xjpg)"/><rect x="8" y="12" width="126" height="27" rx="6"/><text x="71" y="29.5">Cubierta del huevo</text><path d="M225 259 L174 170" marker-end="url(#arr-ascariseggfert5embryo200xjpg)"/><rect x="162" y="260" width="126" height="27" rx="6"/><text x="225" y="277.5">Larva enrollada</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-ascariseggfert5embryo200xjpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M134 28 L101 91" marker-end="url(#arrow-ascariseggfert5embryo200xjpg)"/><rect x="8" y="8" width="126" height="20" rx="4"/><text x="71" y="20.72">Cubierta del huevo</text><path d="M230 270 L158 151" marker-end="url(#arrow-ascariseggfert5embryo200xjpg)"/><rect x="168" y="270" width="124" height="20" rx="4"/><text x="230" y="282.72">Larva embrionada</text></svg></div>
           <figcaption>
             <span class="tag">Fase evolutiva</span>
             <h4>Huevo embrionado con larva</h4>
@@ -1150,7 +1150,7 @@ section{padding:70px 0}
         <figure class="figure">
           <div class="photo annotated-photo">
             <img alt="Huevo infértil de Ascaris lumbricoides en preparación húmeda de heces, microfotografía a 200 aumentos" decoding="async" loading="lazy" src="https://www.cdc.gov/dpdx/ascariasis/images/1/Ascaris_egg_unfert2_200x.jpg" data-fallback="assets/ilustraciones/ascaris-huevo.svg">
-            <svg class="annotation-overlay" viewBox="0 0 300 300" aria-hidden="true"><defs><marker id="arr-inf-as" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#e32636"/></marker></defs><path d="M18 42 L83 78" marker-end="url(#arr-inf-as)"/><rect x="8" y="8" width="106" height="29" rx="7"/><text x="61" y="27">Cubierta externa</text><path d="M286 226 L177 166" marker-end="url(#arr-inf-as)"/><rect x="177" y="260" width="116" height="31" rx="7"/><text x="235" y="280">Gránulos internos</text></svg>
+            <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-ascariseggunfert2200xjpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M119 28 L84 92" marker-end="url(#arrow-ascariseggunfert2200xjpg)"/><rect x="8" y="8" width="112" height="20" rx="4"/><text x="64" y="20.72">Cubierta externa</text><path d="M231 270 L151 158" marker-end="url(#arrow-ascariseggunfert2200xjpg)"/><rect x="170" y="270" width="122" height="20" rx="4"/><text x="231" y="282.72">Gránulos internos</text></svg>
           </div>
           <figcaption><span class="tag">Vista microscópica · 200×</span><h4>Huevo infértil de Ascaris lumbricoides</h4><p>Es más alargado y generalmente mayor que el huevo fértil, y puede alcanzar hasta 90 µm de longitud. Presenta una cubierta relativamente delgada, una capa albuminoide externa variable y contenido interno formado principalmente por gránulos refringentes irregulares. <strong>No es infectante para el ser humano.</strong></p><a class="source" href="https://www.cdc.gov/dpdx/ascariasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Huevo infértil, preparación húmeda a 200× ↗</a></figcaption>
         </figure>
@@ -1158,7 +1158,7 @@ section{padding:70px 0}
         <figure class="figure">
           <div class="photo">
             <img alt="Larva de Ascaris lumbricoides emergiendo de un huevo, microfotografía" decoding="async" loading="lazy" src="https://www.cdc.gov/dpdx/ascariasis/images/4/Ascaris_egg_larva2.jpg" data-fallback="assets/ilustraciones/ascaris-fase.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arr-ascarisegglarva2jpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M72 39 L95 110" marker-end="url(#arr-ascarisegglarva2jpg)"/><rect x="8" y="12" width="126" height="27" rx="6"/><text x="71" y="29.5">Cubierta del huevo</text><path d="M225 259 L165 170" marker-end="url(#arr-ascarisegglarva2jpg)"/><rect x="162" y="260" width="126" height="27" rx="6"/><text x="225" y="277.5">Larva emergente</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-ascarisegglarva2jpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M134 28 L139 105" marker-end="url(#arrow-ascarisegglarva2jpg)"/><rect x="8" y="8" width="126" height="20" rx="4"/><text x="71" y="20.72">Cubierta del huevo</text><path d="M249 270 L153 151" marker-end="url(#arrow-ascarisegglarva2jpg)"/><rect x="206" y="270" width="86" height="20" rx="4"/><text x="249" y="282.72">Larva</text></svg></div>
           <figcaption><span class="tag">Fase evolutiva intermedia</span><h4>Eclosión larvaria</h4><p>La larva sale del huevo embrionado después de su ingestión en el hospedador. Esta etapa precede a la penetración de la mucosa intestinal y al desplazamiento por la circulación. La imagen muestra una larva emergiendo de la cubierta del huevo.</p><a class="source" href="https://www.cdc.gov/dpdx/ascariasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Larva emergiendo del huevo ↗</a></figcaption>
         </figure>
 
@@ -1277,7 +1277,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/enterobiasis/images/2/Ent_m_f.jpg"
               data-fallback="assets/ilustraciones/enterobius-adulto.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arr-entmfjpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M67 39 L105 120" marker-end="url(#arr-entmfjpg)"/><rect x="8" y="12" width="118" height="27" rx="6"/><text x="67" y="29.5">Hembra (mayor)</text><path d="M232 39 L197 150" marker-end="url(#arr-entmfjpg)"/><rect x="174" y="12" width="118" height="27" rx="6"/><text x="233" y="29.5">Macho (menor)</text><path d="M150 260 L202 205" marker-end="url(#arr-entmfjpg)"/><rect x="76" y="260" width="150" height="27" rx="6"/><text x="151" y="277.5">Extremo curvado del macho</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 300 175" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-entmfjpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M73 27 L136 111" marker-end="url(#arrow-entmfjpg)"/><rect x="8" y="8" width="65" height="19" rx="4"/><text x="40.5" y="20.22">Hembra</text><path d="M225 27 L132 48" marker-end="url(#arrow-entmfjpg)"/><rect x="225" y="8" width="67" height="19" rx="4"/><text x="258.5" y="20.22">Macho</text><path d="M232 147 L168 31" marker-end="url(#arrow-entmfjpg)"/><rect x="173" y="147" width="119" height="19" rx="4"/><text x="232.5" y="159.22">Extremo curvado</text></svg></div>
           <figcaption>
             <span class="tag">Adultos · especímenes</span>
             <h4>Adultos de Enterobius vermicularis</h4>
@@ -1298,7 +1298,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/enterobiasis/images/1/Evermicularis_egg_HBa.jpg"
               data-fallback="assets/ilustraciones/enterobius-huevo.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" aria-hidden="true"><defs><marker id="arr-ent" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#e32636"/></marker></defs><path d="M10 35 L93 79" marker-end="url(#arr-ent)"/><rect x="5" y="7" width="105" height="27" rx="6"/><text x="57" y="25">Cubierta lisa</text><path d="M288 252 L180 170" marker-end="url(#arr-ent)"/><rect x="179" y="265" width="115" height="27" rx="6"/><text x="236" y="283">Embrión larvario</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-evermicularisegghbajpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M134 28 L151 41" marker-end="url(#arrow-evermicularisegghbajpg)"/><rect x="8" y="8" width="126" height="20" rx="4"/><text x="71" y="20.72">Cubierta del huevo</text><path d="M249 270 L158 75" marker-end="url(#arrow-evermicularisegghbajpg)"/><rect x="207" y="270" width="85" height="20" rx="4"/><text x="249.5" y="282.72">Embrión</text></svg></div>
           <figcaption>
             <span class="tag">Vista microscópica</span>
             <h4>Huevo característico</h4>
@@ -1319,7 +1319,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/enterobiasis/images/1/Evermicularis_egg_wtmt.jpg"
               data-fallback="assets/ilustraciones/enterobius-fase.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arr-evermiculariseggwtmtjpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M65 39 L92 132" marker-end="url(#arr-evermiculariseggwtmtjpg)"/><rect x="8" y="12" width="112" height="27" rx="6"/><text x="64" y="29.5">Cara aplanada</text><path d="M231 39 L208 129" marker-end="url(#arr-evermiculariseggwtmtjpg)"/><rect x="178" y="12" width="110" height="27" rx="6"/><text x="233" y="29.5">Cubierta lisa</text><path d="M141 260 L151 180" marker-end="url(#arr-evermiculariseggwtmtjpg)"/><rect x="85" y="260" width="112" height="27" rx="6"/><text x="141" y="277.5">Embrión</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-evermiculariseggwtmtjpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M106 28 L91 142" marker-end="url(#arrow-evermiculariseggwtmtjpg)"/><rect x="8" y="8" width="98" height="20" rx="4"/><text x="57" y="20.72">Cara aplanada</text><path d="M251 270 L158 151" marker-end="url(#arrow-evermiculariseggwtmtjpg)"/><rect x="211" y="270" width="81" height="20" rx="4"/><text x="251.5" y="282.72">Embrión</text></svg></div>
           <figcaption>
             <span class="tag">Fase evolutiva</span>
             <h4>Huevo con desarrollo larvario</h4>
@@ -1472,7 +1472,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/trichuriasis/images/4/T_trichiura_adult_HB1.jpg"
               data-fallback="assets/ilustraciones/trichuris-adulto.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arr-ttrichiuraadulthb1jpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M80 39 L112 145" marker-end="url(#arr-ttrichiuraadulthb1jpg)"/><rect x="8" y="12" width="140" height="27" rx="6"/><text x="78" y="29.5">Región anterior fina</text><path d="M226 260 L205 182" marker-end="url(#arr-ttrichiuraadulthb1jpg)"/><rect x="152" y="260" width="140" height="27" rx="6"/><text x="222" y="277.5">Región posterior gruesa</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-ttrichiuraadulthb1jpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M150 28 L132 108" marker-end="url(#arrow-ttrichiuraadulthb1jpg)"/><rect x="8" y="8" width="142" height="20" rx="4"/><text x="79" y="20.72">Región anterior fina</text><path d="M217 270 L151 174" marker-end="url(#arrow-ttrichiuraadulthb1jpg)"/><rect x="143" y="270" width="149" height="20" rx="4"/><text x="217.5" y="282.72">Región posterior gruesa</text></svg></div>
           <figcaption>
             <span class="tag">Vista macroscópica</span>
             <h4>Adulto con forma de látigo</h4>
@@ -1493,7 +1493,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/trichuriasis/images/1/Trichuris_trichiura_egg1.jpg"
               data-fallback="assets/ilustraciones/trichuris-huevo.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" aria-hidden="true"><defs><marker id="arr-tri" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#e32636"/></marker></defs><path d="M12 48 L49 139" marker-end="url(#arr-tri)"/><rect x="5" y="8" width="105" height="27" rx="6"/><text x="57" y="26">Tapón polar</text><path d="M289 47 L250 140" marker-end="url(#arr-tri)"/><rect x="190" y="8" width="105" height="27" rx="6"/><text x="242" y="26">Tapón polar</text><path d="M150 286 L150 197" marker-end="url(#arr-tri)"/><rect x="90" y="268" width="120" height="27" rx="6"/><text x="150" y="286">Cubierta gruesa</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-trichuristrichiuraegg1jpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M53 28 L63 149" marker-end="url(#arrow-trichuristrichiuraegg1jpg)"/><rect x="8" y="8" width="90" height="20" rx="4"/><text x="53" y="20.72">Tapón polar</text><path d="M247 28 L237 149" marker-end="url(#arrow-trichuristrichiuraegg1jpg)"/><rect x="202" y="8" width="90" height="20" rx="4"/><text x="247" y="20.72">Tapón polar</text><path d="M150 270 L150 177" marker-end="url(#arrow-trichuristrichiuraegg1jpg)"/><rect x="91" y="270" width="118" height="20" rx="4"/><text x="150" y="282.72">Cubierta del huevo</text></svg></div>
           <figcaption>
             <span class="tag">Vista microscópica</span>
             <h4>Huevo en forma de barril</h4>
@@ -1515,7 +1515,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/trichuriasis/images/1/Trichuris_trichiura_egg2.jpg"
               data-fallback="assets/ilustraciones/trichuris-fase.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arr-trichuristrichiuraegg2jpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M61 39 L84 126" marker-end="url(#arr-trichuristrichiuraegg2jpg)"/><rect x="8" y="12" width="105" height="27" rx="6"/><text x="60.5" y="29.5">Tapón polar</text><path d="M231 39 L210 133" marker-end="url(#arr-trichuristrichiuraegg2jpg)"/><rect x="178" y="12" width="110" height="27" rx="6"/><text x="233" y="29.5">Cubierta gruesa</text><path d="M151 260 L151 180" marker-end="url(#arr-trichuristrichiuraegg2jpg)"/><rect x="76" y="260" width="150" height="27" rx="6"/><text x="151" y="277.5">Contenido no embrionado</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-trichuristrichiuraegg2jpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M236 28 L219 98" marker-end="url(#arrow-trichuristrichiuraegg2jpg)"/><rect x="181" y="8" width="111" height="20" rx="4"/><text x="236.5" y="20.72">Tapón polar</text><path d="M63 270 L82 202" marker-end="url(#arrow-trichuristrichiuraegg2jpg)"/><rect x="8" y="270" width="111" height="20" rx="4"/><text x="63.5" y="282.72">Tapón polar</text><path d="M141 28 L144 137" marker-end="url(#arrow-trichuristrichiuraegg2jpg)"/><rect x="108" y="8" width="66" height="20" rx="4"/><text x="141" y="20.72">Cubierta</text></svg></div>
           <figcaption>
             <span class="tag">Fase evolutiva</span>
             <h4>Huevo no embrionado eliminado en heces</h4>
@@ -1664,7 +1664,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/hookworm/images/4/Aduodenale_head_A.jpg"
               data-fallback="assets/ilustraciones/ancylostoma-adulto.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" aria-hidden="true"><defs><marker id="arr-anc" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#e32636"/></marker></defs><path d="M18 40 L176 180" marker-end="url(#arr-anc)"/><rect x="7" y="8" width="120" height="27" rx="6"/><text x="67" y="26">Cápsula bucal</text><path d="M289 250 L215 221" marker-end="url(#arr-anc)"/><rect x="180" y="263" width="115" height="27" rx="6"/><text x="237" y="281">Dientes</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-aduodenaleheadajpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M120 28 L252 204" marker-end="url(#arrow-aduodenaleheadajpg)"/><rect x="8" y="8" width="112" height="20" rx="4"/><text x="64" y="20.72">Cápsula bucal</text><path d="M241 270 L260 232" marker-end="url(#arrow-aduodenaleheadajpg)"/><rect x="190" y="270" width="102" height="20" rx="4"/><text x="241" y="282.72">Dientes</text></svg></div>
           <figcaption>
             <span class="tag">Morfología · cápsula bucal</span>
             <h4>Cápsula bucal con dientes</h4>
@@ -1685,7 +1685,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/hookworm/images/1/Hookworm_egg_wtmt.jpg"
               data-fallback="assets/ilustraciones/ancylostoma-huevo.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arr-hookwormeggwtmtjpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M67 39 L101 125" marker-end="url(#arr-hookwormeggwtmtjpg)"/><rect x="8" y="12" width="118" height="27" rx="6"/><text x="67" y="29.5">Cáscara delgada</text><path d="M233 260 L176 174" marker-end="url(#arr-hookwormeggwtmtjpg)"/><rect x="174" y="260" width="118" height="27" rx="6"/><text x="233" y="277.5">Blastómeros</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-hookwormeggwtmtjpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M124 28 L94 133" marker-end="url(#arrow-hookwormeggwtmtjpg)"/><rect x="8" y="8" width="116" height="20" rx="4"/><text x="66" y="20.72">Cáscara delgada</text><path d="M238 270 L155 162" marker-end="url(#arrow-hookwormeggwtmtjpg)"/><rect x="185" y="270" width="107" height="20" rx="4"/><text x="238.5" y="282.72">Blastómeros</text></svg></div>
           <figcaption>
             <span class="tag">Vista microscópica</span>
             <h4>Huevo de uncinaria (imagen representativa)</h4>
@@ -1707,7 +1707,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/hookworm/images/3/Hookworm_filariform_A.jpg"
               data-fallback="assets/ilustraciones/ancylostoma-fase.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arr-hookwormfilariformajpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M70 39 L103 115" marker-end="url(#arr-hookwormfilariformajpg)"/><rect x="8" y="12" width="125" height="27" rx="6"/><text x="70.5" y="29.5">Cutícula / vaina</text><path d="M232 39 L180 130" marker-end="url(#arr-hookwormfilariformajpg)"/><rect x="176" y="12" width="112" height="27" rx="6"/><text x="232" y="29.5">Esófago</text><path d="M150 260 L170 205" marker-end="url(#arr-hookwormfilariformajpg)"/><rect x="85" y="260" width="130" height="27" rx="6"/><text x="150" y="277.5">Extremo caudal</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 473 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-hookwormfilariformajpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M140 30 L70 105" marker-end="url(#arrow-hookwormfilariformajpg)"/><rect x="8" y="8" width="132" height="22" rx="4"/><text x="74" y="22.06">Cutícula / vaina</text><path d="M395 30 L424 166" marker-end="url(#arrow-hookwormfilariformajpg)"/><rect x="325" y="8" width="140" height="22" rx="4"/><text x="395" y="22.06">Extremo anterior</text><path d="M400 270 L252 246" marker-end="url(#arrow-hookwormfilariformajpg)"/><rect x="335" y="270" width="130" height="22" rx="4"/><text x="400" y="284.06">Extremo caudal</text></svg></div>
           <figcaption>
             <span class="tag">Fase evolutiva</span>
             <h4>Larva filariforme (L3) de uncinaria</h4>
@@ -1868,7 +1868,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/hookworm/images/4/Namericanus_head_B.jpg"
               data-fallback="assets/ilustraciones/necator-adulto.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" aria-hidden="true"><defs><marker id="arr-nec" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#e32636"/></marker></defs><path d="M12 38 L187 157" marker-end="url(#arr-nec)"/><rect x="6" y="7" width="122" height="27" rx="6"/><text x="67" y="25">Cápsula bucal</text><path d="M290 248 L228 191" marker-end="url(#arr-nec)"/><rect x="175" y="263" width="120" height="27" rx="6"/><text x="235" y="281">Placas cortantes</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 388 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-namericanusheadbjpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M120 28 L346 145" marker-end="url(#arrow-namericanusheadbjpg)"/><rect x="8" y="8" width="112" height="20" rx="4"/><text x="64" y="20.72">Cápsula bucal</text><path d="M300 270 L343 181" marker-end="url(#arrow-namericanusheadbjpg)"/><rect x="220" y="270" width="160" height="20" rx="4"/><text x="300" y="282.72">Placas cortantes</text></svg></div>
           <figcaption>
             <span class="tag">Morfología · extremo anterior</span>
             <h4>Cápsula bucal con placas cortantes</h4>
@@ -1889,7 +1889,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/hookworm/images/1/Hookworm_egg_BAM1.jpg"
               data-fallback="assets/ilustraciones/necator-huevo.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arr-hookwormeggbam1jpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M67 39 L101 125" marker-end="url(#arr-hookwormeggbam1jpg)"/><rect x="8" y="12" width="118" height="27" rx="6"/><text x="67" y="29.5">Cáscara delgada</text><path d="M233 260 L176 174" marker-end="url(#arr-hookwormeggbam1jpg)"/><rect x="174" y="260" width="118" height="27" rx="6"/><text x="233" y="277.5">Blastómeros</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-hookwormeggbam1jpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M124 28 L94 133" marker-end="url(#arrow-hookwormeggbam1jpg)"/><rect x="8" y="8" width="116" height="20" rx="4"/><text x="66" y="20.72">Cáscara delgada</text><path d="M238 270 L155 162" marker-end="url(#arrow-hookwormeggbam1jpg)"/><rect x="185" y="270" width="107" height="20" rx="4"/><text x="238.5" y="282.72">Blastómeros</text></svg></div>
           <figcaption>
             <span class="tag">Vista microscópica</span>
             <h4>Huevo de uncinaria (imagen representativa)</h4>
@@ -1911,7 +1911,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/hookworm/images/3/Hookworm_filariform_C.jpg"
               data-fallback="assets/ilustraciones/necator-fase.svg">
-          <svg class="annotation-overlay" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arr-hookwormfilariformcjpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M70 39 L103 115" marker-end="url(#arr-hookwormfilariformcjpg)"/><rect x="8" y="12" width="125" height="27" rx="6"/><text x="70.5" y="29.5">Cutícula / vaina</text><path d="M232 39 L180 130" marker-end="url(#arr-hookwormfilariformcjpg)"/><rect x="176" y="12" width="112" height="27" rx="6"/><text x="232" y="29.5">Esófago</text><path d="M150 260 L170 205" marker-end="url(#arr-hookwormfilariformcjpg)"/><rect x="85" y="260" width="130" height="27" rx="6"/><text x="150" y="277.5">Extremo caudal</text></svg></div>
+          <svg class="annotation-overlay" viewBox="0 0 473 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-hookwormfilariformcjpg" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#e32636"/></marker></defs><path d="M140 30 L70 105" marker-end="url(#arrow-hookwormfilariformcjpg)"/><rect x="8" y="8" width="132" height="22" rx="4"/><text x="74" y="22.06">Cutícula / vaina</text><path d="M395 30 L424 166" marker-end="url(#arrow-hookwormfilariformcjpg)"/><rect x="325" y="8" width="140" height="22" rx="4"/><text x="395" y="22.06">Extremo anterior</text><path d="M400 270 L252 246" marker-end="url(#arrow-hookwormfilariformcjpg)"/><rect x="335" y="270" width="130" height="22" rx="4"/><text x="400" y="284.06">Extremo caudal</text></svg></div>
           <figcaption>
             <span class="tag">Fase evolutiva</span>
             <h4>Larva filariforme (L3) de uncinaria</h4>
