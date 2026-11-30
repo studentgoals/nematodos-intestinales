@@ -974,35 +974,35 @@ section{padding:70px 0}
           <span class="num">01 / NEMATODO</span>
           <h3>Ascaris lumbricoides</h3>
           <em>Ascariasis · geohelminto</em>
-          <a href="#atlas-ascaris" onclick="openAtlas('ascaris');return false;">Explorar ficha →</a>
+          <a class="open-species-link" href="#atlas-ascaris" data-species="ascaris">Explorar ficha →</a>
         </article>
 
         <article class="species-card">
           <span class="num">02 / NEMATODO</span>
           <h3>Enterobius vermicularis</h3>
           <em>Enterobiasis · oxiuro</em>
-          <a href="#atlas-enterobius" onclick="openAtlas('enterobius');return false;">Explorar ficha →</a>
+          <a class="open-species-link" href="#atlas-enterobius" data-species="enterobius">Explorar ficha →</a>
         </article>
 
         <article class="species-card">
           <span class="num">03 / NEMATODO</span>
           <h3>Trichuris trichiura</h3>
           <em>Tricuriasis · geohelminto</em>
-          <a href="#atlas-trichuris" onclick="openAtlas('trichuris');return false;">Explorar ficha →</a>
+          <a class="open-species-link" href="#atlas-trichuris" data-species="trichuris">Explorar ficha →</a>
         </article>
 
         <article class="species-card">
           <span class="num">04 / NEMATODO</span>
           <h3>Ancylostoma duodenale</h3>
           <em>Uncinariasis · anquilostómido</em>
-          <a href="#atlas-ancylostoma" onclick="openAtlas('ancylostoma');return false;">Explorar ficha →</a>
+          <a class="open-species-link" href="#atlas-ancylostoma" data-species="ancylostoma">Explorar ficha →</a>
         </article>
 
         <article class="species-card">
           <span class="num">05 / NEMATODO</span>
           <h3>Necator americanus</h3>
           <em>Uncinariasis · anquilostómido</em>
-          <a href="#atlas-necator" onclick="openAtlas('necator');return false;">Explorar ficha →</a>
+          <a class="open-species-link" href="#atlas-necator" data-species="necator">Explorar ficha →</a>
         </article>
 
       </div>
@@ -2367,6 +2367,20 @@ function openAtlas(id='ascaris'){
     behavior:'auto'
   });
 }
+
+/* Enlaces de las tarjetas: navegación directa y accesible */
+document.querySelectorAll('.open-species-link[data-species]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    const species = link.dataset.species;
+    if(speciesIds.includes(species)){
+      openAtlas(species);
+    }
+  });
+});
+
+/* Mantiene sincronizada la vista si cambia el hash del navegador */
+window.addEventListener('hashchange', renderRoute);
 
 function showSpecies(id){
   if(!speciesIds.includes(id)){
