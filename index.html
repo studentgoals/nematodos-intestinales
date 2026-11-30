@@ -13,21 +13,21 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
   /* Paleta restaurada del primer modelo de NematoAtlas */
-  --ink:#172b2a;
-  --muted:#647573;
-  --green:#176b58;
-  --green-dark:#194f43;
-  --mint:#dff2e9;
-  --lime:#c8e8b5;
-  --cream:#f7f8f3;
-  --line:#dfe8e1;
-  --white:#fff;
-  --gold:#d89d45;
+  --ink:#25332e;
+  --muted:#6b7770;
+  --green:#1c6252;
+  --green-dark:#123c35;
+  --mint:#dcece4;
+  --lime:#dcece4;
+  --cream:#f7f6ef;
+  --line:#e3e8df;
+  --white:#fffefa;
+  --gold:#c59a50;
   --shadow:0 16px 42px #153d3512;
   --radius:18px;
 }
@@ -264,9 +264,9 @@ a:focus-visible{
 @media(max-width:620px){
   .institutional-logos{gap:9px;margin-bottom:20px}
   .institution-logo{height:54px}
-  .institution-logo.unmsm{width:150px;padding:9px 11px}
-  .institution-logo.unmsm img{max-height:34px}
-  .institution-logo.faculty{width:54px;padding:4px}
+  .institution-logo.unmsm{width:150px;padding:2px}
+  .institution-logo.unmsm img{max-height:48px}
+  .institution-logo.faculty{width:58px;padding:2px}
   .publication-authors{padding:15px 16px;margin:19px 0 21px}
 }
 
@@ -540,7 +540,23 @@ section{padding:70px 0}
   margin-top:4px;
 }
 
-/* VISTA MACROSCÓPICA DE ASCARIS */
+
+.home-scientific-intro{max-width:620px;margin:20px 0 23px;padding:15px 18px 14px;border-left:3px solid var(--gold);background:#fffefa;border-radius:0 12px 12px 0;box-shadow:0 7px 22px #153d3509}
+.home-scientific-intro span{display:block;margin-bottom:5px;color:var(--green);font:800 10px 'Manrope',sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+.home-scientific-intro p{margin:0;color:#52645b;font-size:13px;line-height:1.75}
+.species-intro .intro-label{display:block;margin:0 0 7px;color:var(--green);font:800 10px 'Manrope',sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.treatment-section{margin:38px 0 10px;padding:25px;background:linear-gradient(145deg,#fffefa,#f0f5ef);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.treatment-section h3{margin:0 0 14px;color:var(--green-dark);font:600 28px 'Cormorant Garamond',Georgia,serif}
+.treatment-grid{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:center}
+.drug-illustration{margin:0;padding:12px;background:#f7f6ef;border:1px solid #e3e8df;border-radius:14px}
+.drug-illustration svg{display:block;width:100%;height:auto}
+.drug-illustration figcaption{padding-top:7px;text-align:center;color:var(--muted);font-size:10px;line-height:1.45}
+.treatment-copy p,.treatment-copy li{font-size:13px;line-height:1.75;color:#52645b}
+.treatment-copy p{margin:0 0 9px}
+.treatment-copy ul{margin:8px 0 0;padding-left:20px}
+.treatment-note{margin-top:16px;padding:12px 15px;border-left:3px solid var(--gold);background:#fbf5e9;border-radius:0 9px 9px 0;color:#655437;font-size:12px;line-height:1.7}
+@media(max-width:620px){.treatment-section{padding:18px}.treatment-grid{grid-template-columns:1fr}.drug-illustration{max-width:190px;margin:0 auto}.home-scientific-intro{margin:17px 0 20px}}
+\n/* VISTA MACROSCÓPICA DE ASCARIS */
 .macro-section{margin:0 0 34px}
 .macro-intro{max-width:850px;margin:-5px 0 18px;color:var(--muted);font-size:14px;line-height:1.7}
 .macro-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
@@ -1006,7 +1022,7 @@ section{padding:70px 0}
 
   <section class="hero" id="inicio">
     <div class="wrap hero-grid">
-      <div>
+      <div>\n          <span class="intro-label">Introducción</span>\n          <span class="intro-label">Introducción</span>\n          <span class="intro-label">Introducción</span>\n          <span class="intro-label">Introducción</span>\n          <span class="intro-label">Introducción</span>
         <div class="institutional-logos" aria-label="Identidad institucional">
           <div class="institution-logo unmsm">
             <img src="https://www.unmsm.edu.pe/static/unmsm-static-files-v2/unmsm/assets/home/logo-unmsm.svg" alt="Universidad Nacional Mayor de San Marcos" loading="eager">
@@ -1029,6 +1045,11 @@ section{padding:70px 0}
           <span class="publication-authors-label">Autores</span>
           <p>Seclen Nunta A, Campos Huaman NN, Rojo Rodriguez MF, Leon Naira YE.</p>
           <p class="affiliation">Facultad de Farmacia y Bioquímica, Universidad Nacional Mayor de San Marcos. Lima, Perú.</p>
+        </div>
+
+        <div class="home-scientific-intro">
+          <span>Presentación</span>
+          <p>NematoAtlas es un recurso académico de consulta que reúne información morfológica, biológica y diagnóstica de cinco nematodos intestinales de importancia médica. Su propósito es facilitar la comparación de sus formas parasitarias, comprender sus mecanismos de transmisión y relacionar los hallazgos de laboratorio con la enfermedad que producen.</p>
         </div>
 
         <a class="btn" href="#especies" onclick="showHome('especies');return false;">
@@ -1405,7 +1426,22 @@ section{padding:70px 0}
         </details>
 
       </div>
-    </article>
+    <section class="treatment-section" aria-labelledby="treatment-ascaris"><h3 id="treatment-ascaris">Tratamiento</h3><div class="treatment-grid"><figure class="drug-illustration" aria-label="Ilustración educativa de un envase genérico de albendazol y comprimido">
+<svg viewBox="0 0 180 190" role="img" aria-label="Envase genérico de albendazol 400 miligramos y comprimido">
+ <rect x="27" y="12" width="126" height="142" rx="8" fill="#fffefa" stroke="#b9c8bb" stroke-width="2"/>
+ <path d="M27 30h126v26H27z" fill="#1c6252"/>
+ <text x="90" y="47" fill="#fffefa" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle">ANTIPARASITARIO</text>
+ <text x="90" y="82" fill="#123c35" font-family="Georgia" font-size="18" font-weight="700" text-anchor="middle">ALBENDAZOL</text>
+ <text x="90" y="101" fill="#6b7770" font-family="Arial" font-size="11" text-anchor="middle">400 mg</text>
+ <path d="M45 115h90" stroke="#c59a50" stroke-width="2"/>
+ <text x="90" y="132" fill="#6b7770" font-family="Arial" font-size="9" text-anchor="middle">Comprimido oral</text>
+ <rect x="53" y="160" width="74" height="22" rx="11" fill="#e3e8df" stroke="#aebdb1"/>
+ <path d="M90 160v22" stroke="#aebdb1"/>
+ <path d="M54 171a11 11 0 0 1 11-11h25v22H65a11 11 0 0 1-11-11" fill="#fffefa"/>
+ <path d="M90 160h25a11 11 0 0 1 0 22H90z" fill="#dcece4"/>
+</svg>
+<figcaption>Representación esquemática de un medicamento genérico; no corresponde a una marca comercial.</figcaption>
+</figure><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> En la ascariasis intestinal no complicada, el CDC recoge 400 mg por vía oral en dosis única. Como alternativa, puede emplearse mebendazol según la pauta clínica indicada [6].</p><ul><li>Confirmar el diagnóstico y valorar síntomas y posible carga parasitaria.</li><li>En cuadros complicados, como obstrucción intestinal o migración biliar, se requiere evaluación hospitalaria; el manejo puede ser distinto y no se limita al antihelmíntico.</li><li>Reforzar higiene de manos, lavado de alimentos y saneamiento para evitar reinfección.</li></ul></div></div><div class="treatment-note">La dosis es información académica de referencia, no una prescripción individual. La elección y administración deben ser indicadas por un profesional, considerando edad, embarazo, comorbilidades y normativa local.</div></section>\n\n      </article>
 
     <!-- ENTEROBIUS -->
 
@@ -1609,7 +1645,22 @@ section{padding:70px 0}
         </details>
 
       </div>
-    </article>
+    <section class="treatment-section" aria-labelledby="treatment-enterobius"><h3 id="treatment-enterobius">Tratamiento</h3><div class="treatment-grid"><figure class="drug-illustration" aria-label="Ilustración educativa de un envase genérico de albendazol y comprimido">
+<svg viewBox="0 0 180 190" role="img" aria-label="Envase genérico de albendazol 400 miligramos y comprimido">
+ <rect x="27" y="12" width="126" height="142" rx="8" fill="#fffefa" stroke="#b9c8bb" stroke-width="2"/>
+ <path d="M27 30h126v26H27z" fill="#1c6252"/>
+ <text x="90" y="47" fill="#fffefa" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle">ANTIPARASITARIO</text>
+ <text x="90" y="82" fill="#123c35" font-family="Georgia" font-size="18" font-weight="700" text-anchor="middle">ALBENDAZOL</text>
+ <text x="90" y="101" fill="#6b7770" font-family="Arial" font-size="11" text-anchor="middle">400 mg</text>
+ <path d="M45 115h90" stroke="#c59a50" stroke-width="2"/>
+ <text x="90" y="132" fill="#6b7770" font-family="Arial" font-size="9" text-anchor="middle">Comprimido oral</text>
+ <rect x="53" y="160" width="74" height="22" rx="11" fill="#e3e8df" stroke="#aebdb1"/>
+ <path d="M90 160v22" stroke="#aebdb1"/>
+ <path d="M54 171a11 11 0 0 1 11-11h25v22H65a11 11 0 0 1-11-11" fill="#fffefa"/>
+ <path d="M90 160h25a11 11 0 0 1 0 22H90z" fill="#dcece4"/>
+</svg>
+<figcaption>Representación esquemática de un medicamento genérico; no corresponde a una marca comercial.</figcaption>
+</figure><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> Para enterobiasis, el CDC indica 400 mg por vía oral en una dosis y repetir la misma dosis a las 2 semanas, porque los medicamentos no eliminan los huevos [7].</p><ul><li>Valorar el tratamiento simultáneo de convivientes y contactos cercanos para reducir la transmisión y las reinfecciones.</li><li>Lavado frecuente de manos, uñas cortas, baño matutino y lavado de ropa interior y ropa de cama.</li><li>En menores de 2 años y durante el embarazo, la indicación requiere valoración individual de riesgos y beneficios.</li></ul></div></div><div class="treatment-note">La pauta se presenta con fines educativos. No automedicarse ni administrar el fármaco a convivientes sin indicación sanitaria; seguir las recomendaciones clínicas locales.</div></section>\n\n      </article>
 
     <!-- TRICHURIS -->
 
@@ -1809,7 +1860,22 @@ section{padding:70px 0}
         </details>
 
       </div>
-    </article>
+    <section class="treatment-section" aria-labelledby="treatment-trichuris"><h3 id="treatment-trichuris">Tratamiento</h3><div class="treatment-grid"><figure class="drug-illustration" aria-label="Ilustración educativa de un envase genérico de albendazol y comprimido">
+<svg viewBox="0 0 180 190" role="img" aria-label="Envase genérico de albendazol 400 miligramos y comprimido">
+ <rect x="27" y="12" width="126" height="142" rx="8" fill="#fffefa" stroke="#b9c8bb" stroke-width="2"/>
+ <path d="M27 30h126v26H27z" fill="#1c6252"/>
+ <text x="90" y="47" fill="#fffefa" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle">ANTIPARASITARIO</text>
+ <text x="90" y="82" fill="#123c35" font-family="Georgia" font-size="18" font-weight="700" text-anchor="middle">ALBENDAZOL</text>
+ <text x="90" y="101" fill="#6b7770" font-family="Arial" font-size="11" text-anchor="middle">400 mg</text>
+ <path d="M45 115h90" stroke="#c59a50" stroke-width="2"/>
+ <text x="90" y="132" fill="#6b7770" font-family="Arial" font-size="9" text-anchor="middle">Comprimido oral</text>
+ <rect x="53" y="160" width="74" height="22" rx="11" fill="#e3e8df" stroke="#aebdb1"/>
+ <path d="M90 160v22" stroke="#aebdb1"/>
+ <path d="M54 171a11 11 0 0 1 11-11h25v22H65a11 11 0 0 1-11-11" fill="#fffefa"/>
+ <path d="M90 160h25a11 11 0 0 1 0 22H90z" fill="#dcece4"/>
+</svg>
+<figcaption>Representación esquemática de un medicamento genérico; no corresponde a una marca comercial.</figcaption>
+</figure><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> Para tricuriasis, el CDC recomienda 400 mg por vía oral una vez al día durante 3 días. Otra opción es mebendazol 100 mg dos veces al día durante 3 días [6].</p><ul><li>La dosis única de albendazol puede ser menos eficaz frente a <i>Trichuris</i>; por ello, la pauta de varios días debe ser definida por el profesional.</li><li>En infecciones intensas, valorar anemia, diarrea persistente, desnutrición y complicaciones intestinales.</li><li>Comprobar respuesta clínica y parasitológica cuando esté indicado.</li></ul></div></div><div class="treatment-note">El esquema depende de la intensidad de la infección, edad y situación clínica. La información no sustituye la prescripción ni el seguimiento profesional.</div></section>\n\n      </article>
 
     <!-- ANCYLOSTOMA -->
 
@@ -2020,7 +2086,22 @@ section{padding:70px 0}
         </details>
 
       </div>
-    </article>
+    <section class="treatment-section" aria-labelledby="treatment-ancylostoma"><h3 id="treatment-ancylostoma">Tratamiento</h3><div class="treatment-grid"><figure class="drug-illustration" aria-label="Ilustración educativa de un envase genérico de albendazol y comprimido">
+<svg viewBox="0 0 180 190" role="img" aria-label="Envase genérico de albendazol 400 miligramos y comprimido">
+ <rect x="27" y="12" width="126" height="142" rx="8" fill="#fffefa" stroke="#b9c8bb" stroke-width="2"/>
+ <path d="M27 30h126v26H27z" fill="#1c6252"/>
+ <text x="90" y="47" fill="#fffefa" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle">ANTIPARASITARIO</text>
+ <text x="90" y="82" fill="#123c35" font-family="Georgia" font-size="18" font-weight="700" text-anchor="middle">ALBENDAZOL</text>
+ <text x="90" y="101" fill="#6b7770" font-family="Arial" font-size="11" text-anchor="middle">400 mg</text>
+ <path d="M45 115h90" stroke="#c59a50" stroke-width="2"/>
+ <text x="90" y="132" fill="#6b7770" font-family="Arial" font-size="9" text-anchor="middle">Comprimido oral</text>
+ <rect x="53" y="160" width="74" height="22" rx="11" fill="#e3e8df" stroke="#aebdb1"/>
+ <path d="M90 160v22" stroke="#aebdb1"/>
+ <path d="M54 171a11 11 0 0 1 11-11h25v22H65a11 11 0 0 1-11-11" fill="#fffefa"/>
+ <path d="M90 160h25a11 11 0 0 1 0 22H90z" fill="#dcece4"/>
+</svg>
+<figcaption>Representación esquemática de un medicamento genérico; no corresponde a una marca comercial.</figcaption>
+</figure><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> Para la infección intestinal por anquilostómidos, el CDC recoge 400 mg por vía oral en dosis única; otra alternativa es mebendazol 100 mg dos veces al día durante 3 días o 500 mg en dosis única [6].</p><ul><li>Evaluar hemograma y estado del hierro, ya que la pérdida crónica de sangre puede producir anemia ferropénica.</li><li>Si existe anemia, el profesional puede indicar suplementación de hierro y seguimiento nutricional.</li><li>Evitar caminar descalzo en suelos potencialmente contaminados y mejorar el saneamiento.</li></ul></div></div><div class="treatment-note">La intensidad de la anemia y las condiciones del paciente modifican el manejo. La dosis indicada es una referencia académica y no debe utilizarse para automedicación.</div></section>\n\n      </article>
 
     <!-- NECATOR -->
 
@@ -2226,7 +2307,22 @@ section{padding:70px 0}
         </details>
 
       </div>
-    </article>
+    <section class="treatment-section" aria-labelledby="treatment-necator"><h3 id="treatment-necator">Tratamiento</h3><div class="treatment-grid"><figure class="drug-illustration" aria-label="Ilustración educativa de un envase genérico de albendazol y comprimido">
+<svg viewBox="0 0 180 190" role="img" aria-label="Envase genérico de albendazol 400 miligramos y comprimido">
+ <rect x="27" y="12" width="126" height="142" rx="8" fill="#fffefa" stroke="#b9c8bb" stroke-width="2"/>
+ <path d="M27 30h126v26H27z" fill="#1c6252"/>
+ <text x="90" y="47" fill="#fffefa" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle">ANTIPARASITARIO</text>
+ <text x="90" y="82" fill="#123c35" font-family="Georgia" font-size="18" font-weight="700" text-anchor="middle">ALBENDAZOL</text>
+ <text x="90" y="101" fill="#6b7770" font-family="Arial" font-size="11" text-anchor="middle">400 mg</text>
+ <path d="M45 115h90" stroke="#c59a50" stroke-width="2"/>
+ <text x="90" y="132" fill="#6b7770" font-family="Arial" font-size="9" text-anchor="middle">Comprimido oral</text>
+ <rect x="53" y="160" width="74" height="22" rx="11" fill="#e3e8df" stroke="#aebdb1"/>
+ <path d="M90 160v22" stroke="#aebdb1"/>
+ <path d="M54 171a11 11 0 0 1 11-11h25v22H65a11 11 0 0 1-11-11" fill="#fffefa"/>
+ <path d="M90 160h25a11 11 0 0 1 0 22H90z" fill="#dcece4"/>
+</svg>
+<figcaption>Representación esquemática de un medicamento genérico; no corresponde a una marca comercial.</figcaption>
+</figure><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> Para la infección intestinal por <i>Necator americanus</i>, el CDC recoge 400 mg por vía oral en dosis única. Como alternativa, mebendazol 100 mg dos veces al día durante 3 días o 500 mg una vez [6].</p><ul><li>Valorar anemia y deficiencia de hierro por la pérdida sanguínea intestinal; el profesional determinará si requiere hierro oral u otro manejo.</li><li>Confirmar la respuesta terapéutica en infecciones moderadas o intensas cuando corresponda.</li><li>Usar calzado y prevenir el contacto cutáneo con suelo contaminado.</li></ul></div></div><div class="treatment-note">El tratamiento debe individualizarse y ser supervisado por personal sanitario, especialmente en niños, embarazo, anemia importante o enfermedad concomitante.</div></section>\n\n      </article>
 
   </div>
 
@@ -2318,6 +2414,8 @@ section{padding:70px 0}
         <li>Albasheer O, Gohal G, Al-Makramani A, Mustafa M, Abdelmola A, Ali SA, et al. Pinworm (Enterobius vermicularis) in children and adults: a practice-oriented narrative review and household-school algorithm. Front Public Health. 2026;14:1780558. doi:10.3389/fpubh.2026.1780558. Disponible en: <a href="https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1780558/full" target="_blank" rel="noopener noreferrer">Frontiers in Public Health</a>.</li>
         <li>Chang T, Jung BK, Sohn WM, Hong S, Shin H, Ryoo S, et al. Morphological and molecular diagnosis of Necator americanus and Ancylostoma ceylanicum recovered from villagers in northern Cambodia. Korean J Parasitol. 2020;58(6):619-625. doi:10.3347/kjp.2020.58.6.619. Disponible en: <a href="https://www.parahostdis.org/journal/view.php?doi=10.3347/kjp.2020.58.6.619" target="_blank" rel="noopener noreferrer">Korean Journal of Parasitology</a>.</li>
         <li>Křížová KC, Seifertová M, Baruš V, Hodová I, Mašová Š, Nurcahyo W, et al. First study of <i>Ascaris lumbricoides</i> from the semiwild population of the Sumatran orangutan <i>Pongo abelii</i> in the context of morphological description and molecular phylogeny. Life (Basel). 2023;13(4):1016. doi:10.3390/life13041016. Disponible en: <a href="https://www.mdpi.com/2075-1729/13/4/1016" target="_blank" rel="noopener noreferrer">MDPI</a>. Artículo de acceso abierto; se cita la figura 2 para la micrografía del extremo anterior.</li>
+        <li>Centers for Disease Control and Prevention. Clinical care of soil-transmitted helminths [Internet]. Atlanta (GA): CDC; 2024 Jun 3 [citado 30 nov 2026]. Disponible en: <a href="https://www.cdc.gov/sth/hcp/clinical-care/" target="_blank" rel="noopener noreferrer">CDC</a>.</li>
+        <li>Centers for Disease Control and Prevention. Clinical overview of pinworm infection [Internet]. Atlanta (GA): CDC; 2024 Feb 20 [citado 30 nov 2026]. Disponible en: <a href="https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html" target="_blank" rel="noopener noreferrer">CDC</a>.</li>
       </ol>
 
       <p class="smallprint">
