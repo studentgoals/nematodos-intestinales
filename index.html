@@ -1104,6 +1104,33 @@ body textarea {
 .treatment-micrograph img{max-height:420px}
 @media(max-width:680px){.treatment-visual-card img{height:190px}.mechanism-illustration img{max-height:330px}}
 
+
+/* ZOOM UNIFICADO PARA TODAS LAS IMÁGENES DE LAS FICHAS */
+.species-page img{cursor:zoom-in}
+.species-page img:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.species-page .figure img:hover,
+.species-page .treatment-visual-card img:hover,
+.species-page .mechanism-illustration img:hover,
+.species-page .real-info-figure img:hover{filter:brightness(.97)}
+.species-page .treatment-visual-card,
+.species-page .mechanism-illustration,
+.species-page .real-info-figure{position:relative}
+.species-page .treatment-visual-card::after,
+.species-page .mechanism-illustration::after,
+.species-page .real-info-figure::after{
+ content:"⌕  Ampliar";
+ position:absolute;top:10px;right:10px;z-index:2;
+ padding:5px 9px;border-radius:20px;
+ color:#fff;background:#153f36e8;
+ font:600 10px 'DM Sans',sans-serif;letter-spacing:.1px;
+ pointer-events:none
+}
+@media(max-width:620px){
+ .species-page .treatment-visual-card::after,
+ .species-page .mechanism-illustration::after,
+ .species-page .real-info-figure::after{font-size:9px;padding:4px 7px}
+}
+
 </style>
 </head>
 
@@ -1568,12 +1595,6 @@ body textarea {
 
         <details class="detail">
           <summary>Prevención</summary>
-          <figure class="info-figure real-info-figure prevention-figure">
-  <a class="real-info-image-link" href="https://www.cwdf.org.cn/mothercellar/content/857" target="_blank" rel="noopener noreferrer" aria-label="Abrir fuente de la fotografía">
-    <img class="real-info-image" src="https://www.cwdf.org.cn/mothercellar/Uploads/editor/20230711/1689065231353937.jpg" alt="Lavado de verduras frescas con agua corriente" loading="lazy" decoding="async">
-  </a>
-  <figcaption><strong>Medida preventiva ilustrada · Ascaris lumbricoides</strong><br>Lavar cuidadosamente frutas y verduras con agua segura antes de consumirlas reduce la posibilidad de ingerir huevos que hayan contaminado los alimentos. Esta medida complementa el lavado de manos y el saneamiento.<br><a class="source" href="https://www.cwdf.org.cn/mothercellar/content/857" target="_blank" rel="noopener noreferrer">Fuente: China Women’s Development Foundation · Proyecto Mother’s Water Cellar ↗</a></figcaption>
-</figure>
           <p>
             Lavado de manos, lavado seguro de frutas y verduras, consumo de
             agua potable, eliminación sanitaria de excretas y evitar el uso
@@ -1799,12 +1820,6 @@ body textarea {
 
         <details class="detail">
           <summary>Prevención</summary>
-          <figure class="info-figure real-info-figure prevention-figure">
-  <a class="real-info-image-link" href="https://www.semana.com/vida-moderna/articulo/lavado-de-manos-cuando-hacerlo-y-por-que-es-importante/202309/" target="_blank" rel="noopener noreferrer" aria-label="Abrir fuente de la fotografía">
-    <img class="real-info-image" src="https://www.semana.com/resizer/v2/3V7JPHAOGFAIHBXHSB2OLGQ2MM.jpg?auth=b92d1a3261958a5db230cb51e436fc4968ad4ad45d9c0c9c7722a6a855ee376e&height=5244&width=7863" alt="Lavado de manos con agua corriente y jabón" loading="lazy" decoding="async">
-  </a>
-  <figcaption><strong>Medida preventiva ilustrada · Enterobius vermicularis</strong><br>El lavado minucioso de manos, especialmente después de ir al baño y antes de comer, ayuda a evitar la transmisión de huevos desde la región perianal hacia la boca. También se recomienda mantener las uñas cortas y lavar ropa interior y ropa de cama.<br><a class="source" href="https://www.semana.com/vida-moderna/articulo/lavado-de-manos-cuando-hacerlo-y-por-que-es-importante/202309/" target="_blank" rel="noopener noreferrer">Fuente: Revista Semana · Lavado de manos ↗</a></figcaption>
-</figure>
           <p>
             Lavado de manos y uñas cortas, baño matutino, cambio diario de
             ropa interior, lavado de ropa de cama y limpieza de superficies.
@@ -2023,12 +2038,6 @@ body textarea {
 
         <details class="detail">
           <summary>Prevención</summary>
-          <figure class="info-figure real-info-figure prevention-figure">
-  <a class="real-info-image-link" href="https://www.semana.com/vida-moderna/articulo/lavado-de-manos-cuando-hacerlo-y-por-que-es-importante/202309/" target="_blank" rel="noopener noreferrer" aria-label="Abrir fuente de la fotografía">
-    <img class="real-info-image" src="https://www.semana.com/resizer/v2/3V7JPHAOGFAIHBXHSB2OLGQ2MM.jpg?auth=b92d1a3261958a5db230cb51e436fc4968ad4ad45d9c0c9c7722a6a855ee376e&height=5244&width=7863" alt="Lavado de manos con agua corriente y jabón" loading="lazy" decoding="async">
-  </a>
-  <figcaption><strong>Medida preventiva ilustrada · Trichuris trichiura</strong><br>El lavado de manos con agua y jabón, junto con el uso de agua segura y el lavado de frutas y verduras, disminuye la transmisión fecal-oral de huevos que contaminan el ambiente y los alimentos.<br><a class="source" href="https://www.semana.com/vida-moderna/articulo/lavado-de-manos-cuando-hacerlo-y-por-que-es-importante/202309/" target="_blank" rel="noopener noreferrer">Fuente: Revista Semana · Lavado de manos ↗</a></figcaption>
-</figure>
           <p>
             Saneamiento, eliminación adecuada de excretas, lavado de manos
             y alimentos, agua segura y prevención de la contaminación del
@@ -2256,12 +2265,6 @@ body textarea {
 
         <details class="detail">
           <summary>Prevención</summary>
-          <figure class="info-figure real-info-figure prevention-figure">
-  <a class="real-info-image-link" href="https://www.lovejustice.ngo/blog/two-women-and-eleven-children-home-safe-human-trafficking-stories-from-the-field" target="_blank" rel="noopener noreferrer" aria-label="Abrir fuente de la fotografía">
-    <img class="real-info-image" src="https://www.lovejustice.ngo/hs-fs/hubfs/walking_dirt_road_africa.jpg?height=668&name=walking_dirt_road_africa.jpg&width=1000" alt="Persona caminando por un camino de tierra con sandalias" loading="lazy" decoding="async">
-  </a>
-  <figcaption><strong>Medida preventiva ilustrada · Ancylostoma duodenale</strong><br>El uso constante de calzado evita el contacto directo de la piel con suelos que pueden contener larvas filariformes infectantes. También es esencial la eliminación sanitaria de excretas para impedir la contaminación del suelo.<br><a class="source" href="https://www.lovejustice.ngo/blog/two-women-and-eleven-children-home-safe-human-trafficking-stories-from-the-field" target="_blank" rel="noopener noreferrer">Fuente: Love Justice International · Fotografía de camino rural ↗</a></figcaption>
-</figure>
           <p>
             Uso de calzado, saneamiento básico, disposición adecuada de
             excretas, evitar el contacto de la piel con suelo contaminado
@@ -2486,12 +2489,6 @@ body textarea {
 
         <details class="detail">
           <summary>Prevención</summary>
-          <figure class="info-figure real-info-figure prevention-figure">
-  <a class="real-info-image-link" href="https://www.lovejustice.ngo/blog/two-women-and-eleven-children-home-safe-human-trafficking-stories-from-the-field" target="_blank" rel="noopener noreferrer" aria-label="Abrir fuente de la fotografía">
-    <img class="real-info-image" src="https://www.lovejustice.ngo/hs-fs/hubfs/walking_dirt_road_africa.jpg?height=668&name=walking_dirt_road_africa.jpg&width=1000" alt="Persona caminando por un camino de tierra con sandalias" loading="lazy" decoding="async">
-  </a>
-  <figcaption><strong>Medida preventiva ilustrada · Necator americanus</strong><br>El uso de calzado reduce la exposición de la piel a larvas L3 presentes en suelos contaminados. La prevención también depende del saneamiento y de evitar la defecación al aire libre.<br><a class="source" href="https://www.lovejustice.ngo/blog/two-women-and-eleven-children-home-safe-human-trafficking-stories-from-the-field" target="_blank" rel="noopener noreferrer">Fuente: Love Justice International · Fotografía de camino rural ↗</a></figcaption>
-</figure>
           <p>
             Caminar con calzado, mejorar el saneamiento, evitar la defecación
             al aire libre, proteger el suelo de contaminación fecal y cumplir
@@ -2824,7 +2821,7 @@ function handleImageError(img){
   }
 }
 
-document.querySelectorAll('.figure img').forEach(img => {
+document.querySelectorAll('.species-page img').forEach(img => {
   img.addEventListener('error',() => {
     handleImageError(img);
   });
