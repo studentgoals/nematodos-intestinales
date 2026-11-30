@@ -1151,6 +1151,11 @@ body textarea {
 #lightbox.open{display:flex}
 #lightboxImg{cursor:grab;max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
 
+
+/* La microfotografía diagnóstica se amplía en el visor local, no abre el sitio fuente */
+.real-info-image-link{display:block;cursor:zoom-in}
+.real-info-image-link a{pointer-events:none}
+
 </style>
 </head>
 
@@ -1603,9 +1608,9 @@ body textarea {
         <details class="detail">
           <summary>Diagnóstico de laboratorio</summary>
           <figure class="info-figure real-info-figure diagnosis-figure">
-  <a class="real-info-image-link" href="https://www.cdc.gov/dpdx/ascariasis/" target="_blank" rel="noopener noreferrer" aria-label="Abrir fuente de la fotografía">
+  <div class="real-info-image-link">
     <img class="real-info-image" src="https://www.cdc.gov/dpdx/ascariasis/images/1/Ascaris_egg_unfert2_200x.jpg" alt="Huevo de Ascaris lumbricoides en preparación húmeda de heces, microfotografía a 200 aumentos" loading="lazy" decoding="async">
-  </a>
+  </div>
   <figcaption><strong>Microfotografía diagnóstica · Ascaris lumbricoides</strong><br>Microfotografía de un huevo de A. lumbricoides en una preparación de heces. La identificación se basa en la morfología del huevo; pueden observarse formas fértiles e infértiles. La imagen ilustra el hallazgo coproparasitario, no sustituye la evaluación completa de la muestra.<br><a class="source" href="https://www.cdc.gov/dpdx/ascariasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Ascariasis ↗</a></figcaption>
 </figure>
           <p>
