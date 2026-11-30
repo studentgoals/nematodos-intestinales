@@ -637,7 +637,8 @@ section{padding:70px 0}
 .lightbox-annotations{shape-rendering:geometricPrecision}
 .lightbox-annotations path{fill:none;stroke:#1c6252;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 .6px #fff)}
 .lightbox-annotations rect{fill:#fffefa;fill-opacity:.97;stroke:#1c6252;stroke-width:.65;vector-effect:non-scaling-stroke;rx:4}
-.lightbox-annotations text{fill:#173d34;font:600 5.6px Arial,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:.35px;stroke-linejoin:round;letter-spacing:0}\n.lightbox-annotations circle{fill:#c59a50;stroke:#fffefa;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.lightbox-annotations text{fill:#173d34;font:600 5.6px Arial,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:.35px;stroke-linejoin:round;letter-spacing:0}
+.lightbox-annotations circle{fill:#c59a50;stroke:#fffefa;stroke-width:1.1;vector-effect:non-scaling-stroke}
 .annotation-overlay path{fill:none;stroke:#1c6252;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
 .annotation-overlay rect{fill:#fffefa;fill-opacity:.97;stroke:#1c6252;stroke-width:.65}
 .annotation-overlay text{fill:#123c35;font:700 5.8px Arial,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#fffefa;stroke-width:.55px;stroke-linejoin:round}
@@ -2588,7 +2589,9 @@ function openLightbox(img){
       });
     });
     // Añade un punto terminal discreto para que el sitio exacto señalado por cada línea sea visible.
-    clone.querySelectorAll('[marker-end]').forEach(node=>node.removeAttribute('marker-end'));\n    clone.querySelectorAll('defs').forEach(node=>node.remove());\n    clone.querySelectorAll('path').forEach(path=>{
+    clone.querySelectorAll('[marker-end]').forEach(node=>node.removeAttribute('marker-end'));
+    clone.querySelectorAll('defs').forEach(node=>node.remove());
+    clone.querySelectorAll('path').forEach(path=>{
       if(path.closest('defs')) return;
       const d=path.getAttribute('d') || '';
       const values=[...d.matchAll(/-?\d*\.?\d+/g)].map(m=>Number(m[0]));
@@ -2596,7 +2599,8 @@ function openLightbox(img){
         const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
         dot.setAttribute('cx',values[values.length-2]);
         dot.setAttribute('cy',values[values.length-1]);
-        dot.setAttribute('r','2.6');\n        dot.setAttribute('class','annotation-target');
+        dot.setAttribute('r','2.6');
+        dot.setAttribute('class','annotation-target');
         path.parentNode.appendChild(dot);
       }
     });
