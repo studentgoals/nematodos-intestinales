@@ -1057,6 +1057,27 @@ body textarea {
   font: inherit;
 }
 
+
+/* TRATAMIENTO: FOTOGRAFÍA DEL FÁRMACO, ESTRUCTURA Y MECANISMO */
+.treatment-grid{display:block}
+.treatment-visuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 22px}
+.treatment-visual-card{min-width:0;margin:0;padding:15px;background:#fffefa;border:1px solid #e1e9e1;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.treatment-visual-card img{display:block;width:100%;height:190px;object-fit:contain;border-radius:9px;background:#fff}
+.treatment-visual-card figcaption{align-self:stretch;padding:10px 2px 4px;color:#52645b;font-size:11px;line-height:1.65;text-align:left}
+.treatment-visual-card figcaption strong{color:var(--green-dark)}
+.treatment-visual-card a{align-self:flex-start;color:var(--green);font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.mechanism-panel{margin:20px 0 16px;padding:20px;background:linear-gradient(145deg,#f2f7f1,#fffefa);border:1px solid #dce8de;border-radius:16px}
+.mechanism-panel h4{margin:0 0 15px;color:var(--green-dark);font:700 15px 'Manrope',sans-serif}
+.mechanism-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.mechanism-step{padding:13px;background:#fff;border:1px solid #e1e9e1;border-radius:12px}
+.mechanism-step span{display:inline-grid;place-items:center;width:25px;height:25px;margin-bottom:8px;border-radius:50%;background:#dcece4;color:var(--green-dark);font-size:10px;font-weight:800}
+.mechanism-step strong{display:block;color:var(--green-dark);font-size:12px;line-height:1.4}
+.mechanism-step p{margin:6px 0 0;color:#596a60;font-size:11px;line-height:1.6}
+.mechanism-arrow{align-self:center;color:var(--gold);font-size:22px;font-weight:700}
+.mechanism-citation{margin:13px 0 0;color:#68776e;font-size:10px;line-height:1.6}
+.treatment-copy{padding-top:3px}
+@media(max-width:700px){.treatment-visuals{grid-template-columns:1fr}.treatment-visual-card img{height:210px}.mechanism-flow{grid-template-columns:1fr}.mechanism-arrow{transform:rotate(90deg);justify-self:center;line-height:1}.mechanism-step{display:grid;grid-template-columns:30px 1fr;column-gap:9px}.mechanism-step span{grid-row:span 2}.mechanism-step p{margin-top:3px}}
+
 </style>
 </head>
 
@@ -1269,6 +1290,9 @@ body textarea {
         <li>Chen J, Gong Y, Chen Q, Li S, Zhou Y. Global burden of soil-transmitted helminth infections, 1990-2021. Infect Dis Poverty. 2024;13(1):77. doi: <a href="https://doi.org/10.1186/s40249-024-01238-9" target="_blank" rel="noopener noreferrer">10.1186/s40249-024-01238-9</a>.</li>
         <li>Centers for Disease Control and Prevention. Clinical care of soil-transmitted helminths [Internet]. Atlanta (GA): CDC; 2024 Jun 3 [citado 30 nov 2026]. Disponible en: <a href="https://www.cdc.gov/sth/hcp/clinical-care/" target="_blank" rel="noopener noreferrer">https://www.cdc.gov/sth/hcp/clinical-care/</a>.</li>
         <li>Centers for Disease Control and Prevention. Clinical overview of pinworm infection [Internet]. Atlanta (GA): CDC; 2024 Feb 20 [citado 30 nov 2026]. Disponible en: <a href="https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html" target="_blank" rel="noopener noreferrer">https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html</a>.</li>
+        <li>National Center for Biotechnology Information. PubChem compound summary for albendazole, CID 2082 [Internet]. Bethesda (MD): National Library of Medicine; [citado 30 nov 2026]. Disponible en: <a href="https://pubchem.ncbi.nlm.nih.gov/compound/2082" target="_blank" rel="noopener noreferrer">https://pubchem.ncbi.nlm.nih.gov/compound/2082</a>.</li>
+        <li>National Library of Medicine. DailyMed: albendazole tablet. Drug label information [Internet]. Bethesda (MD): NLM; actualizado 27 jul 2026 [citado 30 nov 2026]. Disponible en: <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8de337eb-92e1-15b5-e053-2a95a90ac4f1" target="_blank" rel="noopener noreferrer">https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8de337eb-92e1-15b5-e053-2a95a90ac4f1</a>.</li>
+        <li>Farmacia Santa Bárbara. Albendazol 400 mg tabletas x 10: presentación comercial [Internet]. [citado 30 nov 2026]. Disponible en: <a href="https://farmaciasantabarbara1.com/app/site/detalle/albendazol-400mg-tab-x10-drotafarma-drotafarma_32672" target="_blank" rel="noopener noreferrer">https://farmaciasantabarbara1.com/app/site/detalle/albendazol-400mg-tab-x10-drotafarma-drotafarma_32672</a>.</li>
       </ol>
 
       <p class="smallprint">
@@ -1528,22 +1552,28 @@ body textarea {
         </details>
 
       </div>
-    <section class="treatment-section" aria-labelledby="treatment-ascaris"><h3 id="treatment-ascaris">Tratamiento</h3><div class="treatment-grid"><figure class="drug-illustration" aria-label="Ilustración educativa de un envase genérico de albendazol y comprimido">
-<svg viewBox="0 0 180 190" role="img" aria-label="Envase genérico de albendazol 400 miligramos y comprimido">
- <rect x="27" y="12" width="126" height="142" rx="8" fill="#fffefa" stroke="#b9c8bb" stroke-width="2"/>
- <path d="M27 30h126v26H27z" fill="#1c6252"/>
- <text x="90" y="47" fill="#fffefa" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle">ANTIPARASITARIO</text>
- <text x="90" y="82" fill="#123c35" font-family="Georgia" font-size="18" font-weight="700" text-anchor="middle">ALBENDAZOL</text>
- <text x="90" y="101" fill="#6b7770" font-family="Arial" font-size="11" text-anchor="middle">400 mg</text>
- <path d="M45 115h90" stroke="#c59a50" stroke-width="2"/>
- <text x="90" y="132" fill="#6b7770" font-family="Arial" font-size="9" text-anchor="middle">Comprimido oral</text>
- <rect x="53" y="160" width="74" height="22" rx="11" fill="#e3e8df" stroke="#aebdb1"/>
- <path d="M90 160v22" stroke="#aebdb1"/>
- <path d="M54 171a11 11 0 0 1 11-11h25v22H65a11 11 0 0 1-11-11" fill="#fffefa"/>
- <path d="M90 160h25a11 11 0 0 1 0 22H90z" fill="#dcece4"/>
-</svg>
-<figcaption>Representación esquemática de un medicamento genérico; no corresponde a una marca comercial.</figcaption>
-</figure><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> En la ascariasis intestinal no complicada, el CDC recoge 400 mg por vía oral en dosis única. Como alternativa, puede emplearse mebendazol según la pauta clínica indicada [12].</p><ul><li>Confirmar el diagnóstico y valorar síntomas y posible carga parasitaria.</li><li>En cuadros complicados, como obstrucción intestinal o migración biliar, se requiere evaluación hospitalaria; el manejo puede ser distinto y no se limita al antihelmíntico.</li><li>Reforzar higiene de manos, lavado de alimentos y saneamiento para evitar reinfección.</li></ul></div></div><div class="treatment-note">La dosis es información académica de referencia, no una prescripción individual. La elección y administración deben ser indicadas por un profesional, considerando edad, embarazo, comorbilidades y normativa local.</div></section>\n\n      </article>
+    <section class="treatment-section" aria-labelledby="treatment-ascaris"><h3 id="treatment-ascaris">Tratamiento</h3><div class="treatment-grid"><div class="treatment-visuals">
+  <figure class="treatment-visual-card">
+    <img src="https://farmaciasantabarbara1.com/app/media/instancia_cliente/ic32/producto/32672/32_20250313_150239.jpg" alt="Presentación comercial de albendazol 400 mg en caja y blíster" loading="lazy" decoding="async">
+    <figcaption><strong>Medicamento:</strong> albendazol 400 mg. Fotografía de una presentación comercial; la marca, el envase y la forma farmacéutica pueden variar según el país.</figcaption>
+    <a href="https://farmaciasantabarbara1.com/app/site/detalle/albendazol-400mg-tab-x10-drotafarma-drotafarma_32672" target="_blank" rel="noopener noreferrer">Fuente de la fotografía ↗</a>
+  </figure>
+  <figure class="treatment-visual-card">
+    <img src="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2082/PNG?image_size=300x300" alt="Estructura química bidimensional del albendazol" loading="lazy" decoding="async">
+    <figcaption><strong>Estructura química:</strong> albendazol (C₁₂H₁₅N₃O₂S). Masa molar: 265,34 g/mol.</figcaption>
+    <a href="https://pubchem.ncbi.nlm.nih.gov/compound/2082" target="_blank" rel="noopener noreferrer">Ficha química en PubChem ↗</a>
+  </figure>
+</div><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> En la ascariasis intestinal no complicada, el CDC recoge 400 mg por vía oral en dosis única. Como alternativa, puede emplearse mebendazol según la pauta clínica indicada [12].</p><ul><li>Confirmar el diagnóstico y valorar síntomas y posible carga parasitaria.</li><li>En cuadros complicados, como obstrucción intestinal o migración biliar, se requiere evaluación hospitalaria; el manejo puede ser distinto y no se limita al antihelmíntico.</li><li>Reforzar higiene de manos, lavado de alimentos y saneamiento para evitar reinfección.</li></ul></div></div><div class="mechanism-panel">
+  <h4>¿Cómo actúa sobre el parásito?</h4>
+  <div class="mechanism-flow">
+    <div class="mechanism-step"><span>01</span><strong>Unión a β-tubulina</strong><p>El albendazol se une preferentemente a la β-tubulina del helminto.</p></div>
+    <div class="mechanism-arrow" aria-hidden="true">→</div>
+    <div class="mechanism-step"><span>02</span><strong>Bloqueo de microtúbulos</strong><p>Inhibe su polimerización y altera funciones celulares y de absorción intestinal.</p></div>
+    <div class="mechanism-arrow" aria-hidden="true">→</div>
+    <div class="mechanism-step"><span>03</span><strong>Déficit energético</strong><p>Disminuye la captación de glucosa y las reservas de glucógeno; cae la producción de ATP y el helminto pierde viabilidad.</p></div>
+  </div>
+  <p class="mechanism-citation">Mecanismo farmacológico descrito para los benzimidazoles; la susceptibilidad y la eficacia clínica varían según la especie y la pauta empleada [15].</p>
+</div><div class="treatment-note">La dosis es información académica de referencia, no una prescripción individual. La elección y administración deben ser indicadas por un profesional, considerando edad, embarazo, comorbilidades y normativa local.</div></section>\n\n      </article>
 
     <!-- ENTEROBIUS -->
 
@@ -1748,22 +1778,28 @@ body textarea {
         </details>
 
       </div>
-    <section class="treatment-section" aria-labelledby="treatment-enterobius"><h3 id="treatment-enterobius">Tratamiento</h3><div class="treatment-grid"><figure class="drug-illustration" aria-label="Ilustración educativa de un envase genérico de albendazol y comprimido">
-<svg viewBox="0 0 180 190" role="img" aria-label="Envase genérico de albendazol 400 miligramos y comprimido">
- <rect x="27" y="12" width="126" height="142" rx="8" fill="#fffefa" stroke="#b9c8bb" stroke-width="2"/>
- <path d="M27 30h126v26H27z" fill="#1c6252"/>
- <text x="90" y="47" fill="#fffefa" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle">ANTIPARASITARIO</text>
- <text x="90" y="82" fill="#123c35" font-family="Georgia" font-size="18" font-weight="700" text-anchor="middle">ALBENDAZOL</text>
- <text x="90" y="101" fill="#6b7770" font-family="Arial" font-size="11" text-anchor="middle">400 mg</text>
- <path d="M45 115h90" stroke="#c59a50" stroke-width="2"/>
- <text x="90" y="132" fill="#6b7770" font-family="Arial" font-size="9" text-anchor="middle">Comprimido oral</text>
- <rect x="53" y="160" width="74" height="22" rx="11" fill="#e3e8df" stroke="#aebdb1"/>
- <path d="M90 160v22" stroke="#aebdb1"/>
- <path d="M54 171a11 11 0 0 1 11-11h25v22H65a11 11 0 0 1-11-11" fill="#fffefa"/>
- <path d="M90 160h25a11 11 0 0 1 0 22H90z" fill="#dcece4"/>
-</svg>
-<figcaption>Representación esquemática de un medicamento genérico; no corresponde a una marca comercial.</figcaption>
-</figure><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> Para enterobiasis, el CDC indica 400 mg por vía oral en una dosis y repetir la misma dosis a las 2 semanas, porque los medicamentos no eliminan los huevos [13].</p><ul><li>Valorar el tratamiento simultáneo de convivientes y contactos cercanos para reducir la transmisión y las reinfecciones.</li><li>Lavado frecuente de manos, uñas cortas, baño matutino y lavado de ropa interior y ropa de cama.</li><li>En menores de 2 años y durante el embarazo, la indicación requiere valoración individual de riesgos y beneficios.</li></ul></div></div><div class="treatment-note">La pauta se presenta con fines educativos. No automedicarse ni administrar el fármaco a convivientes sin indicación sanitaria; seguir las recomendaciones clínicas locales.</div></section>\n\n      </article>
+    <section class="treatment-section" aria-labelledby="treatment-enterobius"><h3 id="treatment-enterobius">Tratamiento</h3><div class="treatment-grid"><div class="treatment-visuals">
+  <figure class="treatment-visual-card">
+    <img src="https://farmaciasantabarbara1.com/app/media/instancia_cliente/ic32/producto/32672/32_20250313_150239.jpg" alt="Presentación comercial de albendazol 400 mg en caja y blíster" loading="lazy" decoding="async">
+    <figcaption><strong>Medicamento:</strong> albendazol 400 mg. Fotografía de una presentación comercial; la marca, el envase y la forma farmacéutica pueden variar según el país.</figcaption>
+    <a href="https://farmaciasantabarbara1.com/app/site/detalle/albendazol-400mg-tab-x10-drotafarma-drotafarma_32672" target="_blank" rel="noopener noreferrer">Fuente de la fotografía ↗</a>
+  </figure>
+  <figure class="treatment-visual-card">
+    <img src="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2082/PNG?image_size=300x300" alt="Estructura química bidimensional del albendazol" loading="lazy" decoding="async">
+    <figcaption><strong>Estructura química:</strong> albendazol (C₁₂H₁₅N₃O₂S). Masa molar: 265,34 g/mol.</figcaption>
+    <a href="https://pubchem.ncbi.nlm.nih.gov/compound/2082" target="_blank" rel="noopener noreferrer">Ficha química en PubChem ↗</a>
+  </figure>
+</div><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> Para enterobiasis, el CDC indica 400 mg por vía oral en una dosis y repetir la misma dosis a las 2 semanas, porque los medicamentos no eliminan los huevos [13].</p><ul><li>Valorar el tratamiento simultáneo de convivientes y contactos cercanos para reducir la transmisión y las reinfecciones.</li><li>Lavado frecuente de manos, uñas cortas, baño matutino y lavado de ropa interior y ropa de cama.</li><li>En menores de 2 años y durante el embarazo, la indicación requiere valoración individual de riesgos y beneficios.</li></ul></div></div><div class="mechanism-panel">
+  <h4>¿Cómo actúa sobre el parásito?</h4>
+  <div class="mechanism-flow">
+    <div class="mechanism-step"><span>01</span><strong>Unión a β-tubulina</strong><p>El albendazol se une preferentemente a la β-tubulina del helminto.</p></div>
+    <div class="mechanism-arrow" aria-hidden="true">→</div>
+    <div class="mechanism-step"><span>02</span><strong>Bloqueo de microtúbulos</strong><p>Inhibe su polimerización y altera funciones celulares y de absorción intestinal.</p></div>
+    <div class="mechanism-arrow" aria-hidden="true">→</div>
+    <div class="mechanism-step"><span>03</span><strong>Déficit energético</strong><p>Disminuye la captación de glucosa y las reservas de glucógeno; cae la producción de ATP y el helminto pierde viabilidad.</p></div>
+  </div>
+  <p class="mechanism-citation">Mecanismo farmacológico descrito para los benzimidazoles; la susceptibilidad y la eficacia clínica varían según la especie y la pauta empleada [15].</p>
+</div><div class="treatment-note">La pauta se presenta con fines educativos. No automedicarse ni administrar el fármaco a convivientes sin indicación sanitaria; seguir las recomendaciones clínicas locales.</div></section>\n\n      </article>
 
     <!-- TRICHURIS -->
 
@@ -1964,22 +2000,28 @@ body textarea {
         </details>
 
       </div>
-    <section class="treatment-section" aria-labelledby="treatment-trichuris"><h3 id="treatment-trichuris">Tratamiento</h3><div class="treatment-grid"><figure class="drug-illustration" aria-label="Ilustración educativa de un envase genérico de albendazol y comprimido">
-<svg viewBox="0 0 180 190" role="img" aria-label="Envase genérico de albendazol 400 miligramos y comprimido">
- <rect x="27" y="12" width="126" height="142" rx="8" fill="#fffefa" stroke="#b9c8bb" stroke-width="2"/>
- <path d="M27 30h126v26H27z" fill="#1c6252"/>
- <text x="90" y="47" fill="#fffefa" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle">ANTIPARASITARIO</text>
- <text x="90" y="82" fill="#123c35" font-family="Georgia" font-size="18" font-weight="700" text-anchor="middle">ALBENDAZOL</text>
- <text x="90" y="101" fill="#6b7770" font-family="Arial" font-size="11" text-anchor="middle">400 mg</text>
- <path d="M45 115h90" stroke="#c59a50" stroke-width="2"/>
- <text x="90" y="132" fill="#6b7770" font-family="Arial" font-size="9" text-anchor="middle">Comprimido oral</text>
- <rect x="53" y="160" width="74" height="22" rx="11" fill="#e3e8df" stroke="#aebdb1"/>
- <path d="M90 160v22" stroke="#aebdb1"/>
- <path d="M54 171a11 11 0 0 1 11-11h25v22H65a11 11 0 0 1-11-11" fill="#fffefa"/>
- <path d="M90 160h25a11 11 0 0 1 0 22H90z" fill="#dcece4"/>
-</svg>
-<figcaption>Representación esquemática de un medicamento genérico; no corresponde a una marca comercial.</figcaption>
-</figure><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> Para tricuriasis, el CDC recomienda 400 mg por vía oral una vez al día durante 3 días. Otra opción es mebendazol 100 mg dos veces al día durante 3 días [12].</p><ul><li>La dosis única de albendazol puede ser menos eficaz frente a <i>Trichuris</i>; por ello, la pauta de varios días debe ser definida por el profesional.</li><li>En infecciones intensas, valorar anemia, diarrea persistente, desnutrición y complicaciones intestinales.</li><li>Comprobar respuesta clínica y parasitológica cuando esté indicado.</li></ul></div></div><div class="treatment-note">El esquema depende de la intensidad de la infección, edad y situación clínica. La información no sustituye la prescripción ni el seguimiento profesional.</div></section>\n\n      </article>
+    <section class="treatment-section" aria-labelledby="treatment-trichuris"><h3 id="treatment-trichuris">Tratamiento</h3><div class="treatment-grid"><div class="treatment-visuals">
+  <figure class="treatment-visual-card">
+    <img src="https://farmaciasantabarbara1.com/app/media/instancia_cliente/ic32/producto/32672/32_20250313_150239.jpg" alt="Presentación comercial de albendazol 400 mg en caja y blíster" loading="lazy" decoding="async">
+    <figcaption><strong>Medicamento:</strong> albendazol 400 mg. Fotografía de una presentación comercial; la marca, el envase y la forma farmacéutica pueden variar según el país.</figcaption>
+    <a href="https://farmaciasantabarbara1.com/app/site/detalle/albendazol-400mg-tab-x10-drotafarma-drotafarma_32672" target="_blank" rel="noopener noreferrer">Fuente de la fotografía ↗</a>
+  </figure>
+  <figure class="treatment-visual-card">
+    <img src="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2082/PNG?image_size=300x300" alt="Estructura química bidimensional del albendazol" loading="lazy" decoding="async">
+    <figcaption><strong>Estructura química:</strong> albendazol (C₁₂H₁₅N₃O₂S). Masa molar: 265,34 g/mol.</figcaption>
+    <a href="https://pubchem.ncbi.nlm.nih.gov/compound/2082" target="_blank" rel="noopener noreferrer">Ficha química en PubChem ↗</a>
+  </figure>
+</div><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> Para tricuriasis, el CDC recomienda 400 mg por vía oral una vez al día durante 3 días. Otra opción es mebendazol 100 mg dos veces al día durante 3 días [12].</p><ul><li>La dosis única de albendazol puede ser menos eficaz frente a <i>Trichuris</i>; por ello, la pauta de varios días debe ser definida por el profesional.</li><li>En infecciones intensas, valorar anemia, diarrea persistente, desnutrición y complicaciones intestinales.</li><li>Comprobar respuesta clínica y parasitológica cuando esté indicado.</li></ul></div></div><div class="mechanism-panel">
+  <h4>¿Cómo actúa sobre el parásito?</h4>
+  <div class="mechanism-flow">
+    <div class="mechanism-step"><span>01</span><strong>Unión a β-tubulina</strong><p>El albendazol se une preferentemente a la β-tubulina del helminto.</p></div>
+    <div class="mechanism-arrow" aria-hidden="true">→</div>
+    <div class="mechanism-step"><span>02</span><strong>Bloqueo de microtúbulos</strong><p>Inhibe su polimerización y altera funciones celulares y de absorción intestinal.</p></div>
+    <div class="mechanism-arrow" aria-hidden="true">→</div>
+    <div class="mechanism-step"><span>03</span><strong>Déficit energético</strong><p>Disminuye la captación de glucosa y las reservas de glucógeno; cae la producción de ATP y el helminto pierde viabilidad.</p></div>
+  </div>
+  <p class="mechanism-citation">Mecanismo farmacológico descrito para los benzimidazoles; la susceptibilidad y la eficacia clínica varían según la especie y la pauta empleada [15].</p>
+</div><div class="treatment-note">El esquema depende de la intensidad de la infección, edad y situación clínica. La información no sustituye la prescripción ni el seguimiento profesional.</div></section>\n\n      </article>
 
     <!-- ANCYLOSTOMA -->
 
@@ -2191,22 +2233,28 @@ body textarea {
         </details>
 
       </div>
-    <section class="treatment-section" aria-labelledby="treatment-ancylostoma"><h3 id="treatment-ancylostoma">Tratamiento</h3><div class="treatment-grid"><figure class="drug-illustration" aria-label="Ilustración educativa de un envase genérico de albendazol y comprimido">
-<svg viewBox="0 0 180 190" role="img" aria-label="Envase genérico de albendazol 400 miligramos y comprimido">
- <rect x="27" y="12" width="126" height="142" rx="8" fill="#fffefa" stroke="#b9c8bb" stroke-width="2"/>
- <path d="M27 30h126v26H27z" fill="#1c6252"/>
- <text x="90" y="47" fill="#fffefa" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle">ANTIPARASITARIO</text>
- <text x="90" y="82" fill="#123c35" font-family="Georgia" font-size="18" font-weight="700" text-anchor="middle">ALBENDAZOL</text>
- <text x="90" y="101" fill="#6b7770" font-family="Arial" font-size="11" text-anchor="middle">400 mg</text>
- <path d="M45 115h90" stroke="#c59a50" stroke-width="2"/>
- <text x="90" y="132" fill="#6b7770" font-family="Arial" font-size="9" text-anchor="middle">Comprimido oral</text>
- <rect x="53" y="160" width="74" height="22" rx="11" fill="#e3e8df" stroke="#aebdb1"/>
- <path d="M90 160v22" stroke="#aebdb1"/>
- <path d="M54 171a11 11 0 0 1 11-11h25v22H65a11 11 0 0 1-11-11" fill="#fffefa"/>
- <path d="M90 160h25a11 11 0 0 1 0 22H90z" fill="#dcece4"/>
-</svg>
-<figcaption>Representación esquemática de un medicamento genérico; no corresponde a una marca comercial.</figcaption>
-</figure><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> Para la infección intestinal por anquilostómidos, el CDC recoge 400 mg por vía oral en dosis única; otra alternativa es mebendazol 100 mg dos veces al día durante 3 días o 500 mg en dosis única [12].</p><ul><li>Evaluar hemograma y estado del hierro, ya que la pérdida crónica de sangre puede producir anemia ferropénica.</li><li>Si existe anemia, el profesional puede indicar suplementación de hierro y seguimiento nutricional.</li><li>Evitar caminar descalzo en suelos potencialmente contaminados y mejorar el saneamiento.</li></ul></div></div><div class="treatment-note">La intensidad de la anemia y las condiciones del paciente modifican el manejo. La dosis indicada es una referencia académica y no debe utilizarse para automedicación.</div></section>\n\n      </article>
+    <section class="treatment-section" aria-labelledby="treatment-ancylostoma"><h3 id="treatment-ancylostoma">Tratamiento</h3><div class="treatment-grid"><div class="treatment-visuals">
+  <figure class="treatment-visual-card">
+    <img src="https://farmaciasantabarbara1.com/app/media/instancia_cliente/ic32/producto/32672/32_20250313_150239.jpg" alt="Presentación comercial de albendazol 400 mg en caja y blíster" loading="lazy" decoding="async">
+    <figcaption><strong>Medicamento:</strong> albendazol 400 mg. Fotografía de una presentación comercial; la marca, el envase y la forma farmacéutica pueden variar según el país.</figcaption>
+    <a href="https://farmaciasantabarbara1.com/app/site/detalle/albendazol-400mg-tab-x10-drotafarma-drotafarma_32672" target="_blank" rel="noopener noreferrer">Fuente de la fotografía ↗</a>
+  </figure>
+  <figure class="treatment-visual-card">
+    <img src="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2082/PNG?image_size=300x300" alt="Estructura química bidimensional del albendazol" loading="lazy" decoding="async">
+    <figcaption><strong>Estructura química:</strong> albendazol (C₁₂H₁₅N₃O₂S). Masa molar: 265,34 g/mol.</figcaption>
+    <a href="https://pubchem.ncbi.nlm.nih.gov/compound/2082" target="_blank" rel="noopener noreferrer">Ficha química en PubChem ↗</a>
+  </figure>
+</div><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> Para la infección intestinal por anquilostómidos, el CDC recoge 400 mg por vía oral en dosis única; otra alternativa es mebendazol 100 mg dos veces al día durante 3 días o 500 mg en dosis única [12].</p><ul><li>Evaluar hemograma y estado del hierro, ya que la pérdida crónica de sangre puede producir anemia ferropénica.</li><li>Si existe anemia, el profesional puede indicar suplementación de hierro y seguimiento nutricional.</li><li>Evitar caminar descalzo en suelos potencialmente contaminados y mejorar el saneamiento.</li></ul></div></div><div class="mechanism-panel">
+  <h4>¿Cómo actúa sobre el parásito?</h4>
+  <div class="mechanism-flow">
+    <div class="mechanism-step"><span>01</span><strong>Unión a β-tubulina</strong><p>El albendazol se une preferentemente a la β-tubulina del helminto.</p></div>
+    <div class="mechanism-arrow" aria-hidden="true">→</div>
+    <div class="mechanism-step"><span>02</span><strong>Bloqueo de microtúbulos</strong><p>Inhibe su polimerización y altera funciones celulares y de absorción intestinal.</p></div>
+    <div class="mechanism-arrow" aria-hidden="true">→</div>
+    <div class="mechanism-step"><span>03</span><strong>Déficit energético</strong><p>Disminuye la captación de glucosa y las reservas de glucógeno; cae la producción de ATP y el helminto pierde viabilidad.</p></div>
+  </div>
+  <p class="mechanism-citation">Mecanismo farmacológico descrito para los benzimidazoles; la susceptibilidad y la eficacia clínica varían según la especie y la pauta empleada [15].</p>
+</div><div class="treatment-note">La intensidad de la anemia y las condiciones del paciente modifican el manejo. La dosis indicada es una referencia académica y no debe utilizarse para automedicación.</div></section>\n\n      </article>
 
     <!-- NECATOR -->
 
@@ -2413,22 +2461,28 @@ body textarea {
         </details>
 
       </div>
-    <section class="treatment-section" aria-labelledby="treatment-necator"><h3 id="treatment-necator">Tratamiento</h3><div class="treatment-grid"><figure class="drug-illustration" aria-label="Ilustración educativa de un envase genérico de albendazol y comprimido">
-<svg viewBox="0 0 180 190" role="img" aria-label="Envase genérico de albendazol 400 miligramos y comprimido">
- <rect x="27" y="12" width="126" height="142" rx="8" fill="#fffefa" stroke="#b9c8bb" stroke-width="2"/>
- <path d="M27 30h126v26H27z" fill="#1c6252"/>
- <text x="90" y="47" fill="#fffefa" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle">ANTIPARASITARIO</text>
- <text x="90" y="82" fill="#123c35" font-family="Georgia" font-size="18" font-weight="700" text-anchor="middle">ALBENDAZOL</text>
- <text x="90" y="101" fill="#6b7770" font-family="Arial" font-size="11" text-anchor="middle">400 mg</text>
- <path d="M45 115h90" stroke="#c59a50" stroke-width="2"/>
- <text x="90" y="132" fill="#6b7770" font-family="Arial" font-size="9" text-anchor="middle">Comprimido oral</text>
- <rect x="53" y="160" width="74" height="22" rx="11" fill="#e3e8df" stroke="#aebdb1"/>
- <path d="M90 160v22" stroke="#aebdb1"/>
- <path d="M54 171a11 11 0 0 1 11-11h25v22H65a11 11 0 0 1-11-11" fill="#fffefa"/>
- <path d="M90 160h25a11 11 0 0 1 0 22H90z" fill="#dcece4"/>
-</svg>
-<figcaption>Representación esquemática de un medicamento genérico; no corresponde a una marca comercial.</figcaption>
-</figure><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> Para la infección intestinal por <i>Necator americanus</i>, el CDC recoge 400 mg por vía oral en dosis única. Como alternativa, mebendazol 100 mg dos veces al día durante 3 días o 500 mg una vez [12].</p><ul><li>Valorar anemia y deficiencia de hierro por la pérdida sanguínea intestinal; el profesional determinará si requiere hierro oral u otro manejo.</li><li>Confirmar la respuesta terapéutica en infecciones moderadas o intensas cuando corresponda.</li><li>Usar calzado y prevenir el contacto cutáneo con suelo contaminado.</li></ul></div></div><div class="treatment-note">El tratamiento debe individualizarse y ser supervisado por personal sanitario, especialmente en niños, embarazo, anemia importante o enfermedad concomitante.</div></section>\n\n      </article>
+    <section class="treatment-section" aria-labelledby="treatment-necator"><h3 id="treatment-necator">Tratamiento</h3><div class="treatment-grid"><div class="treatment-visuals">
+  <figure class="treatment-visual-card">
+    <img src="https://farmaciasantabarbara1.com/app/media/instancia_cliente/ic32/producto/32672/32_20250313_150239.jpg" alt="Presentación comercial de albendazol 400 mg en caja y blíster" loading="lazy" decoding="async">
+    <figcaption><strong>Medicamento:</strong> albendazol 400 mg. Fotografía de una presentación comercial; la marca, el envase y la forma farmacéutica pueden variar según el país.</figcaption>
+    <a href="https://farmaciasantabarbara1.com/app/site/detalle/albendazol-400mg-tab-x10-drotafarma-drotafarma_32672" target="_blank" rel="noopener noreferrer">Fuente de la fotografía ↗</a>
+  </figure>
+  <figure class="treatment-visual-card">
+    <img src="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2082/PNG?image_size=300x300" alt="Estructura química bidimensional del albendazol" loading="lazy" decoding="async">
+    <figcaption><strong>Estructura química:</strong> albendazol (C₁₂H₁₅N₃O₂S). Masa molar: 265,34 g/mol.</figcaption>
+    <a href="https://pubchem.ncbi.nlm.nih.gov/compound/2082" target="_blank" rel="noopener noreferrer">Ficha química en PubChem ↗</a>
+  </figure>
+</div><div class="treatment-copy"><p><strong>Fármaco de referencia: albendazol.</strong> Para la infección intestinal por <i>Necator americanus</i>, el CDC recoge 400 mg por vía oral en dosis única. Como alternativa, mebendazol 100 mg dos veces al día durante 3 días o 500 mg una vez [12].</p><ul><li>Valorar anemia y deficiencia de hierro por la pérdida sanguínea intestinal; el profesional determinará si requiere hierro oral u otro manejo.</li><li>Confirmar la respuesta terapéutica en infecciones moderadas o intensas cuando corresponda.</li><li>Usar calzado y prevenir el contacto cutáneo con suelo contaminado.</li></ul></div></div><div class="mechanism-panel">
+  <h4>¿Cómo actúa sobre el parásito?</h4>
+  <div class="mechanism-flow">
+    <div class="mechanism-step"><span>01</span><strong>Unión a β-tubulina</strong><p>El albendazol se une preferentemente a la β-tubulina del helminto.</p></div>
+    <div class="mechanism-arrow" aria-hidden="true">→</div>
+    <div class="mechanism-step"><span>02</span><strong>Bloqueo de microtúbulos</strong><p>Inhibe su polimerización y altera funciones celulares y de absorción intestinal.</p></div>
+    <div class="mechanism-arrow" aria-hidden="true">→</div>
+    <div class="mechanism-step"><span>03</span><strong>Déficit energético</strong><p>Disminuye la captación de glucosa y las reservas de glucógeno; cae la producción de ATP y el helminto pierde viabilidad.</p></div>
+  </div>
+  <p class="mechanism-citation">Mecanismo farmacológico descrito para los benzimidazoles; la susceptibilidad y la eficacia clínica varían según la especie y la pauta empleada [15].</p>
+</div><div class="treatment-note">El tratamiento debe individualizarse y ser supervisado por personal sanitario, especialmente en niños, embarazo, anemia importante o enfermedad concomitante.</div></section>\n\n      </article>
 
   </div>
 
