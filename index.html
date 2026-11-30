@@ -386,10 +386,7 @@ section{padding:70px 0}
   margin-bottom:22px;
 }
 
-.atlas-species-picker{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:25px;max-width:360px}
-.atlas-species-picker label{color:#d8eee3;font-size:12px;font-weight:800;letter-spacing:.04em}
-.atlas-species-picker select{width:min(100%,360px);min-height:46px;padding:10px 42px 10px 14px;border:1px solid #ffffff70;border-radius:12px;background:#fff;color:#174c3e;font:700 14px 'Manrope',sans-serif;cursor:pointer;box-shadow:0 8px 24px #071b1820}
-.atlas-species-picker select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
 
 .atlas-content{padding:45px 0}
 
@@ -604,6 +601,13 @@ section{padding:70px 0}
 .morph-figure,.info-figure{margin:16px 17px 5px;padding:10px;background:#f5f8f4;border:1px solid #e0e9e1;border-radius:14px}
 .morph-figure svg,.info-figure svg{display:block;width:100%;height:auto;max-height:340px}
 .info-figure figcaption{padding:7px 5px 2px;color:#718078;font-size:11px;line-height:1.5;text-align:center}
+.annotated-photo{position:relative;overflow:hidden}
+.annotated-photo .annotation-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.annotation-overlay path{fill:none;stroke:#f6c65b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.annotation-overlay rect{fill:#153f36;fill-opacity:.92;stroke:#f6c65b;stroke-width:1.2}
+.annotation-overlay text{fill:#fff;font:700 10px Arial,sans-serif;text-anchor:middle}
+.sexual-dimorphism{padding:10px 12px;border-left:3px solid var(--gold);background:#f8f4e9;border-radius:0 9px 9px 0;color:#3d5148;font-size:13px;line-height:1.6}
+.sexual-dimorphism strong{color:#174c3e}
 .cycle-figure{padding:14px;background:#fff}
 .cycle-figure .cycle-lifecycle-image{display:block;width:100%;max-width:900px;height:auto;max-height:none;margin:0 auto;object-fit:contain;border-radius:9px;background:#fff;cursor:zoom-in;box-shadow:0 4px 20px #173f3510}
 .cycle-figure figcaption{padding:12px 8px 4px;color:#526b5d;font-size:12px;line-height:1.6;text-align:center}
@@ -1034,19 +1038,8 @@ section{padding:70px 0}
       <p>
         Explora las fichas individuales. Las galerías distinguen el adulto,
         la morfología microscópica, las fases evolutivas y el ciclo biológico.
-        Elige una ficha en el selector para consultar su morfología, ciclo, diagnóstico y prevención.
       </p>
 
-      <div class="atlas-species-picker">
-        <label for="speciesSelect">Ficha que deseas consultar</label>
-        <select id="speciesSelect" aria-label="Seleccionar ficha parasitológica">
-          <option value="ascaris">Ascaris lumbricoides</option>
-          <option value="enterobius">Enterobius vermicularis</option>
-          <option value="trichuris">Trichuris trichiura</option>
-          <option value="ancylostoma">Ancylostoma duodenale</option>
-          <option value="necator">Necator americanus</option>
-        </select>
-      </div>
     </div>
   </div>
 
@@ -1106,6 +1099,7 @@ section{padding:70px 0}
               tiene el extremo posterior curvado. En el extremo anterior se
               reconocen tres labios.
             </p>
+            <p class="sexual-dimorphism"><strong>Dimorfismo sexual:</strong> la hembra es más larga (20–35 cm) y presenta el extremo posterior recto; el macho es menor (15–30 cm) y posee el extremo posterior curvado, con espículas copulatrices.</p>
             <a class="source" href="https://www.cdc.gov/dpdx/ascariasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Ascariasis ↗</a>
           </figcaption>
         </figure>
@@ -1153,25 +1147,18 @@ section{padding:70px 0}
         </figure>
 
         <figure class="figure">
-          <div class="photo">
-            <img
-              alt="Ciclo biológico de Ascaris lumbricoides"
-              decoding="async"
-              loading="lazy"
-              src="https://www.cdc.gov/dpdx/ascariasis/modules/Ascariasis_LifeCycle_lg.jpg"
-              data-fallback="assets/ilustraciones/ascaris-ciclo.svg">
+          <div class="photo annotated-photo">
+            <img alt="Huevo infértil de Ascaris lumbricoides en preparación húmeda de heces, microfotografía a 200 aumentos" decoding="async" loading="lazy" src="https://www.cdc.gov/dpdx/ascariasis/images/1/Ascaris_egg_unfert2_200x.jpg" data-fallback="assets/ilustraciones/ascaris-huevo.svg">
+            <svg class="annotation-overlay" viewBox="0 0 300 300" aria-hidden="true"><defs><marker id="arr-inf-as" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#f6c65b"/></marker></defs><path d="M18 42 L83 78" marker-end="url(#arr-inf-as)"/><rect x="8" y="8" width="106" height="29" rx="7"/><text x="61" y="27">Cubierta externa</text><path d="M286 226 L177 166" marker-end="url(#arr-inf-as)"/><rect x="177" y="260" width="116" height="31" rx="7"/><text x="235" y="280">Gránulos internos</text></svg>
           </div>
-          <figcaption>
-            <span class="tag">Ciclo biológico</span>
-            <h4>Migración hepatopulmonar</h4>
-            <p>
-              Tras ingerirse el huevo infectante, la larva eclosiona, atraviesa
-              la mucosa intestinal, migra por circulación hacia hígado y
-              pulmones, asciende por el árbol bronquial, se deglute y madura
-              en intestino delgado.
-            </p>
-            <a class="source" href="https://www.cdc.gov/dpdx/ascariasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Ciclo de vida ↗</a>
-          </figcaption>
+          <figcaption><span class="tag">Vista microscópica · 200×</span><h4>Huevo infértil de Ascaris lumbricoides</h4><p>Es más alargado y generalmente mayor que el huevo fértil (puede alcanzar 85–95 × 35–45 µm). Presenta una cubierta relativamente delgada y contenido interno formado por gránulos refringentes irregulares. <strong>No es infectante para el ser humano.</strong></p><a class="source" href="https://www.cdc.gov/dpdx/ascariasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Huevo infértil, preparación húmeda a 200× ↗</a></figcaption>
+        </figure>
+
+        <figure class="figure">
+          <div class="photo">
+            <img alt="Larva de Ascaris lumbricoides emergiendo de un huevo, microfotografía" decoding="async" loading="lazy" src="https://www.cdc.gov/dpdx/ascariasis/images/4/Ascaris_egg_larva2.jpg" data-fallback="assets/ilustraciones/ascaris-fase.svg">
+          </div>
+          <figcaption><span class="tag">Fase evolutiva intermedia</span><h4>Eclosión larvaria</h4><p>La larva sale del huevo embrionado después de su ingestión en el hospedador. Esta etapa precede a la penetración de la mucosa intestinal y al desplazamiento por la circulación. La imagen muestra una larva emergiendo de la cubierta del huevo.</p><a class="source" href="https://www.cdc.gov/dpdx/ascariasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Larva emergiendo del huevo ↗</a></figcaption>
         </figure>
 
       </div>
@@ -1207,8 +1194,8 @@ section{padding:70px 0}
 
         <details class="detail">
           <summary>Ciclo y patogenia</summary>
-          <figure class="info-figure cycle-figure"><img class="cycle-lifecycle-image" src="https://www.cdc.gov/dpdx/ascariasis/modules/Ascariasis_LifeCycle_lg.jpg" alt="Lámina del ciclo de Ascaris lumbricoides: huevos en suelo, ingestión, migración de larvas por hígado y pulmones, deglución y adultos en intestino delgado." loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Lámina del ciclo de Ascaris lumbricoides: huevos en suelo, ingestión, migración de larvas por hígado y pulmones, deglución y adultos en intestino delgado. Activar para ampliar."><figcaption>CDC DPDx. Se aprecia el desarrollo ambiental del huevo y la migración hepatopulmonar. <span class="zoom-hint">Pulsa la imagen para ampliarla.</span></figcaption><figcaption><strong>Esquema del ciclo:</strong> Ascaris lumbricoides.</figcaption></figure>
-          <div class="cycle-explanation"><h4>Cómo interpretar la migración hepatopulmonar</h4><ol><li><strong>Salida al ambiente:</strong> los adultos del intestino delgado producen huevos que se eliminan con las heces. En ese momento, los huevos fértiles todavía no son infectantes.</li><li><strong>Maduración en el suelo:</strong> con humedad, temperatura y sombra favorables, el embrión se desarrolla dentro del huevo hasta alcanzar la fase infectante.</li><li><strong>Entrada al hospedador:</strong> la persona ingiere huevos embrionados en agua, alimentos o manos contaminadas. Las larvas eclosionan en el intestino y atraviesan la mucosa.</li><li><strong>Fase hepática y pulmonar:</strong> las larvas viajan por la circulación portal al hígado y después al corazón y los pulmones. Allí atraviesan los capilares y llegan a los alvéolos.</li><li><strong>Retorno al intestino:</strong> ascienden por bronquiolos, bronquios y tráquea hasta la faringe; se degluten y regresan al intestino delgado, donde maduran a adultos y producen huevos.</li></ol></div>
+          <figure class="info-figure cycle-figure"><img class="cycle-lifecycle-image" src="https://www.cdc.gov/dpdx/ascariasis/modules/Ascariasis_LifeCycle_lg.jpg" alt="Lámina del ciclo de Ascaris lumbricoides: huevos en suelo, ingestión, migración de larvas por hígado y pulmones, deglución y adultos en intestino delgado." loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Lámina del ciclo de Ascaris lumbricoides: huevos en suelo, ingestión, migración de larvas por hígado y pulmones, deglución y adultos en intestino delgado. Activar para ampliar."><figcaption>CDC DPDx. Ciclo biológico de Ascaris lumbricoides: maduración ambiental del huevo, ingestión, migración larvaria y establecimiento de adultos en el intestino delgado. <span class="zoom-hint">Pulsa la imagen para ampliarla.</span></figcaption></figure>
+          <div class="cycle-explanation"><h4>Interpretación de las etapas del ciclo biológico</h4><ol><li><strong>Salida al ambiente:</strong> los adultos del intestino delgado producen huevos que se eliminan con las heces. En ese momento, los huevos fértiles todavía no son infectantes.</li><li><strong>Maduración en el suelo:</strong> con humedad, temperatura y sombra favorables, el embrión se desarrolla dentro del huevo hasta alcanzar la fase infectante.</li><li><strong>Entrada al hospedador:</strong> la persona ingiere huevos embrionados en agua, alimentos o manos contaminadas. Las larvas eclosionan en el intestino y atraviesan la mucosa.</li><li><strong>Fase hepática y pulmonar:</strong> las larvas viajan por la circulación portal al hígado y después al corazón y los pulmones. Allí atraviesan los capilares y llegan a los alvéolos.</li><li><strong>Retorno al intestino:</strong> ascienden por bronquiolos, bronquios y tráquea hasta la faringe; se degluten y regresan al intestino delgado, donde maduran a adultos y producen huevos.</li></ol></div>
           
           <p>
             Los huevos salen con las heces y embrionan en el ambiente. Tras
@@ -1310,7 +1297,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/enterobiasis/images/1/Evermicularis_egg_HBa.jpg"
               data-fallback="assets/ilustraciones/enterobius-huevo.svg">
-          </div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" aria-hidden="true"><defs><marker id="arr-ent" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#f6c65b"/></marker></defs><path d="M10 35 L93 79" marker-end="url(#arr-ent)"/><rect x="5" y="7" width="105" height="27" rx="6"/><text x="57" y="25">Cubierta lisa</text><path d="M288 252 L180 170" marker-end="url(#arr-ent)"/><rect x="179" y="265" width="115" height="27" rx="6"/><text x="236" y="283">Embrión larvario</text></svg></div>
           <figcaption>
             <span class="tag">Vista microscópica</span>
             <h4>Huevo característico</h4>
@@ -1505,7 +1492,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/trichuriasis/images/1/Trichuris_trichiura_egg1.jpg"
               data-fallback="assets/ilustraciones/trichuris-huevo.svg">
-          </div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" aria-hidden="true"><defs><marker id="arr-tri" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#f6c65b"/></marker></defs><path d="M12 48 L49 139" marker-end="url(#arr-tri)"/><rect x="5" y="8" width="105" height="27" rx="6"/><text x="57" y="26">Tapón polar</text><path d="M289 47 L250 140" marker-end="url(#arr-tri)"/><rect x="190" y="8" width="105" height="27" rx="6"/><text x="242" y="26">Tapón polar</text><path d="M150 286 L150 197" marker-end="url(#arr-tri)"/><rect x="90" y="268" width="120" height="27" rx="6"/><text x="150" y="286">Cubierta gruesa</text></svg></div>
           <figcaption>
             <span class="tag">Vista microscópica</span>
             <h4>Huevo en forma de barril</h4>
@@ -1676,7 +1663,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/hookworm/images/4/Aduodenale_head_A.jpg"
               data-fallback="assets/ilustraciones/ancylostoma-adulto.svg">
-          </div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" aria-hidden="true"><defs><marker id="arr-anc" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#f6c65b"/></marker></defs><path d="M18 40 L176 180" marker-end="url(#arr-anc)"/><rect x="7" y="8" width="120" height="27" rx="6"/><text x="67" y="26">Cápsula bucal</text><path d="M289 250 L215 221" marker-end="url(#arr-anc)"/><rect x="180" y="263" width="115" height="27" rx="6"/><text x="237" y="281">Dientes</text></svg></div>
           <figcaption>
             <span class="tag">Morfología · cápsula bucal</span>
             <h4>Cápsula bucal con dientes</h4>
@@ -1880,7 +1867,7 @@ section{padding:70px 0}
               loading="lazy"
               src="https://www.cdc.gov/dpdx/hookworm/images/4/Namericanus_head_B.jpg"
               data-fallback="assets/ilustraciones/necator-adulto.svg">
-          </div>
+          <svg class="annotation-overlay" viewBox="0 0 300 300" aria-hidden="true"><defs><marker id="arr-nec" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#f6c65b"/></marker></defs><path d="M12 38 L187 157" marker-end="url(#arr-nec)"/><rect x="6" y="7" width="122" height="27" rx="6"/><text x="67" y="25">Cápsula bucal</text><path d="M290 248 L228 191" marker-end="url(#arr-nec)"/><rect x="175" y="263" width="120" height="27" rx="6"/><text x="235" y="281">Placas cortantes</text></svg></div>
           <figcaption>
             <span class="tag">Morfología · extremo anterior</span>
             <h4>Cápsula bucal con placas cortantes</h4>
@@ -2204,8 +2191,6 @@ function activateSpecies(id){
     page.setAttribute('aria-hidden', String(!active));
   });
 
-  const speciesSelect = document.getElementById('speciesSelect');
-  if(speciesSelect) speciesSelect.value = id;
 }
 
 function renderRoute(){
@@ -2312,8 +2297,6 @@ function showHome(section='inicio'){
 
 /* Navegación entre fichas */
 
-const speciesSelect = document.getElementById('speciesSelect');
-if(speciesSelect) speciesSelect.addEventListener('change',() => showSpecies(speciesSelect.value));
 
 /* Atrás y Adelante del navegador */
 
