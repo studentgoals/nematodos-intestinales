@@ -1331,6 +1331,86 @@ textarea {
   .institution-logo.faculty {width:52px}
 }
 
+
+/* Columna visual de la introducción: acompaña el texto en pantallas amplias */
+.hero-visual-column{
+  align-self:start;
+  position:sticky;
+  top:92px;
+  min-width:0;
+  display:grid;
+  gap:14px;
+  padding:0;
+}
+.hero-photo-feature,.hero-photo-small{
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid #dce7df;
+  border-radius:18px;
+  box-shadow:0 12px 28px rgba(18,55,42,.09);
+}
+.hero-photo-feature img{
+  display:block;
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  background:#f4f7f3;
+}
+.hero-photo-feature figcaption,.hero-photo-small figcaption{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:12px 14px;
+  color:#50635a;
+  font-size:11px;
+  line-height:1.5;
+}
+.hero-photo-feature figcaption strong,.hero-photo-small figcaption strong{
+  color:#194f43;
+  font-size:12px;
+}
+.hero-photo-feature figcaption a,.hero-photo-small figcaption a{
+  align-self:flex-start;
+  margin-top:3px;
+  color:#176b58;
+  font-size:10px;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.hero-photo-pair{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.hero-photo-small img{
+  display:block;
+  width:100%;
+  height:132px;
+  object-fit:cover;
+  background:#f4f7f3;
+}
+@media(max-width:900px){
+  .hero-visual-column{
+    position:static;
+    grid-template-columns:1fr;
+    margin-top:8px;
+  }
+  .hero-photo-feature img{height:220px;object-fit:contain}
+}
+@media(max-width:620px){
+  .hero-visual-column{gap:10px}
+  .hero-photo-pair{gap:9px}
+  .hero-photo-feature,.hero-photo-small{border-radius:14px}
+  .hero-photo-feature img{height:185px}
+  .hero-photo-small img{height:112px}
+  .hero-photo-feature figcaption,.hero-photo-small figcaption{padding:9px 10px;font-size:10px}
+  .hero-photo-feature figcaption strong,.hero-photo-small figcaption strong{font-size:11px}
+  .hero-photo-feature figcaption a,.hero-photo-small figcaption a{font-size:9px}
+}
+
 </style>
 </head>
 
@@ -1395,40 +1475,22 @@ textarea {
 
       </div>
 
-      <div class="hero-art" aria-label="Ilustración académica de un nematodo adulto, un huevo y el estudio microscópico">
-        <svg class="hero-illustration" viewBox="0 0 640 340" role="img" aria-labelledby="hero-fig-title hero-fig-desc" xmlns="http://www.w3.org/2000/svg">
-          <title id="hero-fig-title">Morfología, ciclo y diagnóstico de nematodos</title>
-          <desc id="hero-fig-desc">Ilustración esquemática de un nematodo adulto, un huevo con larva y un microscopio.</desc>
-          <defs>
-            <linearGradient id="hero-worm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2d6a5"/><stop offset="1" stop-color="#d89d45"/></linearGradient>
-            <linearGradient id="hero-egg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e8c8"/><stop offset="1" stop-color="#dff2e9"/></linearGradient>
-          </defs>
-          <g opacity=".17" fill="none" stroke="#dff2e9">
-            <circle cx="320" cy="160" r="132"/><circle cx="320" cy="160" r="103"/><path d="M320 16V304M176 160H464"/>
-          </g>
-          <g transform="translate(36 72)">
-            <path d="M12 96 C54 17 113 20 154 66 S232 146 279 75" fill="none" stroke="#071b18" stroke-width="28" opacity=".25" stroke-linecap="round" transform="translate(0 7)"/>
-            <path d="M12 96 C54 17 113 20 154 66 S232 146 279 75" fill="none" stroke="url(#hero-worm)" stroke-width="22" stroke-linecap="round"/>
-            <path d="M12 96 C54 17 113 20 154 66 S232 146 279 75" fill="none" stroke="#fff4dc" stroke-width="2" opacity=".7" stroke-linecap="round"/>
-            <circle cx="12" cy="96" r="5" fill="#fff"/>
-            <text x="8" y="154" fill="#dff2e9" font-family="DM Sans,Arial" font-size="13" letter-spacing="1.2">ADULTO</text>
-          </g>
-          <g transform="translate(370 52)">
-            <ellipse cx="74" cy="93" rx="49" ry="66" fill="url(#hero-egg)" stroke="#d89d45" stroke-width="5"/>
-            <ellipse cx="74" cy="93" rx="38" ry="54" fill="none" stroke="#194f43" stroke-width="2" stroke-dasharray="4 5" opacity=".65"/>
-            <path d="M61 117 C36 94 67 69 85 83 S104 117 82 128" fill="none" stroke="#176b58" stroke-width="6" stroke-linecap="round"/>
-            <path d="M50 39l-8-10m22-1-3-13m26 13 5-12m19 24 10-7m-4 90 12 6m-29 28 4 12m-48-9-7 10" stroke="#d89d45" stroke-width="3" stroke-linecap="round"/>
-            <text x="74" y="190" fill="#dff2e9" font-family="DM Sans,Arial" font-size="13" letter-spacing="1.2" text-anchor="middle">HUEVO</text>
-          </g>
-          <g transform="translate(482 222)" fill="none" stroke="#dff2e9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4l28 28m-12-40 20 20M26 32l-18 30q-8 16 9 24h45q22 0 22-22V53"/>
-            <path d="M27 83h76M52 83v18m-29 0h58"/>
-            <circle cx="91" cy="48" r="13" stroke="#d89d45"/>
-          </g>
-          <g fill="#c8e8b5"><circle cx="330" cy="48" r="4"/><circle cx="304" cy="278" r="3"/><circle cx="570" cy="92" r="4"/></g>
-        </svg>
-        <div class="art-label">MORFOLOGÍA · CICLO · DIAGNÓSTICO</div>
-      </div>
+      <aside class="hero-visual-column" aria-label="Microfotografías de referencia de nematodos intestinales">
+        <figure class="hero-photo-feature">
+          <img src="https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs13071-023-06108-1/MediaObjects/13071_2023_6108_Fig5_HTML.png" alt="Microfotografías de huevos y larvas de parásitos intestinales, incluidos Ascaris, Trichuris, uncinarias y Enterobius" loading="lazy" decoding="async">
+          <figcaption><strong>Formas parasitarias al microscopio</strong><span>Comparación de huevos y larvas de distintas especies.</span><a href="https://link.springer.com/article/10.1186/s13071-023-06108-1" target="_blank" rel="noopener noreferrer">Fuente científica ↗</a></figcaption>
+        </figure>
+        <div class="hero-photo-pair">
+          <figure class="hero-photo-small">
+            <img src="https://www.cdc.gov/dpdx/trichuriasis/images/1/Trichuris_trichiura_egg1.jpg" alt="Huevo de Trichuris trichiura con tapones polares observado al microscopio" loading="lazy" decoding="async">
+            <figcaption><strong><i>Trichuris trichiura</i></strong><span>Huevo con tapones polares</span><a href="https://www.cdc.gov/dpdx/trichuriasis/" target="_blank" rel="noopener noreferrer">CDC DPDx ↗</a></figcaption>
+          </figure>
+          <figure class="hero-photo-small">
+            <img src="https://www.cdc.gov/dpdx/hookworm/images/1/Hookworm_egg_wtmt.jpg" alt="Huevo de uncinaria en preparación microscópica" loading="lazy" decoding="async">
+            <figcaption><strong>Uncinarias</strong><span>Huevo en montaje húmedo</span><a href="https://www.cdc.gov/dpdx/hookworm/" target="_blank" rel="noopener noreferrer">CDC DPDx ↗</a></figcaption>
+          </figure>
+        </div>
+      </aside>
     </div>
   </section>
 
