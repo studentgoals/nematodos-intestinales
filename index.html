@@ -168,10 +168,43 @@ details[open] .arrow{transform:rotate(180deg)}
 .fact strong{display:block;color:var(--green);font-size:12px;text-transform:uppercase}
 .gallery{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:15px;
-  margin:17px 0 25px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  margin:24px 0 34px;
 }
+.gallery-heading{
+  margin:30px 0 8px;
+  color:var(--green);
+  font-family:Georgia,serif;
+  font-size:24px;
+}
+.gallery-intro{color:var(--muted);margin:0 0 18px;font-size:14px}
+.species-index{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:14px;
+  margin:22px 0 30px;
+}
+.species-link{
+  display:block;
+  text-decoration:none;
+  color:var(--green);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 5px 18px #193e3210;
+  transition:transform .2s,box-shadow .2s;
+}
+.species-link:hover{transform:translateY(-3px);box-shadow:0 9px 25px #193e321c}
+.species-link .number{margin-bottom:12px}
+.species-link strong{display:block;font-family:Georgia,serif;font-size:18px}
+.species-link span:last-child{font-size:12px;color:var(--muted)}
+.species[open]{scroll-margin-top:18px}
+.species-content{padding:15px 32px 38px}
+.species-content h3{font-size:20px;margin-top:30px}
+.species-content .gallery{margin-top:24px}
+
 .figure{
   background:#f3f5ef;
   border:1px solid var(--line);
@@ -182,10 +215,17 @@ details[open] .arrow{transform:rotate(180deg)}
 .figure img{
   display:block;
   width:100%;
-  height:205px;
+  height:clamp(300px,34vw,470px);
   object-fit:contain;
   background:#e9eee8;
+  padding:10px;
+  cursor:zoom-in;
 }
+.figure figcaption{padding:15px 17px 17px}
+.figure-title{font-size:15px}
+.figure-note{font-size:13px;line-height:1.5}
+.image-source{font-size:12px}
+
 .figure figcaption{padding:11px 12px}
 .figure-title{font-weight:bold;color:var(--green);font-size:13px}
 .figure-note{font-size:12px;color:var(--muted);margin-top:4px}
@@ -245,6 +285,10 @@ footer strong{color:white}
   .species summary{padding:17px}
   .species-content{padding:5px 17px 24px}
   .species h2{font-size:19px}
+  .gallery{grid-template-columns:1fr;gap:17px}
+  .figure img{height:340px}
+  .species-content{padding:10px 17px 28px}
+  .species-link{padding:16px}
 }
 </style>
 </head>
@@ -315,11 +359,20 @@ footer strong{color:white}
       aria-label="Buscar parásito">
   </div>
 
+
+  <div class="species-index" aria-label="Selecciona un nematodo">
+    <a class="species-link" href="#sp-ascaris" data-target="sp-ascaris"><span class="number">01</span><strong><i>Ascaris lumbricoides</i></strong><span>Explorar ficha y galería →</span></a>
+    <a class="species-link" href="#sp-enterobius" data-target="sp-enterobius"><span class="number">02</span><strong><i>Enterobius vermicularis</i></strong><span>Explorar ficha y galería →</span></a>
+    <a class="species-link" href="#sp-trichuris" data-target="sp-trichuris"><span class="number">03</span><strong><i>Trichuris trichiura</i></strong><span>Explorar ficha y galería →</span></a>
+    <a class="species-link" href="#sp-ancylostoma" data-target="sp-ancylostoma"><span class="number">04</span><strong><i>Ancylostoma duodenale</i></strong><span>Explorar ficha y galería →</span></a>
+    <a class="species-link" href="#sp-necator" data-target="sp-necator"><span class="number">05</span><strong><i>Necator americanus</i></strong><span>Explorar ficha y galería →</span></a>
+  </div>
+
   <div class="species-list" id="speciesList">
 
 <!-- 1. ASCARIS -->
 
-<details class="species" data-search="ascaris lumbricoides ascariasis">
+<details class="species" id="sp-ascaris" data-search="ascaris lumbricoides ascariasis">
 <summary>
   <div class="species-heading">
     <span class="number">01</span>
@@ -398,7 +451,8 @@ footer strong{color:white}
     <li><strong>Otros hallazgos:</strong> ocasionalmente pueden observarse adultos expulsados por vía fecal u oral.</li>
   </ul>
 
-  <h3>6. Galería de imágenes</h3>
+  <h3 class="gallery-heading">Galería de imágenes</h3>
+  <p class="gallery-intro">Imágenes ampliadas para observar la morfología, las formas evolutivas y el ciclo biológico. Selecciona una imagen para abrirla en tamaño original.</p>
   <div class="gallery">
     <figure class="figure">
       <img src="https://www.cdc.gov/dpdx/ascariasis/images/3/Ascaris_female.jpg"
@@ -453,7 +507,7 @@ footer strong{color:white}
 
 <!-- 2. ENTEROBIUS -->
 
-<details class="species" data-search="enterobius vermicularis enterobiasis oxiuriasis">
+<details class="species" id="sp-enterobius" data-search="enterobius vermicularis enterobiasis oxiuriasis">
 <summary>
   <div class="species-heading">
     <span class="number">02</span>
@@ -545,7 +599,7 @@ footer strong{color:white}
       </figcaption>
     </figure>
     <figure class="figure">
-      <img src="https://www.cdc.gov/dpdx/enterobiasis/images/2/Evermicularis_adult2_Norway.jpg"
+      <img src="https://www.cdc.gov/dpdx/enterobiasis/images/2/Evermicularis_egg_UVa.jpg"
            alt="Ejemplar adulto de Enterobius vermicularis" onerror="this.style.display='none'">
       <figcaption>
         <div class="figure-title">Fase evolutiva: adulto</div>
@@ -663,11 +717,11 @@ footer strong{color:white}
       </figcaption>
     </figure>
     <figure class="figure">
-      <img src="https://www.cdc.gov/dpdx/trichuriasis/images/1/Trichuris_trichiura_egg2.jpg"
+      <img src="https://www.cdc.gov/dpdx/trichuriasis/images/4/T_trichiura_adult_HB2.jpg"
            alt="Huevo de Trichuris trichiura en preparación húmeda" onerror="this.style.display='none'">
       <figcaption>
-        <div class="figure-title">Fase evolutiva: huevo</div>
-        <div class="figure-note">Huevo observado en preparación húmeda sin teñir.</div>
+        <div class="figure-title">Fase evolutiva: adulto (detalle anterior)</div>
+        <div class="figure-note">Detalle de la región anterior filiforme del adulto, característica del aspecto de látigo.</div>
         <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/trichuriasis/" target="_blank">CDC DPDx – Trichuriasis</a>.</small>
       </figcaption>
     </figure>
@@ -694,7 +748,7 @@ footer strong{color:white}
 
 <!-- 4. ANCYLOSTOMA -->
 
-<details class="species" data-search="ancylostoma duodenale anquilostoma uncinaria">
+<details class="species" id="sp-ancylostoma" data-search="ancylostoma duodenale anquilostoma uncinaria">
 <summary>
   <div class="species-heading">
     <span class="number">04</span>
@@ -784,7 +838,7 @@ footer strong{color:white}
            alt="Huevo de anquilostoma" onerror="this.style.display='none'">
       <figcaption>
         <div class="figure-title">Vista microscópica: huevo</div>
-        <div class="figure-note">Huevo de anquilostoma en preparación húmeda.</div>
+        <div class="figure-note">Huevo de uncinaria; no permite diferenciar Ancylostoma de Necator por microscopía rutinaria.</div>
         <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/hookworm/" target="_blank">CDC DPDx – Intestinal Hookworm</a>.</small>
       </figcaption>
     </figure>
@@ -820,7 +874,7 @@ footer strong{color:white}
 
 <!-- 5. NECATOR -->
 
-<details class="species" data-search="necator americanus anquilostoma necatoriasis">
+<details class="species" id="sp-necator" data-search="necator americanus anquilostoma necatoriasis">
 <summary>
   <div class="species-heading">
     <span class="number">05</span>
@@ -911,7 +965,7 @@ footer strong{color:white}
            alt="Huevo de anquilostoma" onerror="this.style.display='none'">
       <figcaption>
         <div class="figure-title">Vista microscópica: huevo</div>
-        <div class="figure-note">Huevo de anquilostoma en preparación húmeda.</div>
+        <div class="figure-note">Huevo de uncinaria; no permite diferenciar Ancylostoma de Necator por microscopía rutinaria.</div>
         <small class="image-source">Fuente: <a href="https://www.cdc.gov/dpdx/hookworm/" target="_blank">CDC DPDx – Intestinal Hookworm</a>.</small>
       </figcaption>
     </figure>
@@ -987,6 +1041,24 @@ footer strong{color:white}
         aria-label="Volver al inicio">↑</button>
 
 <script>
+// Navegación desde las tarjetas principales hacia la ficha completa
+document.querySelectorAll(".species-link").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    const target = document.getElementById(link.dataset.target);
+    if (!target) return;
+    document.querySelectorAll(".species").forEach(item => item.open = false);
+    target.open = true;
+    history.replaceState(null, "", "#" + link.dataset.target);
+    setTimeout(() => target.scrollIntoView({behavior:"smooth",block:"start"}), 30);
+  });
+});
+
+// Abrir las imágenes en tamaño original al seleccionarlas
+document.querySelectorAll(".figure img").forEach(img => {
+  img.addEventListener("click", () => window.open(img.currentSrc || img.src, "_blank", "noopener"));
+});
+
 // Buscador de especies
 const search = document.getElementById("search");
 const species = [...document.querySelectorAll(".species")];
@@ -996,7 +1068,10 @@ search.addEventListener("input", function(){
 
   species.forEach(item => {
     const text = (item.innerText + " " + item.dataset.search).toLowerCase();
-    item.classList.toggle("hidden", !text.includes(term));
+    const match = text.includes(term);
+    item.classList.toggle("hidden", !match);
+    const card = document.querySelector('.species-link[data-target="' + item.id + '"]');
+    if (card) card.classList.toggle("hidden", !match);
   });
 });
 
