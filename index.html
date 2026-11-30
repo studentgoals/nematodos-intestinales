@@ -454,6 +454,24 @@ section{padding:70px 0}
   margin-top:4px;
 }
 
+/* VISTA MACROSCÓPICA DE ASCARIS */
+.macro-section{margin:0 0 34px}
+.macro-intro{max-width:850px;margin:-5px 0 18px;color:var(--muted);font-size:14px;line-height:1.7}
+.macro-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.macro-figure{min-width:0}
+.macro-photo{height:300px!important;padding:10px!important}
+.macro-photo img{z-index:1}
+.photo .macro-annotations{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.macro-annotations .macro-label path{fill:none;stroke:#d62832;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1px #fff)}
+.macro-annotations .macro-label rect{fill:#fff;fill-opacity:.96;stroke:#c92530;stroke-width:.75;vector-effect:non-scaling-stroke}
+.macro-annotations .macro-label text{fill:#183b32;font:700 7px Arial,sans-serif;text-anchor:middle;dominant-baseline:middle;letter-spacing:0}
+.macro-figure figcaption{padding:15px 16px 17px}
+.macro-figure h4{margin:8px 0 5px}
+.macro-figure p{font-size:12px;line-height:1.6}
+.macro-description{margin:18px 0 0;padding:17px 20px;background:#f6faf6;border:1px solid #dce9df;border-left:3px solid var(--green);border-radius:0 12px 12px 0;font-size:14px;line-height:1.8;color:#40564b}
+@media(max-width:900px){.macro-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.macro-figure:last-child{grid-column:1/-1}.macro-figure:last-child .macro-photo{height:320px!important}}
+@media(max-width:600px){.macro-gallery{grid-template-columns:1fr}.macro-figure:last-child{grid-column:auto}.macro-photo{height:280px!important}}
+
 /* GALERÍA */
 
 .subhead{
@@ -1081,7 +1099,47 @@ section{padding:70px 0}
         </div>
       </div>
 
-      <h3 class="subhead">Galería morfológica y evolutiva</h3>
+      <section class="macro-section" aria-labelledby="ascaris-macro-title">
+        <h3 class="subhead" id="ascaris-macro-title">Vista macroscópica</h3>
+        <p class="macro-intro">Observación externa del adulto y de sus extremos anatómicos. Las líneas señalan únicamente estructuras visibles en cada fotografía; selecciona una imagen para ampliarla.</p>
+        <div class="macro-gallery">
+          <figure class="figure macro-figure">
+            <div class="photo macro-photo">
+              <img alt="Ejemplar adulto hembra de Ascaris lumbricoides, vista completa" decoding="async" loading="lazy" src="https://www.cdc.gov/dpdx/ascariasis/images/5/Ascaris_female.jpg">
+              <svg class="annotation-overlay macro-annotations" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+                <g class="macro-label"><path d="M65 62 L92 91 L112 91"/><rect x="8" y="49" width="58" height="16" rx="4"/><text x="37" y="60">Anterior</text></g>
+                <g class="macro-label"><path d="M154 148 L178 126 L205 126"/><rect x="205" y="118" width="78" height="16" rx="4"/><text x="244" y="129">Cuerpo cilíndrico</text></g>
+                <g class="macro-label"><path d="M238 237 L215 215 L194 215"/><rect x="215" y="229" width="76" height="16" rx="4"/><text x="253" y="240">Cola recta</text></g>
+              </svg>
+            </div>
+            <figcaption><span class="tag">Adulto · hembra</span><h4>Ejemplar completo</h4><p>Se aprecia el cuerpo alargado, cilíndrico y el extremo posterior recto característico de la hembra.</p></figcaption>
+          </figure>
+          <figure class="figure macro-figure">
+            <div class="photo macro-photo">
+              <img alt="Acercamiento del extremo anterior de Ascaris lumbricoides con tres labios" decoding="async" loading="lazy" src="https://www.cdc.gov/dpdx/ascariasis/images/5/Ascaris_mouthparts_OrangeCounty.jpg">
+              <svg class="annotation-overlay macro-annotations" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+                <g class="macro-label"><path d="M64 68 L116 116 L133 132"/><rect x="8" y="54" width="55" height="16" rx="4"/><text x="35.5" y="65">Labio dorsal</text></g>
+                <g class="macro-label"><path d="M236 68 L188 116 L168 132"/><rect x="237" y="54" width="55" height="16" rx="4"/><text x="264.5" y="65">Labios ventrales</text></g>
+                <g class="macro-label"><path d="M150 244 L150 181 L150 157"/><rect x="120" y="244" width="60" height="16" rx="4"/><text x="150" y="255">Boca central</text></g>
+              </svg>
+            </div>
+            <figcaption><span class="tag">Extremo anterior</span><h4>Boca y tres labios</h4><p>La abertura oral está rodeada por tres labios: uno dorsal y dos ventrolaterales.</p></figcaption>
+          </figure>
+          <figure class="figure macro-figure">
+            <div class="photo macro-photo">
+              <img alt="Extremo posterior curvado del macho de Ascaris lumbricoides" decoding="async" loading="lazy" src="https://www.cdc.gov/dpdx/ascariasis/images/5/Ascaris_posterior_BAM.jpg">
+              <svg class="annotation-overlay macro-annotations" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+                <g class="macro-label"><path d="M65 76 L112 112 L139 137"/><rect x="8" y="62" width="83" height="16" rx="4"/><text x="49.5" y="73">Cola curvada</text></g>
+                <g class="macro-label"><path d="M238 226 L194 190 L170 165"/><rect x="207" y="226" width="85" height="16" rx="4"/><text x="249.5" y="237">Espículas*</text></g>
+              </svg>
+            </div>
+            <figcaption><span class="tag">Extremo posterior</span><h4>Macho adulto</h4><p>Se observa la curvatura ventral del extremo caudal. *Las espículas se identifican solo si la resolución de la fotografía permite distinguirlas.</p></figcaption>
+          </figure>
+        </div>
+        <p class="macro-description">Macroscópicamente, <i>Ascaris lumbricoides</i> presenta un cuerpo alargado, cilíndrico y no segmentado, con extremos afilados. La hembra suele ser más larga y conserva el extremo posterior recto; el macho es menor y presenta la cola curvada ventralmente. En el extremo anterior se reconocen tres labios que rodean la boca. <a class="source" href="https://www.cdc.gov/dpdx/ascariasis/" target="_blank" rel="noopener noreferrer">Fuente: CDC DPDx · Ascariasis ↗</a></p>
+      </section>
+
+      <h3 class="subhead">Galería microscópica y evolutiva</h3>
 
       <div class="gallery">
 
