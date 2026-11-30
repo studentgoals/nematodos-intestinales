@@ -568,24 +568,45 @@ section{padding:70px 0}
 }
 
 .detail{
-  background:white;
+  align-self:start;
+  min-width:0;
+  background:linear-gradient(145deg,#fff 0%,#f9fcf9 100%);
   border:1px solid var(--line);
-  border-radius:18px;
-  padding:23px;
+  border-radius:17px;
+  padding:0;
+  overflow:hidden;
+  box-shadow:0 5px 18px #153f3608;
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
 }
-
-.detail h3{
-  font-size:17px;
-  margin-bottom:10px;
+.detail:hover{border-color:#b8d2c2;box-shadow:0 9px 24px #153f3612;transform:translateY(-1px)}
+.detail[open]{border-color:#a8cbb7;box-shadow:0 9px 25px #153f3614}
+.detail summary{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:66px;padding:18px 21px;color:var(--green);font-size:15px;font-weight:800;
+  line-height:1.35;list-style:none;cursor:pointer;user-select:none;
 }
-
-.detail p,
-.detail li{font-size:13px}
-
-.detail ul{
-  padding-left:18px;
-  color:#526462;
-  line-height:1.8;
+.detail summary::-webkit-details-marker{display:none}
+.detail summary::marker{content:""}
+.detail summary::after{
+  content:"+";flex:0 0 30px;display:grid;place-items:center;width:30px;height:30px;
+  border-radius:50%;background:#eaf3eb;color:var(--green);font-size:21px;font-weight:500;
+  transition:background .2s ease,color .2s ease;
+}
+.detail[open] summary{background:#f0f6f1;border-bottom:1px solid #e1ece4}
+.detail[open] summary::after{content:"−";background:var(--green);color:white}
+.detail summary:focus-visible{outline:3px solid var(--gold);outline-offset:-4px;border-radius:15px}
+.detail p,.detail li{font-size:13px}
+.detail > p,.detail > ul{margin:0;padding:17px 21px 20px}
+.detail > ul{padding-left:40px;color:#526462;line-height:1.85}
+.detail > p{color:#526462;line-height:1.8}
+.morph-figure{margin:17px 17px 4px;padding:10px;background:#f5f8f4;border:1px solid #e0e9e1;border-radius:14px}
+.morph-figure svg{display:block;width:100%;height:auto;max-height:330px}
+.morph-figure figcaption{padding:7px 5px 2px;color:#718078;font-size:11px;line-height:1.5;text-align:center}
+@media(max-width:620px){
+  .detail summary{min-height:60px;padding:15px 16px;font-size:14px}
+  .detail > p,.detail > ul{padding:15px 17px 18px}
+  .detail > ul{padding-left:36px}
+  .morph-figure{margin:12px 10px 3px;padding:6px}
 }
 
 .notice{
@@ -1140,8 +1161,43 @@ section{padding:70px 0}
 
       <div class="detail-grid">
 
-        <div class="detail">
-          <h3>Morfología y anatomía</h3>
+        <details class="detail">
+          <summary>Morfología y anatomía</summary>
+          <figure class="morph-figure">
+            <svg viewBox="0 0 760 330" role="img" aria-labelledby="morph-ascaris-title morph-ascaris-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="morph-ascaris-title">Morfología externa de Ascaris lumbricoides</title>
+<desc id="morph-ascaris-desc">Esquema de hembra y macho adultos, con labios alrededor de la boca y extremo posterior recto en la hembra y curvado en el macho.</desc>
+<rect x="8" y="8" width="744" height="314" rx="18" fill="#f5f8f4"/>
+<text x="28" y="38" font-size="16" font-weight="700" fill="#214f40">Adultos: dimorfismo sexual</text>
+<path d="M74 105 C130 91 245 92 333 104 C360 108 372 118 372 130 C372 142 359 151 333 155 C235 169 130 163 74 151" fill="none" stroke="#c99d71" stroke-width="13" stroke-linecap="round"/>
+<path d="M74 105 Q59 128 74 151" fill="none" stroke="#8d674a" stroke-width="5"/>
+<path d="M372 130 L395 130" stroke="#8d674a" stroke-width="3"/>
+<path d="M80 112 L80 144 M69 118 L69 138 M58 123 L58 133" stroke="#8d674a" stroke-width="3" stroke-linecap="round"/>
+<text x="75" y="82" font-size="13" fill="#36574b">Hembra</text>
+<text x="225" y="187" font-size="12" fill="#526462">Extremo posterior recto</text>
+<path d="M265 176 L358 150" stroke="#526462" stroke-width="1.5"/>
+<path d="M74 225 C150 208 255 211 331 223 C361 228 379 239 374 253 C369 268 350 275 337 263 C327 254 345 242 374 253" fill="none" stroke="#b7835d" stroke-width="13" stroke-linecap="round"/>
+<path d="M74 225 Q60 239 74 253" fill="none" stroke="#8d674a" stroke-width="5"/>
+<text x="75" y="204" font-size="13" fill="#36574b">Macho</text>
+<text x="223" y="293" font-size="12" fill="#526462">Extremo posterior curvado</text>
+<path d="M302 280 L365 260" stroke="#526462" stroke-width="1.5"/>
+<rect x="460" y="62" width="260" height="218" rx="14" fill="#fff" stroke="#d8e4da"/>
+<text x="480" y="88" font-size="14" font-weight="700" fill="#214f40">Extremo cefálico</text>
+<ellipse cx="575" cy="176" rx="48" ry="57" fill="#d7b18a" stroke="#8d674a" stroke-width="3"/>
+<circle cx="575" cy="119" r="13" fill="#f1d8b9" stroke="#8d674a" stroke-width="2"/>
+<circle cx="527" cy="194" r="13" fill="#f1d8b9" stroke="#8d674a" stroke-width="2"/>
+<circle cx="623" cy="194" r="13" fill="#f1d8b9" stroke="#8d674a" stroke-width="2"/>
+<circle cx="575" cy="176" r="7" fill="#6b4936"/>
+<path d="M590 120 L651 112" stroke="#526462" stroke-width="1.5"/>
+<text x="655" y="115" font-size="11" fill="#36574b">Labio dorsal</text>
+<path d="M620 196 L660 211" stroke="#526462" stroke-width="1.5"/>
+<text x="663" y="215" font-size="11" fill="#36574b">Labios</text>
+<text x="480" y="253" font-size="11" fill="#526462">Tres labios rodean la boca</text>
+<text x="28" y="311" font-size="10" fill="#718078">Esquema didáctico, no a escala.</text>
+</svg>
+            <figcaption>Esquema anatómico de Ascaris lumbricoides. Las estructuras se representan de forma didáctica y no a escala.</figcaption>
+          </figure>
+
           <ul>
             <li>Cuerpo cilíndrico, alargado, con cutícula resistente.</li>
             <li>Tres labios alrededor de la abertura oral.</li>
@@ -1149,10 +1205,12 @@ section{padding:70px 0}
             <li>El macho presenta extremo posterior curvado; la hembra, recto.</li>
             <li>Huevo fértil con cubierta gruesa y capa externa mamelonada; también puede observarse la forma decorticada.</li>
           </ul>
-        </div>
+        
+        
+        </details>
 
-        <div class="detail">
-          <h3>Ciclo y patogenia</h3>
+        <details class="detail">
+          <summary>Ciclo y patogenia</summary>
           <p>
             Los huevos salen con las heces y embrionan en el ambiente. Tras
             la ingestión, las larvas realizan migración pulmonar y finalmente
@@ -1160,23 +1218,26 @@ section{padding:70px 0}
             dolor abdominal, malnutrición u obstrucción intestinal; la migración
             de adultos puede comprometer las vías biliares [1].
           </p>
-        </div>
+        
+        </details>
 
-        <div class="detail">
-          <h3>Diagnóstico de laboratorio</h3>
+        <details class="detail">
+          <summary>Diagnóstico de laboratorio</summary>
           <p>
             Identificación microscópica de huevos en heces, mediante examen directo o técnicas de concentración. También pueden recuperarse adultos expulsados por vía oral o fecal. Un resultado negativo no excluye la infección durante el periodo prepatente ni en infecciones por ejemplares de un solo sexo [1].
           </p>
-        </div>
+        
+        </details>
 
-        <div class="detail">
-          <h3>Prevención</h3>
+        <details class="detail">
+          <summary>Prevención</summary>
           <p>
             Lavado de manos, lavado seguro de frutas y verduras, consumo de
             agua potable, eliminación sanitaria de excretas y evitar el uso
             de heces humanas sin tratar como fertilizante [5].
           </p>
-        </div>
+        
+        </details>
 
       </div>
     </article>
@@ -1308,8 +1369,39 @@ section{padding:70px 0}
 
       <div class="detail-grid">
 
-        <div class="detail">
-          <h3>Morfología y anatomía</h3>
+        <details class="detail">
+          <summary>Morfología y anatomía</summary>
+          <figure class="morph-figure">
+            <svg viewBox="0 0 760 330" role="img" aria-labelledby="morph-enterobius-title morph-enterobius-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="morph-enterobius-title">Morfología externa de Enterobius vermicularis</title>
+<desc id="morph-enterobius-desc">Esquema de hembra con cola larga puntiaguda y macho más pequeño con extremo posterior curvado; se indican expansiones cefálicas y bulbo esofágico.</desc>
+<rect x="8" y="8" width="744" height="314" rx="18" fill="#f5f8f4"/>
+<text x="28" y="38" font-size="16" font-weight="700" fill="#214f40">Adultos: dimorfismo sexual</text>
+<path d="M65 111 C145 95 232 100 302 115 C350 126 384 143 433 153 C466 160 493 167 529 174" fill="none" stroke="#e8dfc9" stroke-width="14" stroke-linecap="round"/>
+<path d="M65 111 Q49 125 65 139" fill="none" stroke="#b8a98d" stroke-width="3"/>
+<text x="68" y="83" font-size="13" fill="#36574b">Hembra</text>
+<path d="M530 174 L581 188" stroke="#526462" stroke-width="1.5"/>
+<text x="585" y="192" font-size="12" fill="#36574b">Cola larga y puntiaguda</text>
+<path d="M65 232 C138 220 208 224 271 236 C313 244 344 260 364 255 C389 248 385 224 362 222" fill="none" stroke="#e8dfc9" stroke-width="11" stroke-linecap="round"/>
+<path d="M65 232 Q53 242 65 252" fill="none" stroke="#b8a98d" stroke-width="3"/>
+<text x="68" y="208" font-size="13" fill="#36574b">Macho</text>
+<path d="M364 255 L415 273" stroke="#526462" stroke-width="1.5"/>
+<text x="420" y="278" font-size="12" fill="#36574b">Extremo posterior curvado</text>
+<rect x="472" y="52" width="248" height="218" rx="14" fill="#fff" stroke="#d8e4da"/>
+<text x="490" y="78" font-size="14" font-weight="700" fill="#214f40">Región anterior</text>
+<path d="M570 111 Q548 128 558 157 L565 207 Q575 224 585 207 L592 157 Q602 128 580 111Z" fill="#e8dfc9" stroke="#a99a7b" stroke-width="3"/>
+<path d="M556 121 Q537 111 532 129 Q543 142 559 139 M589 121 Q608 111 613 129 Q602 142 586 139" fill="#e8dfc9" stroke="#a99a7b" stroke-width="3"/>
+<ellipse cx="575" cy="186" rx="9" ry="17" fill="#c6a77e" stroke="#8d7658" stroke-width="2"/>
+<path d="M612 127 L663 111" stroke="#526462" stroke-width="1.5"/>
+<text x="666" y="114" font-size="11" fill="#36574b">Alas cefálicas</text>
+<path d="M585 188 L650 208" stroke="#526462" stroke-width="1.5"/>
+<text x="653" y="212" font-size="11" fill="#36574b">Bulbo esofágico</text>
+<text x="490" y="247" font-size="11" fill="#526462">Cuerpo pequeño y filiforme</text>
+<text x="28" y="311" font-size="10" fill="#718078">Esquema didáctico, no a escala.</text>
+</svg>
+            <figcaption>Esquema anatómico de Enterobius vermicularis. Las estructuras se representan de forma didáctica y no a escala.</figcaption>
+          </figure>
+
           <ul>
             <li>Nematodo pequeño, blanco y filiforme.</li>
             <li>Hembra con extremo caudal largo y puntiagudo.</li>
@@ -1317,10 +1409,12 @@ section{padding:70px 0}
             <li>Huevo planoconvexo, transparente y parcialmente embrionado al ser depositado.</li>
             <li>Presenta expansiones cefálicas y esófago con bulbo posterior.</li>
           </ul>
-        </div>
+        
+        
+        </details>
 
-        <div class="detail">
-          <h3>Ciclo y manifestaciones</h3>
+        <details class="detail">
+          <summary>Ciclo y manifestaciones</summary>
           <p>
             La infección se adquiere principalmente al ingerir huevos
             infectantes. La hembra grávida migra por la noche a la región
@@ -1328,10 +1422,11 @@ section{padding:70px 0}
             También se describen inhalación accidental de huevos y retroinfección,
             aunque no constituyen las vías habituales [2].
           </p>
-        </div>
+        
+        </details>
 
-        <div class="detail">
-          <h3>Diagnóstico de laboratorio</h3>
+        <details class="detail">
+          <summary>Diagnóstico de laboratorio</summary>
           <p>
             Prueba de la cinta adhesiva transparente (método de Graham),
             aplicada en la región perianal al despertar, antes del baño
@@ -1339,17 +1434,19 @@ section{padding:70px 0}
             consecutivas para aumentar la sensibilidad. El examen rutinario
             de heces suele ser poco sensible [2].
           </p>
-        </div>
+        
+        </details>
 
-        <div class="detail">
-          <h3>Prevención</h3>
+        <details class="detail">
+          <summary>Prevención</summary>
           <p>
             Lavado de manos y uñas cortas, baño matutino, cambio diario de
             ropa interior, lavado de ropa de cama y limpieza de superficies.
             El manejo de convivientes debe seguir las recomendaciones sanitarias
             correspondientes [2].
           </p>
-        </div>
+        
+        </details>
 
       </div>
     </article>
@@ -1480,8 +1577,35 @@ section{padding:70px 0}
 
       <div class="detail-grid">
 
-        <div class="detail">
-          <h3>Morfología y anatomía</h3>
+        <details class="detail">
+          <summary>Morfología y anatomía</summary>
+          <figure class="morph-figure">
+            <svg viewBox="0 0 760 330" role="img" aria-labelledby="morph-trichuris-title morph-trichuris-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="morph-trichuris-title">Morfología externa de Trichuris trichiura</title>
+<desc id="morph-trichuris-desc">Adulto con región anterior larga y delgada, y región posterior más gruesa; se indica el aspecto de látigo y la ubicación del aparato digestivo.</desc>
+<rect x="8" y="8" width="744" height="314" rx="18" fill="#f5f8f4"/>
+<text x="28" y="38" font-size="16" font-weight="700" fill="#214f40">Morfología característica en forma de látigo</text>
+<path d="M68 175 C155 167 249 174 342 179 C399 182 444 170 486 147 C525 125 554 105 591 110 C630 115 653 143 650 174 C647 208 617 228 581 222 C548 217 523 192 486 183" fill="none" stroke="#b9875f" stroke-width="33" stroke-linecap="round"/>
+<path d="M68 175 C155 167 249 174 342 179 C399 182 444 170 486 147" fill="none" stroke="#e3c39e" stroke-width="8" stroke-linecap="round"/>
+<circle cx="67" cy="175" r="5" fill="#75533d"/>
+<path d="M190 154 L190 91" stroke="#526462" stroke-width="1.5"/>
+<text x="95" y="80" font-size="13" fill="#36574b">Región anterior</text>
+<text x="95" y="96" font-size="11" fill="#526462">delgada y larga</text>
+<path d="M560 224 L560 267" stroke="#526462" stroke-width="1.5"/>
+<text x="490" y="286" font-size="13" fill="#36574b">Región posterior</text>
+<text x="490" y="301" font-size="11" fill="#526462">más gruesa</text>
+<path d="M75 174 L42 143" stroke="#526462" stroke-width="1.5"/>
+<text x="25" y="132" font-size="11" fill="#36574b">Extremo cefálico</text>
+<rect x="495" y="52" width="225" height="92" rx="12" fill="#fff" stroke="#d8e4da"/>
+<text x="512" y="76" font-size="13" font-weight="700" fill="#214f40">Aspecto de látigo</text>
+<text x="512" y="98" font-size="11" fill="#526462">La porción fina se introduce</text>
+<text x="512" y="114" font-size="11" fill="#526462">en la mucosa intestinal.</text>
+<text x="512" y="132" font-size="10" fill="#718078">Esquema, no a escala.</text>
+<text x="28" y="311" font-size="10" fill="#718078">La proporción representada es orientativa.</text>
+</svg>
+            <figcaption>Esquema anatómico de Trichuris trichiura. Las estructuras se representan de forma didáctica y no a escala.</figcaption>
+          </figure>
+
           <ul>
             <li>Extremo anterior delgado y posterior grueso: aspecto de látigo.</li>
             <li>El extremo anterior se inserta en la mucosa del ciego y colon.</li>
@@ -1489,10 +1613,12 @@ section{padding:70px 0}
             <li>Huevo barriliforme, con tapones polares y cubierta gruesa.</li>
             <li>Los huevos miden aproximadamente 49–65 × 20–29 µm.</li>
           </ul>
-        </div>
+        
+        
+        </details>
 
-        <div class="detail">
-          <h3>Ciclo y manifestaciones</h3>
+        <details class="detail">
+          <summary>Ciclo y manifestaciones</summary>
           <p>
             Los huevos no embrionados salen con las heces y maduran en el suelo.
             Tras la ingestión, las larvas eclosionan y los adultos se fijan a
@@ -1500,25 +1626,28 @@ section{padding:70px 0}
             provocar dolor abdominal, diarrea, anemia y prolapso rectal,
             especialmente en niños [3].
           </p>
-        </div>
+        
+        </details>
 
-        <div class="detail">
-          <h3>Diagnóstico de laboratorio</h3>
+        <details class="detail">
+          <summary>Diagnóstico de laboratorio</summary>
           <p>
             Identificación microscópica de huevos característicos en heces. En infecciones
             de baja intensidad pueden emplearse técnicas de concentración; el método
             de Kato-Katz permite estimar la carga parasitaria [3].
           </p>
-        </div>
+        
+        </details>
 
-        <div class="detail">
-          <h3>Prevención</h3>
+        <details class="detail">
+          <summary>Prevención</summary>
           <p>
             Saneamiento, eliminación adecuada de excretas, lavado de manos
             y alimentos, agua segura y prevención de la contaminación del
             suelo con heces humanas [5].
           </p>
-        </div>
+        
+        </details>
 
       </div>
     </article>
@@ -1657,8 +1786,33 @@ section{padding:70px 0}
 
       <div class="detail-grid">
 
-        <div class="detail">
-          <h3>Morfología y anatomía</h3>
+        <details class="detail">
+          <summary>Morfología y anatomía</summary>
+          <figure class="morph-figure">
+            <svg viewBox="0 0 760 330" role="img" aria-labelledby="morph-ancylostoma-title morph-ancylostoma-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="morph-ancylostoma-title">Morfología externa de Ancylostoma duodenale</title>
+<desc id="morph-ancylostoma-desc">Esquema de uncinaria adulta con extremo anterior curvado, cápsula bucal provista de dientes y bolsa copulatriz posterior del macho.</desc>
+<rect x="8" y="8" width="744" height="314" rx="18" fill="#f5f8f4"/>
+<text x="28" y="38" font-size="16" font-weight="700" fill="#214f40">Adulto y estructuras de identificación</text>
+<path d="M70 170 C165 157 255 164 330 177 C393 188 445 182 473 153 C491 134 489 113 470 105" fill="none" stroke="#c99d71" stroke-width="17" stroke-linecap="round"/>
+<path d="M470 105 Q453 93 441 104" fill="none" stroke="#8d674a" stroke-width="4"/>
+<text x="90" y="135" font-size="12" fill="#36574b">Cuerpo cilíndrico</text>
+<path d="M175 141 L175 91" stroke="#526462" stroke-width="1.5"/>
+<path d="M475 109 L533 83" stroke="#526462" stroke-width="1.5"/>
+<text x="537" y="84" font-size="12" fill="#36574b">Extremo anterior</text>
+<text x="537" y="99" font-size="11" fill="#526462">curvado dorsalmente</text>
+<rect x="470" y="151" width="250" height="137" rx="13" fill="#fff" stroke="#d8e4da"/>
+<text x="488" y="176" font-size="13" font-weight="700" fill="#214f40">Cápsula bucal (detalle)</text>
+<ellipse cx="577" cy="226" rx="42" ry="31" fill="#f0ddc5" stroke="#8d674a" stroke-width="3"/>
+<path d="M543 212 L556 223 L548 233 L563 235 L569 248 L579 235 L594 248 L601 233 L615 230 L601 220 L607 211" fill="#b7835d" stroke="#8d674a" stroke-width="2"/>
+<path d="M608 211 L662 199" stroke="#526462" stroke-width="1.5"/>
+<text x="665" y="201" font-size="11" fill="#36574b">Dientes</text>
+<text x="488" y="270" font-size="10" fill="#718078">Dos pares de dientes ventrales</text>
+<text x="28" y="311" font-size="10" fill="#718078">Esquema didáctico; la bolsa copulatriz no se representa a escala.</text>
+</svg>
+            <figcaption>Esquema anatómico de Ancylostoma duodenale. Las estructuras se representan de forma didáctica y no a escala.</figcaption>
+          </figure>
+
           <ul>
             <li>Adulto pequeño, cilíndrico, con extremo anterior curvado.</li>
             <li>Cápsula bucal con dientes.</li>
@@ -1666,10 +1820,12 @@ section{padding:70px 0}
             <li>Macho con bolsa copulatriz posterior.</li>
             <li>Huevo ovalado, hialino y de cáscara delgada, de aproximadamente 60–75 × 35–40 µm.</li>
           </ul>
-        </div>
+        
+        
+        </details>
 
-        <div class="detail">
-          <h3>Ciclo y manifestaciones</h3>
+        <details class="detail">
+          <summary>Ciclo y manifestaciones</summary>
           <p>
             Las larvas L3 penetran la piel, pasan a circulación y migran
             a pulmones; después ascienden, se degluten y maduran en intestino
@@ -1678,27 +1834,30 @@ section{padding:70px 0}
             En determinadas condiciones, algunas larvas pueden permanecer
             temporalmente en hipobiosis [4].
           </p>
-        </div>
+        
+        </details>
 
-        <div class="detail">
-          <h3>Diagnóstico de laboratorio</h3>
+        <details class="detail">
+          <summary>Diagnóstico de laboratorio</summary>
           <p>
             Detección de huevos de uncinarias en heces. La morfología del huevo no permite
             diferenciar A. duodenale de N. americanus. La identificación específica
             puede requerir cultivo larvario, examen de adultos o métodos moleculares,
             según la disponibilidad del laboratorio [4].
           </p>
-        </div>
+        
+        </details>
 
-        <div class="detail">
-          <h3>Prevención</h3>
+        <details class="detail">
+          <summary>Prevención</summary>
           <p>
             Uso de calzado, saneamiento básico, disposición adecuada de
             excretas, evitar el contacto de la piel con suelo contaminado
             y programas de desparasitación en zonas endémicas conforme
             a las normas sanitarias [5].
           </p>
-        </div>
+        
+        </details>
 
       </div>
     </article>
@@ -1836,8 +1995,33 @@ section{padding:70px 0}
 
       <div class="detail-grid">
 
-        <div class="detail">
-          <h3>Morfología y anatomía</h3>
+        <details class="detail">
+          <summary>Morfología y anatomía</summary>
+          <figure class="morph-figure">
+            <svg viewBox="0 0 760 330" role="img" aria-labelledby="morph-necator-title morph-necator-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="morph-necator-title">Morfología externa de Necator americanus</title>
+<desc id="morph-necator-desc">Esquema de uncinaria adulta con extremo anterior curvado y cápsula bucal con placas cortantes semilunares, rasgo diferencial frente a Ancylostoma.</desc>
+<rect x="8" y="8" width="744" height="314" rx="18" fill="#f5f8f4"/>
+<text x="28" y="38" font-size="16" font-weight="700" fill="#214f40">Adulto y estructuras de identificación</text>
+<path d="M70 171 C165 158 255 165 330 178 C393 189 445 183 473 154 C491 135 489 114 470 106" fill="none" stroke="#c99d71" stroke-width="17" stroke-linecap="round"/>
+<path d="M470 106 Q453 94 441 105" fill="none" stroke="#8d674a" stroke-width="4"/>
+<text x="90" y="135" font-size="12" fill="#36574b">Cuerpo cilíndrico</text>
+<path d="M175 141 L175 91" stroke="#526462" stroke-width="1.5"/>
+<path d="M475 109 L533 83" stroke="#526462" stroke-width="1.5"/>
+<text x="537" y="84" font-size="12" fill="#36574b">Extremo anterior</text>
+<text x="537" y="99" font-size="11" fill="#526462">curvado dorsalmente</text>
+<rect x="470" y="151" width="250" height="137" rx="13" fill="#fff" stroke="#d8e4da"/>
+<text x="488" y="176" font-size="13" font-weight="700" fill="#214f40">Cápsula bucal (detalle)</text>
+<ellipse cx="577" cy="226" rx="42" ry="31" fill="#f0ddc5" stroke="#8d674a" stroke-width="3"/>
+<path d="M547 211 Q557 223 547 238 Q563 234 574 223 Q585 234 607 238 Q597 222 607 211" fill="#b7835d" stroke="#8d674a" stroke-width="2"/>
+<path d="M608 211 L659 199" stroke="#526462" stroke-width="1.5"/>
+<text x="662" y="201" font-size="11" fill="#36574b">Placas</text>
+<text x="488" y="270" font-size="10" fill="#718078">Dos placas cortantes semilunares</text>
+<text x="28" y="311" font-size="10" fill="#718078">Esquema didáctico; la bolsa copulatriz no se representa a escala.</text>
+</svg>
+            <figcaption>Esquema anatómico de Necator americanus. Las estructuras se representan de forma didáctica y no a escala.</figcaption>
+          </figure>
+
           <ul>
             <li>Adulto pequeño, cilíndrico, con extremo anterior curvado.</li>
             <li>Cápsula bucal con placas cortantes semilunares.</li>
@@ -1845,35 +2029,40 @@ section{padding:70px 0}
             <li>Macho con bolsa copulatriz y espículas.</li>
             <li>Huevo ovalado, hialino y de cáscara delgada.</li>
           </ul>
-        </div>
+        
+        
+        </details>
 
-        <div class="detail">
-          <h3>Ciclo y manifestaciones</h3>
+        <details class="detail">
+          <summary>Ciclo y manifestaciones</summary>
           <p>
             La larva L3 penetra la piel, migra por circulación y pulmones,
             asciende por vías respiratorias, se deglute y madura en intestino
             delgado. La fijación y alimentación sanguínea pueden ocasionar
             pérdida crónica de sangre y anemia por deficiencia de hierro [4].
           </p>
-        </div>
+        
+        </details>
 
-        <div class="detail">
-          <h3>Diagnóstico de laboratorio</h3>
+        <details class="detail">
+          <summary>Diagnóstico de laboratorio</summary>
           <p>
             Examen coproparasitario para detectar huevos de uncinarias. No es posible
             diferenciar N. americanus de A. duodenale solo por la morfología del huevo;
             la identificación específica requiere métodos complementarios [4].
           </p>
-        </div>
+        
+        </details>
 
-        <div class="detail">
-          <h3>Prevención</h3>
+        <details class="detail">
+          <summary>Prevención</summary>
           <p>
             Caminar con calzado, mejorar el saneamiento, evitar la defecación
             al aire libre, proteger el suelo de contaminación fecal y cumplir
             las intervenciones preventivas de salud pública en zonas endémicas [5].
           </p>
-        </div>
+        
+        </details>
 
       </div>
     </article>
