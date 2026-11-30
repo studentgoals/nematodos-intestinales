@@ -189,38 +189,85 @@ a:focus-visible{
   max-width:610px;
 }
 
+.institutional-logos{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:0 0 25px;
+}
+.institution-logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:62px;
+  border-radius:12px;
+  overflow:hidden;
+}
+.institution-logo.unmsm{
+  width:178px;
+  padding:10px 14px;
+  background:#194f43;
+  box-shadow:0 6px 18px #153d3514;
+}
+.institution-logo.unmsm img{
+  display:block;
+  width:100%;
+  max-height:39px;
+  object-fit:contain;
+}
+.institution-logo.faculty{
+  width:62px;
+  padding:5px;
+  background:#fff;
+  border:1px solid #e3e8df;
+  box-shadow:0 6px 18px #153d3510;
+}
+.institution-logo.faculty img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
 .publication-authors{
   max-width:620px;
-  margin:20px 0 22px;
-  padding:15px 18px 14px;
-  background:#ffffffb8;
-  border:1px solid var(--line);
-  border-left:3px solid var(--gold);
-  border-radius:10px;
+  margin:22px 0 24px;
+  padding:17px 20px 16px;
+  background:linear-gradient(135deg,#fff 0%,#f0f6f1 100%);
+  border:1px solid #dfe8e1;
+  border-radius:14px;
+  box-shadow:0 10px 26px #153d350c;
   text-align:left;
 }
 .publication-authors-label{
   display:block;
-  margin-bottom:8px;
+  margin-bottom:9px;
   color:var(--green);
   font:800 9px 'Manrope',sans-serif;
-  letter-spacing:1.5px;
+  letter-spacing:1.7px;
   text-transform:uppercase;
 }
 .publication-authors p{
   margin:0;
   color:var(--ink);
-  font:600 12px/1.7 'DM Sans',Arial,sans-serif;
+  font:600 12px/1.75 'DM Sans',Arial,sans-serif;
 }
 .publication-authors .affiliation{
-  margin-top:5px;
+  display:block;
+  margin-top:10px;
+  padding-top:9px;
+  border-top:1px solid #dfe8e1;
   color:var(--muted);
   font-size:11px;
   font-weight:400;
-  line-height:1.55;
+  line-height:1.6;
 }
 @media(max-width:620px){
-  .publication-authors{padding:13px 14px;margin:17px 0 20px}
+  .institutional-logos{gap:9px;margin-bottom:20px}
+  .institution-logo{height:54px}
+  .institution-logo.unmsm{width:150px;padding:9px 11px}
+  .institution-logo.unmsm img{max-height:34px}
+  .institution-logo.faculty{width:54px;padding:4px}
+  .publication-authors{padding:15px 16px;margin:19px 0 21px}
 }
 
 .hero-art{
@@ -960,6 +1007,14 @@ section{padding:70px 0}
   <section class="hero" id="inicio">
     <div class="wrap hero-grid">
       <div>
+        <div class="institutional-logos" aria-label="Identidad institucional">
+          <div class="institution-logo unmsm">
+            <img src="https://www.unmsm.edu.pe/static/unmsm-static-files-v2/unmsm/assets/home/logo-unmsm.svg" alt="Universidad Nacional Mayor de San Marcos" loading="eager">
+          </div>
+          <div class="institution-logo faculty">
+            <img src="https://farmacia.unmsm.edu.pe/img/local/logo-ffb-unmsm.png" alt="Facultad de Farmacia y Bioquímica" loading="eager">
+          </div>
+        </div>
         <div class="eyebrow">Atlas universitario · Parasitología</div>
 
         <h1>Explora el mundo de los <span>nematodos</span> intestinales.</h1>
