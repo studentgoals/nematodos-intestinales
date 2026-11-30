@@ -2577,7 +2577,7 @@ function openLightbox(img){
     clone.querySelectorAll('[marker-end]').forEach(node=>node.removeAttribute('marker-end'));\n    clone.querySelectorAll('defs').forEach(node=>node.remove());\n    clone.querySelectorAll('path').forEach(path=>{
       if(path.closest('defs')) return;
       const d=path.getAttribute('d') || '';
-      const values=[...d.matchAll(/-?\\d*\\.?\\d+/g)].map(m=>Number(m[0]));
+      const values=[...d.matchAll(/-?\d*\.?\d+/g)].map(m=>Number(m[0]));
       if(values.length>=2){
         const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
         dot.setAttribute('cx',values[values.length-2]);
